@@ -197,15 +197,9 @@ await client.api.verifyEmailCode("ana@example.com", "482913")`}</DocCodeBlock>
 
       <h3 className="text-lg font-semibold text-foreground mt-6 mb-3">Accounts</h3>
       <p className="text-muted-foreground text-base mb-3">
-        An account holds its wallets and email. <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">registerUser</code> uses the API key alone (e.g. on wallet connect); <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">upsertMyWallet</code> and <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">getMyWallet</code> use the user&apos;s SIWS token.
+        An account holds its wallets and email. <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">upsertMyWallet</code> and <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">getMyWallet</code> use the user&apos;s SIWS token.
       </p>
-      <DocCodeBlock>{`// Register a connected wallet in an app — idempotent
-await client.api.registerUser({
-  walletAddress: "0x0591...",
-  walletType: "mediawallet", // free-form wallet-software label
-})
-
-// Register the signed-in wallet; the server adds the account session (x-account-session) to link it to an email account
+      <DocCodeBlock>{`// Register the signed-in wallet; the server adds the account session (x-account-session) to link it to an email account
 await client.api.upsertMyWallet(siwsToken, { walletType: "mediawallet" })
 
 // Read the caller's account: wallet, email, emailDeadline (null until registered)

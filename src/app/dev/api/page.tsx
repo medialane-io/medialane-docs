@@ -1134,18 +1134,19 @@ export default function ApiReferencePage() {
       <Endpoint
         method="POST"
         path="/v1/paymaster/deploy/execute"
-        description="Execute a gas-sponsored Media Wallet deployment. deployment and calls must be exactly what the build call returned — a deployment for any class hash other than Media Wallet's, or one whose address doesn't match ownerAddress, is rejected."
+        description="Execute a gas-sponsored Media Wallet deployment. deployment and calls must be exactly what the build call returned — a deployment for any class hash other than Media Wallet's, or one whose address doesn't match ownerAddress, is rejected. The new wallet's key also signs the sign-in typed data from /v1/auth/siws/nonce for ownerAddress, sent as proof."
         params={[
           { name: "ownerAddress", type: "string", required: true, desc: "The address being deployed" },
           { name: "typedData", type: "object", required: true, desc: "Typed data returned by the build call" },
           { name: "signature", type: "string[]", required: true, desc: "Signature over the typed data" },
           { name: "deployment", type: "object", required: true, desc: "The deployment payload returned by the build call" },
           { name: "calls", type: "Call[]", required: true, desc: "The same calls array returned by the build call" },
+          { name: "proof", type: "object", required: true, desc: "{ nonce, signature }: a nonce from /v1/auth/siws/nonce for ownerAddress and the new wallet's signature over its typed data. Each nonce works once." },
         ]}
         curl={`curl -X POST "${BASE}/v1/paymaster/deploy/execute" \\
   -H "x-api-key: ${KEY}" \\
   -H "Content-Type: application/json" \\
-  -d '{"ownerAddress":"0x0482...","typedData":{},"signature":["0x1","0x2"],"deployment":{},"calls":[]}'`}
+  -d '{"ownerAddress":"0x0482...","typedData":{},"signature":["0x1","0x2"],"deployment":{},"calls":[],"proof":{"nonce":"...","signature":["0x1","0x2"]}}'`}
         response={`{
   "transactionHash": "0x06f2..."
 }`}
@@ -2721,29 +2722,6 @@ const resumeSource = new EventSource(url, {
       <p className="text-base text-muted-foreground mb-6">
         An account holds its sign-in records (its wallets and email) and a status: <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">ACTIVE</code>, <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">PENDING</code> (an email account whose email is not yet verified) or <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">INACTIVE</code> (refused). Accounts have no type and no roles.
       </p>
-      <Endpoint
-        method="POST"
-        path="/v1/users/register"
-        description="Register a wallet in the calling app, authenticated by the API key alone. Idempotent: returns the existing account if this app already has the wallet."
-        params={[
-          { name: "walletAddress", type: "string", required: true, desc: "Starknet wallet address" },
-          { name: "walletType", type: "string", required: false, desc: "Free-form wallet-software label, e.g. \"braavos\" | \"ready\" | \"mediawallet\" | \"cartridge\"" },
-          { name: "chain", type: "string", required: false, desc: "Defaults to STARKNET" },
-        ]}
-        curl={`curl -X POST "${BASE}/v1/users/register" \\
-  -H "x-api-key: ${KEY}" \\
-  -H "Content-Type: application/json" \\
-  -d '{"walletAddress":"0x0591...","walletType":"mediawallet"}'`}
-        response={`{
-  "accountId": "...",
-  "publicId": "acc_...",
-  "walletAddress": "0x0591...",
-  "chain": "STARKNET",
-  "provider": "mediawallet",
-  "createdAt": "2026-10-01T12:00:00Z"
-}`}
-      />
-
       <Endpoint
         method="POST"
         path="/v1/users/me"
