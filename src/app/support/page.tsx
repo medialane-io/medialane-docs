@@ -13,6 +13,10 @@ const FAQS = [
     a: "Enter an email to connect. On a first visit, an account is created and the flow continues straight to setting up a passkey (Face ID, Touch ID, Windows Hello, or a hardware security key). Medialane deploys a self-custody Starknet wallet sealed to that passkey automatically: gas-free, with nothing to write down or type as a password.",
   },
   {
+    q: "Which wallets can I use on starknet.medialane.io?",
+    a: "The Medialane dApp works with your own Starknet wallet: Ready X (formerly Argent X), Braavos, Bramble, Cartridge, MetaMask, Keplr, Fordefi, and Xverse. Choose Connect wallet and pick yours; if it isn't installed yet, most wallets in the list link straight to their download page. Ready, the wallet now on Base, is a different app from Ready X.",
+  },
+  {
     q: "I didn't receive my verification code.",
     a: "Check the spam or junk folder first. Once 60 seconds have passed, a new code can be requested from the same screen. If it still doesn't arrive, email dao@medialane.org for help getting signed in.",
   },

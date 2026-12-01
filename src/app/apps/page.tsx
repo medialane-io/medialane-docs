@@ -53,7 +53,7 @@ const APPS = [
     description:
       "Web3-native interface for power users and self-custody advocates. Connect any Starknet wallet and interact directly with all platform smart contracts.",
     features: [
-      "Connect any Starknet wallet",
+      "Connect any Starknet wallet: Ready X, Braavos, Bramble, Cartridge, MetaMask, Xverse and more",
       "Full self-custody: the holder keeps the keys and the assets",
       "See every price in USD, side by side with the asset's listed currency",
       "Buy with any token held — the right amount is exchanged automatically as part of the purchase",
