@@ -17,7 +17,7 @@ const LEARN_NAV = [
   { label: "Identity",               href: "/learn/identity" },
   { label: "Media Wallet",           href: "/learn/media-wallet" },
   { label: "Creator Launchpad",      href: "/learn/creator-launchpad" },
-  { label: "Creator Coin",          href: "/learn/creator-coin" },
+  { label: "Coin",                  href: "/learn/creator-coin" },
   { label: "Marketplace",            href: "/learn/marketplace" },
   { label: "AI Agent Payments",      href: "/learn/agent-payments" },
   { label: "POP Protocol",           href: "/learn/pop-protocol" },

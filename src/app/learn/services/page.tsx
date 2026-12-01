@@ -100,7 +100,7 @@ const SERVICES = [
   },
   {
     id: "creator-coin",
-    label: "Creator Coin",
+    label: "Coin",
     icon: TrendingUp,
     color: "text-brand-rose",
     bg: "bg-brand-rose/10",

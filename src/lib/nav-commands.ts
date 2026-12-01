@@ -28,7 +28,7 @@ export const NAV_COMMANDS: NavCommandGroup[] = [
       { id: "learn-programmable-ip",         label: "Programmable IP",         icon: Code2,      href: "/learn/programmable-ip",          keywords: ["ip", "smart", "rights"] },
       { id: "learn-tokenization",            label: "Tokenization",            icon: Coins,      href: "/learn/tokenization",             keywords: ["mint", "token", "rwa"] },
       { id: "learn-creator-launchpad",       label: "Creator Launchpad",       icon: Rocket,     href: "/learn/creator-launchpad",        keywords: ["launchpad", "drop", "mint", "create"] },
-      { id: "learn-creator-coin",            label: "Creator Coin",           icon: Coins,      href: "/learn/creator-coin",             keywords: ["coin", "token", "memecoin", "launch", "liquidity"] },
+      { id: "learn-creator-coin",            label: "Coin",                   icon: Coins,      href: "/learn/creator-coin",             keywords: ["coin", "token", "memecoin", "launch", "liquidity"] },
       { id: "learn-marketplace",             label: "Marketplace",             icon: Store,      href: "/learn/marketplace",              keywords: ["trade", "buy", "sell", "orders"] },
       { id: "learn-rewards",                 label: "Rewards",                 icon: Trophy,     href: "/learn/rewards",                  keywords: ["rewards", "xp", "score", "airdrop", "creators fund", "level", "badge"] },
       { id: "learn-agent-payments",          label: "AI Agent Payments",       icon: Bot,        href: "/learn/agent-payments",           keywords: ["agents", "x402", "payments", "micropayments", "ai", "machine"] },
