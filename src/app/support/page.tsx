@@ -14,7 +14,7 @@ const FAQS = [
   },
   {
     q: "Which wallets can I use on starknet.medialane.io?",
-    a: "The Medialane dApp works with your own Starknet wallet: Ready X (formerly Argent X), Braavos, Bramble, Cartridge, MetaMask, Keplr, Fordefi, and Xverse. Choose Connect wallet and pick yours; if it isn't installed yet, most wallets in the list link straight to their download page. Ready, the wallet now on Base, is a different app from Ready X.",
+    a: "The Medialane dApp works with your own Starknet wallet: Ready X, Braavos, Bramble, Cartridge, MetaMask, Keplr, Fordefi, and Xverse. Choose Connect wallet and pick yours; if it isn't installed yet, most wallets in the list link straight to their download page.",
   },
   {
     q: "I didn't receive my verification code.",
