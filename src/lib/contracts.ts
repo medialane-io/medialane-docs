@@ -1,5 +1,5 @@
 
-export type ContractCategory = "Marketplace" | "Collections & Launchpad" | "Creator Coin";
+export type ContractCategory = "Marketplace" | "Collections & Launchpad" | "Coin";
 
 export interface ContractInfo {
   name: string;
@@ -81,18 +81,18 @@ export const CONTRACTS: ContractInfo[] = [
     desc: "One contract is both the offer/bid/proposal registry and the license collection: a real, standard ERC-721 minted internally, no separate receipt contract. Either side can start a deal: an owner opens an offer for sponsors to bid on, or a sponsor proposes terms directly. Settlement is always direct, sponsor to author, no escrow. v3 redesign deployed 2026-07-15, superseding the 2026-07-02 two-contract version.",
   },
   {
-    category: "Creator Coin",
-    name: "Creator Coin Factory",
+    category: "Coin",
+    name: "Coin Factory",
     chain: "Starknet",
     address: "0x50fa807b5274079fb19374673d7bab6d2dc3af7e1032ea43eb6e44bcbde4c3c",
-    desc: "Deploys fixed-supply standard ERC-20 Creator Coins and launches them with a public liquidity pool. Ownership is renounced at launch. Trades on an external exchange, and Medialane does not settle coin trades. Deployed mainnet 2026-06-04.",
+    desc: "Deploys fixed-supply standard ERC-20 coins and launches them with a public liquidity pool. Ownership is renounced at launch. Trades on an external exchange, and Medialane does not settle coin trades. Deployed mainnet 2026-06-04.",
   },
   {
-    category: "Creator Coin",
+    category: "Coin",
     name: "EkuboLauncher",
     chain: "Starknet",
     address: "0x4f7fceb5ac10f12f9544a09580592e5bdf1b7f04f48765eecf12286d8ccb7b4",
-    desc: "Permanently locks each Creator Coin's liquidity position at launch.",
+    desc: "Permanently locks each coin's liquidity position at launch.",
   },
 ];
 

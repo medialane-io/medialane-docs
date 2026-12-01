@@ -93,7 +93,7 @@ const TOPICS = [
   {
     href: "/learn/creator-coin",
     icon: Coins,
-    title: "Creator Coin",
+    title: "Coin",
     description: "A coin for building a community, launched with its own liquidity pair and permanently locked liquidity.",
   },
   {

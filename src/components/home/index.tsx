@@ -13,7 +13,7 @@ const HUBS = [
     name: "Launchpad",
     tagline: "Revenue products from IP",
     description:
-      "Turn creative work into revenue products: NFT drops, limited edition NFTs, memberships and subscriptions, tickets, commissions, creator coins, and more. New product types are added as services, so the ways to monetize stay open-ended.",
+      "Turn creative work into revenue products: NFT drops, limited edition NFTs, memberships and subscriptions, tickets, commissions, coins, and more. New product types are added as services, so the ways to monetize stay open-ended.",
     color: "text-brand-purple",
     bg: "bg-brand-purple/10",
     border: "border-brand-purple/20",

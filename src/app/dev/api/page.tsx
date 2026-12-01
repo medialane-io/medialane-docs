@@ -334,7 +334,7 @@ export default function ApiReferencePage() {
         response={`{ "id": "clm_coll123", "requiresSignature": false, "calls": [...] }`}
       />
 
-      <DocH2 id="coins" border>Creator Coins</DocH2>
+      <DocH2 id="coins" border>Coins</DocH2>
       <p className="text-muted-foreground text-base mb-3">
         Fungible coins are their own resource (since the 2026-06-14 split), distinct from collections.
         A coin has service <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">creator-coin</code> (or
@@ -347,7 +347,7 @@ export default function ApiReferencePage() {
       <Endpoint
         method="GET"
         path="/v1/coins"
-        description="List indexed fungible coins (Creator Coins + claimed external ERC-20s)."
+        description="List indexed fungible coins (coins launched on Medialane + claimed external ERC-20s)."
         params={[
           { name: "service", type: "string", desc: '"creator-coin" | "external-erc20"' },
           { name: "creator", type: "string", desc: "Filter by creator address (a creator's own coins)" },
@@ -425,7 +425,7 @@ export default function ApiReferencePage() {
       <Endpoint
         method="POST"
         path="/v1/intents/create-coin"
-        description="Deploy a fixed-supply Creator Coin (full supply minted to the Factory until launch)."
+        description="Deploy a fixed-supply coin (full supply minted to the Factory until launch)."
         params={[
           { name: "owner", type: "string", required: true, desc: "Owner of the new coin; the only address allowed to launch it" },
           { name: "name", type: "string", required: true, desc: "Coin name" },
@@ -443,11 +443,11 @@ export default function ApiReferencePage() {
       <Endpoint
         method="POST"
         path="/v1/intents/launch-coin"
-        description="Launch an already-deployed Creator Coin with its liquidity pool (owner-only; the contract itself is the authority)."
+        description="Launch an already-deployed coin with its liquidity pool (owner-only; the contract itself is the authority)."
         params={[
           { name: "owner", type: "string", required: true, desc: "Wallet that must own the coin" },
           { name: "creatorCoin", type: "string", required: true, desc: "The deployed CreatorCoin contract, from create-coin's receipt" },
-          { name: "quoteToken", type: "string", required: true, desc: "Quote token (e.g. STRK). Must not itself be a Creator Coin" },
+          { name: "quoteToken", type: "string", required: true, desc: "Quote token (e.g. STRK). Must not itself be a coin launched on Medialane" },
           { name: "initialHolders", type: "string[]", desc: "Team-allocation recipients (≤10% of supply, summed)" },
           { name: "initialHoldersAmounts", type: "string[]", desc: "Raw amounts, paired with initialHolders" },
           { name: "transferRestrictionDelay", type: "number", desc: "Anti-snipe window, seconds. Omitted = none" },
@@ -468,7 +468,7 @@ export default function ApiReferencePage() {
       <Endpoint
         method="POST"
         path="/v1/coins/sync"
-        description="Index a freshly-launched Creator Coin on demand (idempotent). Verifies is_creator_coin on the Factory and reads name/symbol on-chain. The factory event poller is the backstop."
+        description="Index a freshly-launched coin on demand (idempotent). Verifies is_creator_coin on the Factory and reads name/symbol on-chain. The factory event poller is the backstop."
         params={[
           { name: "coinAddress", type: "string", desc: "The launched coin's contract address (body)" },
           { name: "owner", type: "string", desc: "Display-only owner hint (body, optional)" },
@@ -491,7 +491,7 @@ export default function ApiReferencePage() {
       <Endpoint
         method="GET"
         path="/v1/coins/prices"
-        description="USDC price of every Creator Coin with a live market, by coin address."
+        description="USDC price of every coin with a live market, by coin address."
         curl={`curl "${BASE}/v1/coins/prices" \\
   -H "x-api-key: ${KEY}"`}
         response={`{ "data": { "0x0abc...": { "usdc": 0.012 } } }`}
@@ -500,7 +500,7 @@ export default function ApiReferencePage() {
       <Endpoint
         method="POST"
         path="/v1/coins/claim"
-        description="Claim a created Creator Coin, to edit its profile. Checked on-chain against the coin's owner."
+        description="Claim a created coin, to edit its profile. Checked on-chain against the coin's owner."
         params={[
           { name: "coinAddress", type: "string", required: true, desc: "The coin contract" },
         ]}

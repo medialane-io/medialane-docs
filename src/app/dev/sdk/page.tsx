@@ -473,7 +473,7 @@ await client.services.erc1155Collection.batchMintEdition(account, {
 await client.services.erc1155Collection.setDefaultRoyalty(account, { collection: "0x067064...", receiver: "0x0591...", feeNumerator: 500 })
 await client.services.erc1155Collection.setTokenRoyalty(account, { collection: "0x067064...", tokenId: "7", receiver: "0x0591...", feeNumerator: 250 })`}</DocCodeBlock>
 
-      <DocH2 id="creator-coins" border>Creator Coins</DocH2>
+      <DocH2 id="creator-coins" border>Coins</DocH2>
       <p className="text-muted-foreground text-base mb-3">
         Fixed-supply standard ERC-20s with permanently-locked liquidity.
         The creator sets both the launch price and the quote token (STRK, ETH, WBTC, USDC, or USDT); supply

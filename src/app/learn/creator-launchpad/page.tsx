@@ -37,7 +37,7 @@ const FLOW_GROUPS = [
   {
     title: "Coins",
     flows: [
-      { name: "Creator Coin", desc: "A coin for building a community, launched with its own liquidity pair.", href: "/learn/creator-coin" },
+      { name: "Coin", desc: "A coin for building a community, launched with its own liquidity pair.", href: "/learn/creator-coin" },
       { name: "Existing Memecoin", desc: "An already launched memecoin, connected to a creator profile.", href: "/learn/creator-coin" },
     ],
   },

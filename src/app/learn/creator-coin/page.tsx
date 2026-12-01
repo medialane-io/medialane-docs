@@ -4,15 +4,15 @@ import { Section } from "@/components/docs";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/learn/creator-coin" },
-  title: "Creator Coin | Learn | Medialane",
+  title: "Coin | Learn | Medialane",
   description: "Launch a coin with permanently-locked liquidity, or claim a coin already launched on Starknet.",
   openGraph: {
-    title: "Creator Coin | Learn | Medialane",
+    title: "Coin | Learn | Medialane",
     description: "Launch a coin with permanently-locked liquidity, or claim a coin already launched on Starknet.",
     url: "https://docs.medialane.io/learn/creator-coin",
   },
   twitter: {
-    title: "Creator Coin | Learn | Medialane",
+    title: "Coin | Learn | Medialane",
     description: "Launch a coin with permanently-locked liquidity, or claim a coin already launched on Starknet.",
   },
 };
@@ -21,9 +21,9 @@ export default function LearnCreatorCoinPage() {
   return (
     <div className="space-y-10">
       <div className="space-y-2">
-        <h2 className="text-2xl font-bold">Creator Coin</h2>
+        <h2 className="text-2xl font-bold">Coin</h2>
         <p className="text-muted-foreground text-lg leading-relaxed">
-          A Creator Coin is a creator&apos;s own coin, a standard token for building a community, launched with its own liquidity pair. The liquidity pool is public and permanently locked, and a community can back the creator by holding the coin.
+          A coin is a standard token for a community, a game or a project, launched with its own liquidity pair. The liquidity pool is public and permanently locked, and anyone can back it by holding the coin.
         </p>
         <p className="text-base text-muted-foreground">
           Service IDs:{" "}
@@ -37,10 +37,10 @@ export default function LearnCreatorCoinPage() {
       </div>
 
       <div className="space-y-8">
-        <Section title="What is a Creator Coin?">
+        <Section title="What is a coin?">
           <p>
-            A Creator Coin is a standard ERC-20 token with a fixed supply, deployed from
-            the audited Creator Coin Factory. At launch, the entire supply pairs with a public
+            A coin is a standard ERC-20 token with a fixed supply, deployed from
+            the audited Coin Factory. At launch, the entire supply pairs with a public
             liquidity pool, and that liquidity locks permanently in a dedicated
             locker contract, with only trading fees left collectible.
           </p>
@@ -55,7 +55,7 @@ export default function LearnCreatorCoinPage() {
 
         <Section title="Launching a coin">
           <p>
-            The Creator Coin flow on the Launchpad walks through a coin&apos;s design, its economics, and the
+            The Coin flow on the Launchpad walks through a coin&apos;s design, its economics, and the
             launch itself, with a live preview updating as the details are typed:
           </p>
           <ul className="list-disc list-inside space-y-1.5 text-sm">
@@ -100,7 +100,7 @@ export default function LearnCreatorCoinPage() {
 
         <Section title="What the contract enforces">
           <p className="text-base text-muted-foreground">
-            Every item below is enforced by the Creator Coin Factory contract itself and verifiable on any Starknet explorer.
+            Every item below is enforced by the Coin Factory contract itself and verifiable on any Starknet explorer.
           </p>
           <ul className="list-disc list-inside space-y-1.5 text-sm">
             <li>Fixed supply: minting is disabled the moment a coin is created, permanently.</li>
