@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 const BY_DESIGN = [
   { icon: Wallet, title: "No account needed", desc: "On starknet.medialane.io you connect a wallet and start. No account, no email." },
   { icon: Mail, title: "Email only for signing in", desc: "On medialane.io your email is used only for signing in and account notices. It is never part of your public profile, and nothing on-chain ties your wallet to it." },
-  { icon: KeyRound, title: "Your key stays on your device", desc: "The key is created on your device and never leaves it. Medialane never has it." },
+  { icon: KeyRound, title: "Your key stays on your device", desc: "The key is created on your device and is never sent to Medialane." },
 ];
 
 const ALWAYS_PUBLIC = [
