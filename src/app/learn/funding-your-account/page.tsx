@@ -79,7 +79,7 @@ export default function LearnFundingYourAccountPage() {
             other networks, into the account.
           </p>
           <p>
-            <strong className="text-foreground">Receive with NEAR Intents</strong> works
+            <strong className="text-foreground">Ramp funds with NEAR Intents</strong> works
             inside the wallet. It takes USDC on Base, Arbitrum or Ethereum, USDT on
             Ethereum, ETH on Base or Ethereum, and Bitcoin, and delivers STRK to the
             account:
