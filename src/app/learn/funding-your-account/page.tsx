@@ -38,17 +38,9 @@ export default function LearnFundingYourAccountPage() {
             prior crypto.
           </p>
           <p>
-            In the wallet, <strong className="text-foreground">Fund your account</strong>{" "}
-            lists the ways to fund it. <strong className="text-foreground">Add money with
-            MoonPay</strong> opens MoonPay in a new tab, with the account address and
-            Starknet already filled in, to buy STRK by card or bank. MoonPay delivers it
-            straight to the account. Medialane never holds the money, and only the
-            account address is shared with MoonPay.
-          </p>
-          <p>
-            Any other on-ramp works the same way: the account address is pasted in as the
-            delivery address, Starknet is selected as the network, and the token is chosen
-            (STRK, ETH, or USDC are all supported on Medialane).
+            With an on-ramp, the account address is pasted in as the delivery address,
+            Starknet is selected as the network, and the token is chosen (STRK, ETH, or USDC
+            are all supported on Medialane).
           </p>
         </Section>
 

@@ -39,7 +39,7 @@ export default function TermsPage() {
           Please read these Terms of Use carefully before using the Medialane platform.
           By accessing or using Medialane, you agree to be bound by these terms.
         </p>
-        <p className="text-base text-muted-foreground">Last updated: March 14, 2026</p>
+        <p className="text-base text-muted-foreground">Last updated: December 6, 2026</p>
       </div>
 
       <div className="space-y-6">
