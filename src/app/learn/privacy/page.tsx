@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Lock, Eye, ShieldCheck } from "lucide-react";
+import { Lock, Eye, ShieldCheck, Wallet, Mail, KeyRound } from "lucide-react";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/learn/privacy" },
@@ -19,6 +19,12 @@ export const metadata: Metadata = {
       "Public authorship, private economics: what stays visible on-chain, what a creator can keep confidential, and why.",
   },
 };
+
+const BY_DESIGN = [
+  { icon: Wallet, title: "No account needed", desc: "On starknet.medialane.io you connect a wallet and start. No account, no email." },
+  { icon: Mail, title: "Email only for signing in", desc: "On medialane.io your email is used only for signing in and account notices. It is never part of your public profile, and nothing on-chain ties your wallet to it." },
+  { icon: KeyRound, title: "Your key stays on your device", desc: "The key is created on your device and is never sent to Medialane." },
+];
 
 const ALWAYS_PUBLIC = [
   { title: "Authorship", desc: "Who created a work, and when: timestamped and Berne-verifiable." },
@@ -39,6 +45,23 @@ export default function LearnPrivacyPage() {
 
       <div className="space-y-3">
         <span className="pill-badge">Privacy</span>
+        <h2 className="text-2xl font-bold">Privacy by design</h2>
+        <p className="text-muted-foreground leading-relaxed">
+          Medialane asks for only what it needs to work, and you choose what you share.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        {BY_DESIGN.map(({ icon: Icon, title, desc }) => (
+          <div key={title} className="bento-cell p-5 space-y-2">
+            <Icon className="h-5 w-5 text-primary" />
+            <p className="font-semibold">{title}</p>
+            <p className="text-sm text-muted-foreground leading-relaxed">{desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="space-y-3">
         <h2 className="text-2xl font-bold">Public Authorship, Private Economics</h2>
         <p className="text-muted-foreground leading-relaxed">
           Medialane is a provenance platform: authorship, ownership, and license terms are the
