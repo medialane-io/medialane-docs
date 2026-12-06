@@ -144,7 +144,7 @@ export default function TermsPage() {
             such as MoonPay, Layerswap and NEAR Intents. Medialane does not hold, convert or
             send your funds in these services, and they may have their own terms.
           </p>
-          <p>When you use Receive with NEAR Intents, you agree that:</p>
+          <p>When you use Ramp funds with NEAR Intents, you agree that:</p>
           <ul className="list-disc list-inside space-y-1">
             <li>
               Transfers are irreversible and carry network fees, price changes between the
