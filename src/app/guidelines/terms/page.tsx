@@ -39,7 +39,7 @@ export default function TermsPage() {
           Please read these Terms of Use carefully before using the Medialane platform.
           By accessing or using Medialane, you agree to be bound by these terms.
         </p>
-        <p className="text-base text-muted-foreground">Last updated: March 14, 2026</p>
+        <p className="text-base text-muted-foreground">Last updated: December 6, 2026</p>
       </div>
 
       <div className="space-y-6">
@@ -138,7 +138,45 @@ export default function TermsPage() {
           </p>
         </Section>
 
-        <Section num="8" title="Disclaimers">
+        <Section num="8" title="Funding Services From Other Companies">
+          <p>
+            The wallet offers ways to fund your account that are run by other companies,
+            such as MoonPay, Layerswap and NEAR Intents. Medialane does not hold, convert or
+            send your funds in these services, and they may have their own terms.
+          </p>
+          <p>When you use Receive with NEAR Intents, you agree that:</p>
+          <ul className="list-disc list-inside space-y-1">
+            <li>
+              Transfers are irreversible and carry network fees, price changes between the
+              quote and the conversion, and the risks of moving assets between blockchains
+            </li>
+            <li>
+              You accept the risks of wallet security, blockchain technology and digital
+              asset transactions, including loss from using a wrong address or network or
+              sending after the time shown
+            </li>
+            <li>
+              Prices, completion and availability are not guaranteed, and a transfer may be
+              delayed, refused or held for legal or security checks
+            </li>
+            <li>
+              The service is provided without warranties of any kind, express, implied or
+              statutory, from Intents Technology Limited, which operates it
+            </li>
+            <li>
+              You have no contract with, or rights against, Intents Technology Limited, and
+              you release it, its affiliates, and their officers, directors, employees,
+              contractors and agents from all liability
+            </li>
+          </ul>
+          <p>
+            You may not use these services if you are subject to sanctions, or if you are
+            located, organised or ordinarily resident in a place under comprehensive
+            sanctions or where the service is restricted.
+          </p>
+        </Section>
+
+        <Section num="9" title="Disclaimers">
           <p>
             THE SERVICE IS PROVIDED &ldquo;AS IS&rdquo; AND &ldquo;AS AVAILABLE&rdquo; WITHOUT WARRANTIES OF ANY
             KIND, EXPRESS OR IMPLIED. MEDIALANE DOES NOT WARRANT THAT THE SERVICE WILL
@@ -151,7 +189,7 @@ export default function TermsPage() {
           </p>
         </Section>
 
-        <Section num="9" title="Limitation of Liability">
+        <Section num="10" title="Limitation of Liability">
           <p>
             TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, MEDIALANE SHALL NOT BE
             LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE
@@ -160,7 +198,7 @@ export default function TermsPage() {
           </p>
         </Section>
 
-        <Section num="10" title="Governing Law">
+        <Section num="11" title="Governing Law">
           <p>
             These Terms shall be governed by and construed in accordance with applicable
             law. Any disputes arising under these Terms shall be subject to the exclusive
@@ -168,7 +206,7 @@ export default function TermsPage() {
           </p>
         </Section>
 
-        <Section num="11" title="Changes to Terms">
+        <Section num="12" title="Changes to Terms">
           <p>
             Medialane reserves the right to modify these Terms at any time. We will
             notify users of material changes by posting the updated Terms on the platform.
@@ -177,7 +215,7 @@ export default function TermsPage() {
           </p>
         </Section>
 
-        <Section num="12" title="Contact">
+        <Section num="13" title="Contact">
           <p>
             If you have questions about these Terms, contact us at{" "}
             <a href="mailto:legal@medialane.io" className="text-primary hover:underline">

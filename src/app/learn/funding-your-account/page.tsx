@@ -72,6 +72,33 @@ export default function LearnFundingYourAccountPage() {
             As with an exchange withdrawal, the address provided is the account address,
             and the destination network is Starknet.
           </p>
+          <p>
+            In the wallet, <strong className="text-foreground">Ramp with Layerswap</strong>{" "}
+            opens Layerswap with the account address and Starknet filled in. It moves USDC
+            and other tokens from exchanges such as Binance, Coinbase or OKX, or from
+            other networks, into the account.
+          </p>
+          <p>
+            <strong className="text-foreground">Receive with NEAR Intents</strong> works
+            inside the wallet. It takes USDC on Base, Arbitrum or Ethereum, USDT on
+            Ethereum, ETH on Base or Ethereum, and Bitcoin, and delivers STRK to the
+            account:
+          </p>
+          <ol className="list-decimal list-inside space-y-1">
+            <li>Choose the coin and network, and enter the amount.</li>
+            <li>
+              Enter a refund address: your own wallet on that same network, not an
+              exchange. The coin goes back there if it can&apos;t be converted.
+            </li>
+            <li>
+              Send the coin to the address shown, on the network shown, before the time
+              shown. Funds sent later may be lost.
+            </li>
+          </ol>
+          <p>
+            The wallet shows about how much STRK arrives before anything is sent. NEAR
+            Intents receives the account address, the refund address and the amount.
+          </p>
         </Section>
 
         <Section title="One Source of Truth for the Address">
