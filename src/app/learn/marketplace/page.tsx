@@ -4,14 +4,17 @@ import { Section, Code } from "@/components/docs";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/learn/marketplace" },
-  title: "Marketplace | Learn | Medialane",
+  title: "Marketplace | Learn",
   description: "How the Medialane marketplace works: venue-as-service, order lifecycle, atomic settlement, and fees at the platform layer.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "Marketplace | Learn | Medialane",
     description: "How the Medialane marketplace works: venue-as-service, order lifecycle, atomic settlement, and fees at the platform layer.",
     url: "https://docs.medialane.io/learn/marketplace",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "Marketplace | Learn | Medialane",
     description: "How the Medialane marketplace works: venue-as-service, order lifecycle, atomic settlement, and fees at the platform layer.",
   },

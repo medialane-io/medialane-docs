@@ -4,14 +4,17 @@ import { Section } from "@/components/docs";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/learn/ip-sponsorship" },
-  title: "IP Sponsorship | Learn | Medialane",
+  title: "IP Sponsorship | Learn",
   description: "Learn how IP Sponsorship lets either side start a deal: creators sell direct-settlement sponsorship licenses, sponsors can propose terms directly, with no escrow.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "IP Sponsorship | Learn | Medialane",
     description: "Learn how IP Sponsorship lets either side start a deal: creators sell direct-settlement sponsorship licenses, sponsors can propose terms directly, with no escrow.",
     url: "https://docs.medialane.io/learn/ip-sponsorship",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "IP Sponsorship | Learn | Medialane",
     description: "Learn how IP Sponsorship lets either side start a deal: creators sell direct-settlement sponsorship licenses, sponsors can propose terms directly, with no escrow.",
   },

@@ -4,14 +4,17 @@ import { Section } from "@/components/docs";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/learn/programmable-licensing" },
-  title: "Programmable Licensing | Learn | Medialane",
+  title: "Programmable Licensing | Learn",
   description: "Medialane's onchain licensing system: license terms in metadata, soft enforcement as the default, the immutable-at-mint invariant, and when contracts enforce.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "Programmable Licensing | Learn | Medialane",
     description: "Medialane's onchain licensing system: license terms in metadata, soft enforcement as the default, the immutable-at-mint invariant, and when contracts enforce.",
     url: "https://docs.medialane.io/learn/programmable-licensing",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "Programmable Licensing | Learn | Medialane",
     description: "Medialane's onchain licensing system: license terms in metadata, soft enforcement as the default, the immutable-at-mint invariant, and when contracts enforce.",
   },

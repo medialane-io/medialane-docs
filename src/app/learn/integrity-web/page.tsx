@@ -4,14 +4,17 @@ import { ExternalLink, Shield, Lock, Globe, Layers, FileCheck, Eye, Network, Bot
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/learn/integrity-web" },
-  title: "The Integrity Web | Learn | Medialane",
+  title: "The Integrity Web | Learn",
   description: "Understand the Integrity Web: the 10 axioms of digital freedom and how Medialane embodies each one through ZK proofs, smart contracts, and permissionless design.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "The Integrity Web | Learn | Medialane",
     description: "Understand the Integrity Web: the 10 axioms of digital freedom and how Medialane embodies each one through ZK proofs, smart contracts, and permissionless design.",
     url: "https://docs.medialane.io/learn/integrity-web",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "The Integrity Web | Learn | Medialane",
     description: "Understand the Integrity Web: the 10 axioms of digital freedom and how Medialane embodies each one through ZK proofs, smart contracts, and permissionless design.",
   },

@@ -3,14 +3,17 @@ import { FileText } from "lucide-react";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/guidelines/terms" },
-  title: "Terms of Use | Medialane",
+  title: "Terms of Use",
   description: "Terms of Use for the Medialane platform.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "Terms of Use | Medialane",
     description: "Terms of Use for the Medialane platform.",
     url: "https://docs.medialane.io/guidelines/terms",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "Terms of Use | Medialane",
     description: "Terms of Use for the Medialane platform.",
   },

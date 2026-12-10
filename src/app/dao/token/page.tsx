@@ -5,14 +5,17 @@ import { CANONICAL } from "@/lib/canonical";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/dao/token" },
-  title: "MDLN Token | Medialane DAO",
+  title: "MDLN Token | DAO",
   description: "The MDLN governance token: fixed supply, DAO treasury, voting rights, and participation for Medialane DAO members.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "MDLN Token | Medialane DAO",
     description: "The MDLN governance token: fixed supply, DAO treasury, voting rights, and participation for Medialane DAO members.",
     url: "https://docs.medialane.io/dao/token",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "MDLN Token | Medialane DAO",
     description: "The MDLN governance token: fixed supply, DAO treasury, voting rights, and participation for Medialane DAO members.",
   },

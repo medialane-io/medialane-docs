@@ -4,14 +4,17 @@ import { Section } from "@/components/docs";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/learn/rewards" },
-  title: "Rewards | Learn | Medialane",
+  title: "Rewards | Learn",
   description: "How XP works on Medialane, what earns it, and how it decides each share of the Creator's Fund.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "Rewards | Learn | Medialane",
     description: "How XP works on Medialane, what earns it, and how it decides each share of the Creator's Fund.",
     url: "https://docs.medialane.io/learn/rewards",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "Rewards | Learn | Medialane",
     description: "How XP works on Medialane, what earns it, and how it decides each share of the Creator's Fund.",
   },

@@ -4,14 +4,17 @@ import { BookOpen, Fingerprint, Image, Rocket, Store, Globe, Shield, FileText, A
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/learn" },
-  title: "Learn | Medialane",
+  title: "Learn",
   description: "Learn about NFTs, IP protection, blockchain technology, and how the platform works.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "Learn | Medialane",
     description: "Learn about NFTs, IP protection, blockchain technology, and how the Medialane platform works.",
     url: "https://docs.medialane.io/learn",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "Learn | Medialane",
     description: "Learn about NFTs, IP protection, blockchain technology, and how the Medialane platform works.",
   },

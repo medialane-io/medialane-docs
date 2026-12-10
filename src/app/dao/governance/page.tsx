@@ -3,14 +3,17 @@ import { Vote, ExternalLink, Clock, CheckCircle2, Users, Landmark } from "lucide
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/dao/governance" },
-  title: "Governance Charter | Medialane DAO",
+  title: "Governance Charter | DAO",
   description: "How Medialane DAO governance works: proposals, voting, quorum, and execution.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "Governance Charter | Medialane DAO",
     description: "How Medialane DAO governance works: proposals, voting, quorum, and execution.",
     url: "https://docs.medialane.io/dao/governance",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "Governance Charter | Medialane DAO",
     description: "How Medialane DAO governance works: proposals, voting, quorum, and execution.",
   },

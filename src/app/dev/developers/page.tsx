@@ -5,15 +5,18 @@ import { Section, Code } from "@/components/docs";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/dev/developers" },
-  title: "Developers | Medialane Docs",
+  title: "Developers",
   description: "Developer quickstart: portal setup, SDK integration, MDLN multiplier, and Medialane API patterns.",
   openGraph: {
-    title: "Developers | Medialane Docs",
+    images: ["/opengraph-image.png"],
+    title: "Developers | Medialane Documentation",
     description: "Developer quickstart: portal setup, SDK integration, MDLN multiplier, and Medialane API patterns.",
     url: "https://docs.medialane.io/dev/developers",
   },
   twitter: {
-    title: "Developers | Medialane Docs",
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
+    title: "Developers | Medialane Documentation",
     description: "Developer quickstart: portal setup, SDK integration, MDLN multiplier, and Medialane API patterns.",
   },
 };

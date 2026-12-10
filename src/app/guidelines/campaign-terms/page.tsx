@@ -4,14 +4,17 @@ import { Shield } from "lucide-react";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/guidelines/campaign-terms" },
-  title: "Campaign Terms | Medialane",
+  title: "Campaign Terms",
   description: "Medialane Creator Fund campaign participation terms and disclaimer.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "Campaign Terms | Medialane",
     description: "Medialane Creator Fund campaign participation terms and disclaimer.",
     url: "https://docs.medialane.io/guidelines/campaign-terms",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "Campaign Terms | Medialane",
     description: "Medialane Creator Fund campaign participation terms and disclaimer.",
   },

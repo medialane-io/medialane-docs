@@ -4,14 +4,17 @@ import { Section } from "@/components/docs";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/learn/funding-your-account" },
-  title: "Funding an Account | Learn | Medialane",
+  title: "Funding an Account | Learn",
   description: "How to get tokens into an account on Starknet: buying with a card through an on-ramp, withdrawing from an exchange, or moving assets in from another chain.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "Funding an Account | Learn | Medialane",
     description: "How to get tokens into an account on Starknet: buying with a card through an on-ramp, withdrawing from an exchange, or moving assets in from another chain.",
     url: "https://docs.medialane.io/learn/funding-your-account",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "Funding an Account | Learn | Medialane",
     description: "How to get tokens into an account on Starknet: buying with a card through an on-ramp, withdrawing from an exchange, or moving assets in from another chain.",
   },

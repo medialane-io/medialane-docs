@@ -9,8 +9,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/learn/certificate-emission" },
   title,
   description,
-  openGraph: { title, description, url: "https://docs.medialane.io/learn/certificate-emission" },
-  twitter: { title, description },
+  openGraph: { title, description, url: "https://docs.medialane.io/learn/certificate-emission", images: ["/opengraph-image.png"] },
+  twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image.png"] },
 };
 
 const certificateTraits = [

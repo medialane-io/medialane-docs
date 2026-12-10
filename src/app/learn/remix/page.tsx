@@ -4,14 +4,17 @@ import { Section, Code } from "@/components/docs";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/learn/remix" },
-  title: "NFT Remix | Learn | Medialane",
+  title: "NFT Remix | Learn",
   description: "How derivative works flow through Medialane: on-chain attribution, license propagation, soft enforcement, and the remix graph.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "NFT Remix | Learn | Medialane",
     description: "How derivative works flow through Medialane: on-chain attribution, license propagation, soft enforcement, and the remix graph.",
     url: "https://docs.medialane.io/learn/remix",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "NFT Remix | Learn | Medialane",
     description: "How derivative works flow through Medialane: on-chain attribution, license propagation, soft enforcement, and the remix graph.",
   },

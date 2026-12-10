@@ -5,11 +5,12 @@ import { DOCS_NAV } from "@/lib/docs-nav"
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/dev" },
-  title: "Developers | Medialane Docs",
+  title: "Developers",
   description:
     "Build on Medialane: the protocol, SDK, API, and contracts. Permissionless and verifiable, for people and AI agents alike.",
   openGraph: {
-    title: "Developers | Medialane Docs",
+    images: ["/opengraph-image.png"],
+    title: "Developers | Medialane Documentation",
     description:
       "Build on Medialane: the protocol, SDK, API, and contracts. Permissionless and verifiable, for people and AI agents alike.",
     url: "https://docs.medialane.io/dev",

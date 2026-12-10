@@ -5,16 +5,19 @@ import { Section } from "@/components/docs";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/learn/agent-payments" },
-  title: "Payments for AI Agents | Learn | Medialane",
+  title: "Payments for AI Agents | Learn",
   description:
     "How AI agents (and any software) pay to use Medialane: automatic, per-use micropayments in USDC that settle automatically, without a human in the loop. The x402 standard, in plain language.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "Payments for AI Agents | Learn | Medialane",
     description:
       "How AI agents and any software pay to use Medialane: automatic per-use micropayments in USDC that settle automatically, without a human in the loop.",
     url: "https://docs.medialane.io/learn/agent-payments",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "Payments for AI Agents | Learn | Medialane",
     description:
       "How AI agents and any software pay to use Medialane: automatic per-use micropayments in USDC that settle automatically, without a human in the loop.",

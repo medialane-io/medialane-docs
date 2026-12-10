@@ -4,14 +4,17 @@ import { Section } from "@/components/docs";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/learn/collection-drop" },
-  title: "NFT Drop | Learn | Medialane",
+  title: "NFT Drop | Learn",
   description: "Learn how to launch and collect NFT Drops on Medialane.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "NFT Drop | Learn | Medialane",
     description: "Learn how to launch and collect NFT Drops on Medialane.",
     url: "https://docs.medialane.io/learn/collection-drop",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "NFT Drop | Learn | Medialane",
     description: "Learn how to launch and collect NFT Drops on Medialane.",
   },

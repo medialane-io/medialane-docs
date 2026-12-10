@@ -5,14 +5,17 @@ import { CANONICAL } from "@/lib/canonical";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/dao" },
-  title: "DAO | Medialane",
+  title: "DAO",
   description: "Medialane DAO: community governance, constitution, MDLN token, and the path to full platform autonomy.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "DAO | Medialane",
     description: "Medialane DAO: community governance, constitution, MDLN token, and the path to full platform autonomy.",
     url: "https://docs.medialane.io/dao",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "DAO | Medialane",
     description: "Medialane DAO: community governance, constitution, MDLN token, and the path to full platform autonomy.",
   },

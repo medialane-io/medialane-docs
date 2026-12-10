@@ -7,14 +7,17 @@ import {
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/dao/airdrop" },
-  title: "Creator's Airdrop | Medialane DAO",
+  title: "Creator's Airdrop | DAO",
   description: "The Medialane Creator's Airdrop: a DAO-governed program distributing rewards to creators and early participants.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "Creator's Airdrop | Medialane DAO",
     description: "The Medialane Creator's Airdrop: a DAO-governed program distributing rewards to creators and early participants.",
     url: "https://docs.medialane.io/dao/airdrop",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "Creator's Airdrop | Medialane DAO",
     description: "The Medialane Creator's Airdrop: a DAO-governed program distributing rewards to creators and early participants.",
   },

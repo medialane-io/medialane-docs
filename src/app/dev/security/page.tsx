@@ -4,14 +4,17 @@ import { Section } from "@/components/docs";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/dev/security" },
-  title: "Security | Docs | Medialane",
+  title: "Security",
   description: "Security architecture, audit reports, risk disclosure, and monitoring for the Medialane protocol.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "Security | Docs | Medialane",
     description: "Security architecture, audit reports, risk disclosure, and monitoring for the Medialane protocol.",
     url: "https://docs.medialane.io/dev/security",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "Security | Docs | Medialane",
     description: "Security architecture, audit reports, risk disclosure, and monitoring for the Medialane protocol.",
   },

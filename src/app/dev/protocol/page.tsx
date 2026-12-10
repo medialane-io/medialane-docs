@@ -6,15 +6,18 @@ import { CONTRACTS } from "@/lib/contracts";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/dev/protocol" },
-  title: "Protocol | Medialane Docs",
+  title: "Protocol",
   description: "Technical specification of the Medialane onchain protocol: contracts, event model, order lifecycle, service registry, and indexer design.",
   openGraph: {
-    title: "Protocol | Medialane Docs",
+    images: ["/opengraph-image.png"],
+    title: "Protocol | Medialane Documentation",
     description: "Technical specification of the Medialane onchain protocol: contracts, event model, order lifecycle, service registry, and indexer design.",
     url: "https://docs.medialane.io/dev/protocol",
   },
   twitter: {
-    title: "Protocol | Medialane Docs",
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
+    title: "Protocol | Medialane Documentation",
     description: "Technical specification of the Medialane onchain protocol: contracts, event model, order lifecycle, service registry, and indexer design.",
   },
 };

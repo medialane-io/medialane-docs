@@ -4,14 +4,17 @@ import { Section } from "@/components/docs";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/guidelines/compliance" },
-  title: "Compliance | Medialane",
+  title: "Compliance",
   description: "Medialane's approach to regulatory compliance: KYC/AML, IP law, securities, taxation, sanctions, data protection, and DAO liability.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "Compliance | Medialane",
     description: "Medialane's approach to regulatory compliance: KYC/AML, IP law, securities, taxation, sanctions, data protection, and DAO liability.",
     url: "https://docs.medialane.io/guidelines/compliance",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "Compliance | Medialane",
     description: "Medialane's approach to regulatory compliance: KYC/AML, IP law, securities, taxation, sanctions, data protection, and DAO liability.",
   },

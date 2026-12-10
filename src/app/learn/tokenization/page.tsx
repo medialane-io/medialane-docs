@@ -3,14 +3,17 @@ import { Coins, Layers, DollarSign, Users } from "lucide-react";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/learn/tokenization" },
-  title: "Tokenization | Medialane Learn",
+  title: "Tokenization | Learn",
   description: "What tokenization means for intellectual property: turning creative works into tradeable digital assets.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "Tokenization | Medialane Learn",
     description: "What tokenization means for intellectual property: turning creative works into tradeable digital assets.",
     url: "https://docs.medialane.io/learn/tokenization",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "Tokenization | Medialane Learn",
     description: "What tokenization means for intellectual property: turning creative works into tradeable digital assets.",
   },

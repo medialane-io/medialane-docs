@@ -9,8 +9,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/learn/data-tokenization" },
   title,
   description,
-  openGraph: { title, description, url: "https://docs.medialane.io/learn/data-tokenization" },
-  twitter: { title, description },
+  openGraph: { title, description, url: "https://docs.medialane.io/learn/data-tokenization", images: ["/opengraph-image.png"] },
+  twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image.png"] },
 };
 
 const content: FlowContent = {

@@ -8,14 +8,17 @@ const description =
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/learn/identity" },
-  title: "Identity | Learn | Medialane",
+  title: "Identity | Learn",
   description,
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "Identity | Learn | Medialane",
     description,
     url: "https://docs.medialane.io/learn/identity",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "Identity | Learn | Medialane",
     description,
   },

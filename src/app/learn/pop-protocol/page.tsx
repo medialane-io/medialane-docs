@@ -4,14 +4,17 @@ import { Section } from "@/components/docs";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/learn/pop-protocol" },
-  title: "POP Protocol | Learn | Medialane",
+  title: "POP Protocol | Learn",
   description: "Learn how the POP Protocol issues on-chain proof-of-participation credentials for events, communities, and milestones.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "POP Protocol | Learn | Medialane",
     description: "Learn how the POP Protocol issues on-chain proof-of-participation credentials for events, communities, and milestones.",
     url: "https://docs.medialane.io/learn/pop-protocol",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "POP Protocol | Learn | Medialane",
     description: "Learn how the POP Protocol issues on-chain proof-of-participation credentials for events, communities, and milestones.",
   },

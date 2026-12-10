@@ -4,14 +4,17 @@ import { Section } from "@/components/docs";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/learn/protect-your-ip" },
-  title: "Protecting IP | Learn | Medialane",
+  title: "Protecting IP | Learn",
   description: "Understand the Berne Convention, cryptographic IP protection, and how Medialane and the Mediolano protocol protect creators in 181 countries.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "Protecting IP | Learn | Medialane",
     description: "Understand the Berne Convention, cryptographic IP protection, and how Medialane and the Mediolano protocol protect creators in 181 countries.",
     url: "https://docs.medialane.io/learn/protect-your-ip",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "Protecting IP | Learn | Medialane",
     description: "Understand the Berne Convention, cryptographic IP protection, and how Medialane and the Mediolano protocol protect creators in 181 countries.",
   },
