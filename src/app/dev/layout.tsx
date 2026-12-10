@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { PortfolioChipFilter } from "@medialane/ui";
+import { PortfolioChipFilter } from "@medialane/ui/portfolio-chip-filter";
 import { DOCS_TABS } from "@/lib/docs-nav";
 import { PageContainer } from "@/components/page-container";
 

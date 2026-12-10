@@ -1,4 +1,4 @@
-import type { NavCommandGroup } from "@medialane/ui";
+import type { NavCommandGroup } from "@medialane/ui/nav-command-menu";
 import {
   Zap, Info, LayoutGrid, BookOpen, FileCode2, FileCheck, LifeBuoy,
   Building2, Link2, Search,

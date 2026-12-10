@@ -15,6 +15,7 @@ const config: Config = {
 					"Inter",
 					"sans-serif"
 				],
+				display: ["var(--font-display)", "Inter", "sans-serif"],
 			},
 
 			colors: {

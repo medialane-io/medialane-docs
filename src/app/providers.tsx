@@ -1,15 +1,18 @@
 "use client";
 
 import { ThemeProvider } from "next-themes";
+import { LazyMotion } from "framer-motion";
 import { Toaster } from "sonner";
-import Link from "next/link";
 import { Menu } from "lucide-react";
-import { NavCommandMenu, useNavCommandMenu } from "@medialane/ui";
+import { NavCommandMenu, useNavCommandMenu } from "@medialane/ui/nav-command-menu";
 import { NAV_COMMANDS } from "@/lib/nav-commands";
 import { NavThemeToggle } from "@/components/nav-theme-toggle";
 import { TranslateButton } from "@/components/translate-button";
 import { Aurora } from "@/components/ui/aurora";
-import { MedialaneLogo } from "@/components/brand/medialane-logo";
+import { SiteFooter } from "@/components/site-footer";
+
+/** The command menu animates with framer-motion's lazy features, as in the other Medialane apps. */
+const loadMotionFeatures = () => import("@medialane/ui/motion-features").then((m) => m.default);
 
 function NavTrigger() {
   const { open } = useNavCommandMenu();
@@ -34,25 +37,7 @@ function Shell({ children }: { children: React.ReactNode }) {
           <NavTrigger />
         </div>
         <main className="min-w-0 flex-1 overflow-x-hidden">{children}</main>
-        <footer className="bg-background border-t border-border/60 px-6 py-8 mt-auto">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
-            <div className="flex items-center gap-2">
-              <MedialaneLogo />
-            </div>
-            <nav className="flex items-center gap-4 flex-wrap justify-center">
-              <Link href="/about" className="hover:text-foreground transition-colors">About</Link>
-              <Link href="/apps" className="hover:text-foreground transition-colors">Apps</Link>
-              <Link href="/learn" className="hover:text-foreground transition-colors">Learn</Link>
-              <Link href="/dev" className="hover:text-foreground transition-colors">Developers</Link>
-              <Link href="/guidelines" className="hover:text-foreground transition-colors">Guidelines</Link>
-              <Link href="/support" className="hover:text-foreground transition-colors">Support</Link>
-              <Link href="/dao" className="hover:text-foreground transition-colors">DAO</Link>
-              <Link href="/links" className="hover:text-foreground transition-colors">Links</Link>
-              <a href="https://x.com/medialane_io" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">X</a>
-            </nav>
-            <p className="text-base">© {new Date().getFullYear()} Medialane DAO</p>
-          </div>
-        </footer>
+        <SiteFooter />
       </div>
     </>
   );
@@ -62,7 +47,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
       <Aurora />
-      <Shell>{children}</Shell>
+      <LazyMotion features={loadMotionFeatures}>
+        <Shell>{children}</Shell>
+      </LazyMotion>
       <TranslateButton />
       <Toaster richColors position="bottom-right" />
     </ThemeProvider>
