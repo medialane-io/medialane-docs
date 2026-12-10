@@ -6,10 +6,11 @@ import { DocH2, DocH3, DocCodeBlock } from "@/components/docs/typography"
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/dev/sdk" },
-  title: "SDK | Medialane Docs",
+  title: "SDK",
   description: "@medialane/sdk: TypeScript client for the Medialane API and on-chain marketplace, minting, POP Protocol, and NFT Drop.",
   openGraph: {
-    title: "SDK | Medialane Docs",
+    images: ["/opengraph-image.png"],
+    title: "SDK | Medialane Documentation",
     description: "@medialane/sdk: TypeScript client for the Medialane API and on-chain marketplace, minting, POP Protocol, and NFT Drop.",
     url: "https://docs.medialane.io/dev/sdk",
   },

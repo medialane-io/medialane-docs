@@ -5,15 +5,18 @@ import { Section } from "@/components/docs";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/dev/architecture" },
-  title: "Architecture | Medialane Docs",
+  title: "Architecture",
   description: "The Medialane four-layer authority model: Chain, Indexer, SDK, and Apps. Six core primitives, the rebuild test, and the protocol vs. platform distinction.",
   openGraph: {
-    title: "Architecture | Medialane Docs",
+    images: ["/opengraph-image.png"],
+    title: "Architecture | Medialane Documentation",
     description: "The Medialane four-layer authority model: Chain, Indexer, SDK, and Apps. Six core primitives, the rebuild test, and the protocol vs. platform distinction.",
     url: "https://docs.medialane.io/dev/architecture",
   },
   twitter: {
-    title: "Architecture | Medialane Docs",
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
+    title: "Architecture | Medialane Documentation",
     description: "The Medialane four-layer authority model: Chain, Indexer, SDK, and Apps. Six core primitives, the rebuild test, and the protocol vs. platform distinction.",
   },
 };

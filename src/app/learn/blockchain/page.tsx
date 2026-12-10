@@ -3,14 +3,17 @@ import { Globe, Layers, Shield, Clock } from "lucide-react";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/learn/blockchain" },
-  title: "Blockchain | Medialane Learn",
+  title: "Blockchain | Learn",
   description: "Understand how blockchain technology works and why it matters for intellectual property and digital ownership.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "Blockchain | Medialane Learn",
     description: "Understand how blockchain technology works and why it matters for intellectual property and digital ownership.",
     url: "https://docs.medialane.io/learn/blockchain",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "Blockchain | Medialane Learn",
     description: "Understand how blockchain technology works and why it matters for intellectual property and digital ownership.",
   },

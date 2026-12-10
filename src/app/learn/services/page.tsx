@@ -4,14 +4,17 @@ import { Section } from "@/components/docs";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/learn/services" },
-  title: "Services | Learn | Medialane",
+  title: "Services | Learn",
   description: "How Medialane services work: the registry that defines what creators can do, canonical service IDs, and the full capability set.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "Services | Learn | Medialane",
     description: "How Medialane services work: the registry that defines what creators can do, canonical service IDs, and the full capability set.",
     url: "https://docs.medialane.io/learn/services",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "Services | Learn | Medialane",
     description: "How Medialane services work: the registry that defines what creators can do, canonical service IDs, and the full capability set.",
   },

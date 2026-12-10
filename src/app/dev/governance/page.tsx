@@ -4,14 +4,17 @@ import { Section } from "@/components/docs";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/dev/governance" },
-  title: "Governance | Docs | Medialane",
+  title: "Governance",
   description: "Medialane DAO: governance charter, membership, voting, treasury, and how decisions are made.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "Governance | Docs | Medialane",
     description: "Medialane DAO: governance charter, membership, voting, treasury, and how decisions are made.",
     url: "https://docs.medialane.io/dev/governance",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "Governance | Docs | Medialane",
     description: "Medialane DAO: governance charter, membership, voting, treasury, and how decisions are made.",
   },

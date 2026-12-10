@@ -3,14 +3,17 @@ import { Section } from "@/components/docs";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/learn/web3" },
-  title: "Web3 & Starknet | Learn | Medialane",
+  title: "Web3 & Starknet | Learn",
   description: "A beginner-friendly introduction to blockchain, Web3, Starknet, and zero-knowledge proof technology.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "Web3 & Starknet | Learn | Medialane",
     description: "A beginner-friendly introduction to blockchain, Web3, Starknet, and zero-knowledge proof technology.",
     url: "https://docs.medialane.io/learn/web3",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "Web3 & Starknet | Learn | Medialane",
     description: "A beginner-friendly introduction to blockchain, Web3, Starknet, and zero-knowledge proof technology.",
   },

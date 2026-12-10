@@ -5,11 +5,13 @@ export const metadata: Metadata = {
   title: "Contact",
   description: "Get in touch with the Medialane team: support, partnerships, and press inquiries.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "Contact Medialane",
     description: "Get in touch with the Medialane team: support, partnerships, and press inquiries.",
     url: "https://docs.medialane.io/contact",
   },
   twitter: {
+    images: ["/opengraph-image.png"],
     card: "summary",
     title: "Contact Medialane",
     description: "Get in touch with the Medialane team.",

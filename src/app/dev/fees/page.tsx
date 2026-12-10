@@ -7,15 +7,18 @@ import { PricingTable } from "@/components/docs/pricing-table";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/dev/fees" },
-  title: "Fees & Revenue | Medialane Docs",
+  title: "Fees & Revenue",
   description: "Canonical guide to Medialane fees, gas sponsorship, marketplace revenue, creators-fund flow, and Creator's Airdrop governance.",
   openGraph: {
-    title: "Fees & Revenue | Medialane Docs",
+    images: ["/opengraph-image.png"],
+    title: "Fees & Revenue | Medialane Documentation",
     description: "Canonical guide to Medialane fees, gas sponsorship, marketplace revenue, creators-fund flow, and Creator's Airdrop governance.",
     url: "https://docs.medialane.io/dev/fees",
   },
   twitter: {
-    title: "Fees & Revenue | Medialane Docs",
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
+    title: "Fees & Revenue | Medialane Documentation",
     description: "Canonical guide to Medialane fees, gas sponsorship, marketplace revenue, creators-fund flow, and Creator's Airdrop governance.",
   },
 };

@@ -4,14 +4,17 @@ import { Section } from "@/components/docs";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/learn/creator-coin" },
-  title: "Coin | Learn | Medialane",
+  title: "Coin | Learn",
   description: "Launch a coin with permanently-locked liquidity, or claim a coin already launched on Starknet.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "Coin | Learn | Medialane",
     description: "Launch a coin with permanently-locked liquidity, or claim a coin already launched on Starknet.",
     url: "https://docs.medialane.io/learn/creator-coin",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "Coin | Learn | Medialane",
     description: "Launch a coin with permanently-locked liquidity, or claim a coin already launched on Starknet.",
   },

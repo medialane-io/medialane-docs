@@ -4,14 +4,17 @@ import { Section } from "@/components/docs";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/learn/ip-club" },
-  title: "IP Club | Learn | Medialane",
+  title: "IP Club | Learn",
   description: "Learn how IP Club lets creators run membership clubs as tiered, tradeable on-chain assets on Medialane.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "IP Club | Learn | Medialane",
     description: "Learn how IP Club lets creators run membership clubs as tiered, tradeable on-chain assets on Medialane.",
     url: "https://docs.medialane.io/learn/ip-club",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "IP Club | Learn | Medialane",
     description: "Learn how IP Club lets creators run membership clubs as tiered, tradeable on-chain assets on Medialane.",
   },

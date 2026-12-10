@@ -4,14 +4,17 @@ import { Section } from "@/components/docs";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/guidelines/community" },
-  title: "Community Guidelines | Medialane",
+  title: "Community Guidelines",
   description: "Rules for community participation, content standards, fair markets, moderation, and how violations are handled on Medialane.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "Community Guidelines | Medialane",
     description: "Rules for community participation, content standards, fair markets, moderation, and how violations are handled on Medialane.",
     url: "https://docs.medialane.io/guidelines/community",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "Community Guidelines | Medialane",
     description: "Rules for community participation, content standards, fair markets, moderation, and how violations are handled on Medialane.",
   },

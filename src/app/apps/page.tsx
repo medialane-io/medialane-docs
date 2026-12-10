@@ -9,14 +9,17 @@ import { PageContainer } from "@/components/page-container";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/apps" },
-  title: "Apps | Medialane",
+  title: "Apps",
   description: "Explore all Medialane applications: marketplace, Web3 dApp, developer portal, and DAO governance.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "Apps | Medialane",
     description: "Explore all Medialane applications: marketplace, Web3 dApp, developer portal, and DAO governance.",
     url: "https://docs.medialane.io/apps",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "Apps | Medialane",
     description: "Explore all Medialane applications: marketplace, Web3 dApp, developer portal, and DAO governance.",
   },

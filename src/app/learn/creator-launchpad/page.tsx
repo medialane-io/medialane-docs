@@ -4,14 +4,17 @@ import { Section } from "@/components/docs";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/learn/creator-launchpad" },
-  title: "Creator Launchpad | Learn | Medialane",
+  title: "Creator Launchpad | Learn",
   description: "Learn how to create NFTs, collections and coins on the Creator Launchpad.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "Creator Launchpad | Learn | Medialane",
     description: "Learn how to create NFTs, collections and coins on the Creator Launchpad.",
     url: "https://docs.medialane.io/learn/creator-launchpad",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "Creator Launchpad | Learn | Medialane",
     description: "Learn how to create NFTs, collections and coins on the Creator Launchpad.",
   },

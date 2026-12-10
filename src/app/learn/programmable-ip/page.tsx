@@ -4,14 +4,17 @@ import { Code2, GitBranch, Shield, FileText } from "lucide-react";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/learn/programmable-ip" },
-  title: "Programmable IP | Medialane Learn",
+  title: "Programmable IP | Learn",
   description: "How programmable intellectual property works: on-chain authorship records, machine-readable licensing terms, and verifiable provenance.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "Programmable IP | Medialane Learn",
     description: "How programmable intellectual property works: on-chain authorship records, machine-readable licensing terms, and verifiable provenance.",
     url: "https://docs.medialane.io/learn/programmable-ip",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "Programmable IP | Medialane Learn",
     description: "How programmable intellectual property works: on-chain authorship records, machine-readable licensing terms, and verifiable provenance.",
   },

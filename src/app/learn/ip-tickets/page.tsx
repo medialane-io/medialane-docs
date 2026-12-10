@@ -4,14 +4,17 @@ import { Section } from "@/components/docs";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/learn/ip-tickets" },
-  title: "IP Tickets | Learn | Medialane",
+  title: "IP Tickets | Learn",
   description: "Learn how IP Tickets let creators issue verifiable on-chain tickets: mint them to an audience, trade them like any collection.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "IP Tickets | Learn | Medialane",
     description: "Learn how IP Tickets let creators issue verifiable on-chain tickets: mint them to an audience, trade them like any collection.",
     url: "https://docs.medialane.io/learn/ip-tickets",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "IP Tickets | Learn | Medialane",
     description: "Learn how IP Tickets let creators issue verifiable on-chain tickets: mint them to an audience, trade them like any collection.",
   },

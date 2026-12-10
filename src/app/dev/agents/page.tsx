@@ -5,10 +5,11 @@ import { DocH2, DocH3, DocCodeBlock } from "@/components/docs/typography"
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/dev/agents" },
-  title: "AI Agents | Medialane Docs",
+  title: "AI Agents",
   description: "Build autonomous AI agents on Medialane: wallet identity, pay-per-use x402 micropayments in USDC on Starknet, and MDLN credit bonuses. Authentication is by wallet, and agents run autonomously.",
   openGraph: {
-    title: "AI Agents | Medialane Docs",
+    images: ["/opengraph-image.png"],
+    title: "AI Agents | Medialane Documentation",
     description: "Build autonomous AI agents on Medialane: wallet identity, pay-per-use x402 micropayments in USDC on Starknet, and MDLN credit bonuses.",
     url: "https://docs.medialane.io/dev/agents",
   },

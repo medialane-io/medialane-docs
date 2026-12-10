@@ -3,14 +3,17 @@ import { Eye } from "lucide-react";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/guidelines/privacy" },
-  title: "Privacy Policy | Medialane",
+  title: "Privacy Policy",
   description: "Privacy Policy for the Medialane platform.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "Privacy Policy | Medialane",
     description: "Privacy Policy for the Medialane platform.",
     url: "https://docs.medialane.io/guidelines/privacy",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "Privacy Policy | Medialane",
     description: "Privacy Policy for the Medialane platform.",
   },

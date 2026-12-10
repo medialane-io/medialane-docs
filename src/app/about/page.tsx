@@ -9,14 +9,17 @@ import { PageContainer } from "@/components/page-container";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/about" },
-  title: "About | Medialane",
+  title: "About",
   description: "Medialane is a monetization hub for the creative economy: turn intellectual property into revenue streams with full sovereignty. Open, permissionless, immutable. Live on Starknet.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "About | Medialane",
     description: "Medialane is a monetization hub for the creative economy: turn intellectual property into revenue streams with full sovereignty. Open, permissionless, immutable. Live on Starknet.",
     url: "https://docs.medialane.io/about",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "About | Medialane",
     description: "Medialane is a monetization hub for the creative economy: turn intellectual property into revenue streams with full sovereignty. Open, permissionless, immutable. Live on Starknet.",
   },

@@ -22,7 +22,7 @@ export default function SearchPage() {
         </div>
         <h1 className="text-3xl font-bold">Find answers</h1>
         <p className="text-muted-foreground max-w-2xl leading-relaxed">
-          Browse the current knowledge hub by topic. Product education lives here;
+          Browse the documentation by topic. Product education lives here;
           DAO, MDLN, treasury, and canonical governance records live at medialane.org.
         </p>
       </div>

@@ -239,7 +239,6 @@ export function HomePage() {
         <div className="aurora-blue w-[360px] h-[360px] -top-12 right-0 animate-blob-slow" style={{ position: "absolute" }} />
 
         <div className="relative space-y-6 py-12 px-2 max-w-3xl">
-          <span className="pill-badge">Knowledge Hub</span>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.05]">
             Medialane<br /> <span className="gradient-text">documentation.</span>

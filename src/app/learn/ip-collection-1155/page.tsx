@@ -3,14 +3,17 @@ import { Section } from "@/components/docs";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/learn/ip-collection-1155" },
-  title: "Limited Edition NFT | Learn | Medialane",
+  title: "Limited Edition NFT | Learn",
   description: "Learn how Limited Edition NFTs and their ERC-1155 collections work on Medialane.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "Limited Edition NFT | Learn | Medialane",
   description: "Learn how Limited Edition NFTs and their ERC-1155 collections work on Medialane.",
     url: "https://docs.medialane.io/learn/ip-collection-1155",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "Limited Edition NFT | Learn | Medialane",
   description: "Learn how Limited Edition NFTs and their ERC-1155 collections work on Medialane.",
   },

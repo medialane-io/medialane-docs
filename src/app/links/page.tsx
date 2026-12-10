@@ -4,14 +4,17 @@ import { PageContainer } from "@/components/page-container";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/links" },
-  title: "Links | Medialane",
+  title: "Links",
   description: "Connect with Medialane: official social media, community channels, and developer resources.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "Links | Medialane",
     description: "Connect with Medialane: official social media, community channels, and developer resources.",
     url: "https://docs.medialane.io/links",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "Links | Medialane",
     description: "Connect with Medialane: official social media, community channels, and developer resources.",
   },

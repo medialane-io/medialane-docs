@@ -8,12 +8,15 @@ export const metadata: Metadata = {
   description:
     "Public authorship, private economics: what stays visible on-chain, what a creator can keep confidential, and why.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "Privacy on Medialane | Learn",
     description:
       "Public authorship, private economics: what stays visible on-chain, what a creator can keep confidential, and why.",
     url: "https://docs.medialane.io/learn/privacy",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "Privacy on Medialane | Learn",
     description:
       "Public authorship, private economics: what stays visible on-chain, what a creator can keep confidential, and why.",

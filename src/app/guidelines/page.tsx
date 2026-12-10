@@ -4,14 +4,17 @@ import { Users, User, FileText, Eye, Scale, ArrowRight, Megaphone } from "lucide
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/guidelines" },
-  title: "Guidelines | Medialane",
+  title: "Guidelines",
   description: "Community standards, user policies, terms of use, privacy policy, and compliance guidelines for the Medialane platform.",
   openGraph: {
+    images: ["/opengraph-image.png"],
     title: "Guidelines | Medialane",
     description: "Community standards, user policies, terms of use, privacy policy, and compliance guidelines for the Medialane platform.",
     url: "https://docs.medialane.io/guidelines",
   },
   twitter: {
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
     title: "Guidelines | Medialane",
     description: "Community standards, user policies, terms of use, privacy policy, and compliance guidelines for the Medialane platform.",
   },

@@ -5,10 +5,11 @@ import { PricingTable } from "@/components/docs/pricing-table"
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/dev/api" },
-  title: "API Reference | Medialane Docs",
+  title: "API Reference",
   description: "Full REST API reference for Medialane: orders, collections, minting, tokens, intents, profiles, comments, and more.",
   openGraph: {
-    title: "API Reference | Medialane Docs",
+    images: ["/opengraph-image.png"],
+    title: "API Reference | Medialane Documentation",
     description: "Full REST API reference for Medialane: orders, collections, minting, tokens, intents, profiles, comments, and more.",
     url: "https://docs.medialane.io/dev/api",
   },

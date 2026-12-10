@@ -1,8 +1,8 @@
-# Medialane Docs
+# Medialane Documentation
 
 **Documentation for creating, collecting and building on Medialane.**
 
-[docs.medialane.io](https://docs.medialane.io) is the knowledge hub of the Medialane platform.
+[docs.medialane.io](https://docs.medialane.io) is the documentation site of the Medialane platform.
 
 ## What's inside
 

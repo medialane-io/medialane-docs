@@ -9,25 +9,26 @@ const inter = Inter({ subsets: ["latin"], display: "swap" });
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://docs.medialane.io"),
   title: {
-    default: "Medialane Docs: Knowledge Hub",
-    template: "%s | Medialane Docs",
+    default: "Medialane Documentation",
+    template: "%s | Medialane Documentation",
   },
   description: "Documentation, guides, support, and institutional content for the Medialane creator capital markets platform on Starknet.",
   keywords: ["Medialane", "NFT", "IP", "Docs", "Learn", "Starknet", "Creator", "Documentation", "DAO", "MDLN", "Smart Contracts"],
   authors: [{ name: "Medialane" }],
+  manifest: "/manifest.webmanifest",
   openGraph: {
     type: "website",
     locale: "en_US",
-    title: "Medialane Docs: Knowledge Hub",
+    title: "Medialane Documentation",
     description: "Documentation, guides, and institutional content for Medialane creator capital markets on Starknet.",
-    siteName: "Medialane Docs",
+    siteName: "Medialane Documentation",
     url: "https://docs.medialane.io",
   },
   twitter: {
     card: "summary_large_image",
     site: "@medialane_io",
     creator: "@medialane_io",
-    title: "Medialane Docs: Knowledge Hub",
+    title: "Medialane Documentation",
     description: "Documentation, guides, and institutional content for Medialane creator capital markets on Starknet.",
   },
 };
@@ -53,7 +54,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   "@type": "WebSite",
                   "@id": "https://docs.medialane.io/#website",
                   "url": "https://docs.medialane.io",
-                  "name": "Medialane Docs",
+                  "name": "Medialane Documentation",
                   "description": "Documentation, guides, and institutional content for Medialane creator capital markets on Starknet.",
                   "publisher": { "@id": "https://docs.medialane.io/#organization" },
                   "potentialAction": {

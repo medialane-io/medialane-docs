@@ -4,15 +4,18 @@ import { CONTRACTS_BY_CATEGORY } from "@/lib/contracts";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/dev/contracts" },
-  title: "Contracts | Medialane Docs",
+  title: "Contracts",
   description: "Medialane smart contracts on Starknet Mainnet: immutable, permissionless, open source Cairo contracts with real deployed addresses.",
   openGraph: {
-    title: "Contracts | Medialane Docs",
+    images: ["/opengraph-image.png"],
+    title: "Contracts | Medialane Documentation",
     description: "Medialane smart contracts on Starknet Mainnet: immutable, permissionless, open source Cairo contracts with real deployed addresses.",
     url: "https://docs.medialane.io/dev/contracts",
   },
   twitter: {
-    title: "Contracts | Medialane Docs",
+    card: "summary_large_image",
+    images: ["/opengraph-image.png"],
+    title: "Contracts | Medialane Documentation",
     description: "Medialane smart contracts on Starknet Mainnet: immutable, permissionless, open source Cairo contracts with real deployed addresses.",
   },
 };
