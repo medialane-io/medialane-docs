@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { PortfolioChipFilter } from "@medialane/ui";
+import { PortfolioChipFilter } from "@medialane/ui/portfolio-chip-filter";
 import { PageContainer } from "@/components/page-container";
 
 const DAO_NAV = [
