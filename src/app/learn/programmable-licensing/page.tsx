@@ -23,14 +23,16 @@ export const metadata: Metadata = {
 function LicenseRow({ name, description }: { name: string; description: string }) {
   return (
     <div className="bento-cell px-4 py-3 flex items-start gap-3">
-      <span className="font-mono text-xs bg-primary/10 text-primary px-2 py-1 rounded-md shrink-0 mt-0.5">{name}</span>
-      <p className="text-base text-muted-foreground leading-relaxed">{description}</p>
+      <div>
+        <p className="text-base font-semibold text-foreground">{name}</p>
+        <p className="text-base text-muted-foreground leading-relaxed">{description}</p>
+      </div>
     </div>
   );
 }
 
 const CORE_TRAITS = [
-  { trait: "License", desc: "The preset: CC BY-SA (default), CC BY, CC0, All Rights Reserved, or Custom." },
+  { trait: "License", desc: "The preset: Creative Commons Attribution-ShareAlike (CC BY-SA, the default), Creative Commons Attribution (CC BY), Creative Commons Zero, Public Domain (CC0), All Rights Reserved, or Custom License." },
   { trait: "Commercial Use", desc: "Whether the work may be used commercially, and by whom." },
   { trait: "Derivatives", desc: "Whether derivative works are permitted, and under what conditions." },
   { trait: "Attribution", desc: "Whether credit to the original creator is required." },
@@ -101,11 +103,11 @@ export default function LearnProgrammableLicensingPage() {
 
         <Section title="License Presets">
           <div className="space-y-2">
-            <LicenseRow name="CC BY-SA" description="Attribution + ShareAlike, the default. Free to use and adapt with credit. Derivatives must carry the same license. The most creator-protective open license." />
-            <LicenseRow name="CC BY" description="Attribution: free to use and adapt with credit. Derivatives can use any license." />
-            <LicenseRow name="CC0" description="Public Domain dedication. Creator waives all rights. Anyone can use for any purpose, without attribution." />
-            <LicenseRow name="ARR" description="All Rights Reserved. Full copyright retained by the creator. No use permitted beyond viewing." />
-            <LicenseRow name="Custom" description="Creator-defined terms specified as freeform text alongside the structured attributes." />
+            <LicenseRow name="Creative Commons Attribution-ShareAlike (CC BY-SA)" description="The default. Free to use and adapt with credit. Derivatives must carry the same license. The most creator-protective open license." />
+            <LicenseRow name="Creative Commons Attribution (CC BY)" description="Free to use and adapt with credit. Derivatives can use any license." />
+            <LicenseRow name="Creative Commons Zero, Public Domain (CC0)" description="Public Domain dedication. Creator waives all rights. Anyone can use for any purpose, without attribution." />
+            <LicenseRow name="All Rights Reserved" description="Full copyright retained by the creator. No use permitted beyond viewing." />
+            <LicenseRow name="Custom License" description="Creator-defined terms specified as freeform text alongside the structured attributes." />
           </div>
         </Section>
 
