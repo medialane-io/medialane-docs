@@ -27,8 +27,8 @@ const LAYERS = [
     label: "Chain",
     icon: Lock,
     color: "text-brand-purple",
-    bg: "bg-brand-purple/10",
-    border: "border-brand-purple/20",
+    bg: "bg-brand-purple",
+    border: "border-border",
     role: "Contracts, state, immutable rules, on-chain events",
     detail: "Deployed Cairo smart contracts on Starknet mainnet. Once deployed, the rules are fixed. Every state change emits an event. This layer is the source of truth; everything above it is a view.",
   },
@@ -37,8 +37,8 @@ const LAYERS = [
     label: "Indexer",
     icon: Database,
     color: "text-brand-blue",
-    bg: "bg-brand-blue/10",
-    border: "border-brand-blue/20",
+    bg: "bg-brand-blue",
+    border: "border-border",
     role: "Event reducer: reads chain, writes a queryable cache",
     detail: "The indexer is a deterministic function: it reads on-chain events and produces a queryable cache. Drop the database and it rebuilds from scratch. It adds nothing; it only reduces what the chain already recorded.",
   },
@@ -47,8 +47,8 @@ const LAYERS = [
     label: "SDK",
     icon: Package,
     color: "text-brand-orange",
-    bg: "bg-brand-orange/10",
-    border: "border-brand-orange/20",
+    bg: "bg-brand-orange",
+    border: "border-border",
     role: "Typed lens over the indexer + service registry",
     detail: "The @medialane/sdk package is a typed interface to the API. The SDK hosts the service registry, the canonical map from service IDs to capability sets.",
   },
@@ -57,8 +57,8 @@ const LAYERS = [
     label: "Apps",
     icon: Monitor,
     color: "text-brand-rose",
-    bg: "bg-brand-rose/10",
-    border: "border-brand-rose/20",
+    bg: "bg-brand-rose",
+    border: "border-border",
     role: "Views, UX, platform-layer fees, curation, house rules",
     detail: "medialane.io, the developer portal, and every other app built on the SDK. Apps can add house rules and platform-layer fees. They cannot override what the contracts say.",
   },
@@ -69,42 +69,42 @@ const PRIMITIVES = [
     label: "Asset",
     icon: Box,
     color: "text-brand-purple",
-    bg: "bg-brand-purple/10",
+    bg: "bg-brand-purple",
     def: "A digital good on chain. Its identity is (chain, contract, tokenId).",
   },
   {
     label: "Account",
     icon: Star,
     color: "text-brand-blue",
-    bg: "bg-brand-blue/10",
+    bg: "bg-brand-blue",
     def: "The actor: a person, an organization or an AI agent, appearing on the chain as an address. See /learn/identity.",
   },
   {
     label: "Service",
     icon: Package,
     color: "text-brand-orange",
-    bg: "bg-brand-orange/10",
+    bg: "bg-brand-orange",
     def: "A registered behavior set: what actions a creator can take on an asset. Capabilities: list, buy, mint, transfer, remix, and more. See /learn/services.",
   },
   {
     label: "License",
     icon: FileText,
     color: "text-brand-rose",
-    bg: "bg-brand-rose/10",
+    bg: "bg-brand-rose",
     def: "Programmable IP rights encoded in token metadata as attributes. Soft-enforced by default. Immutable at mint.",
   },
   {
     label: "Order",
     icon: ShoppingCart,
     color: "text-primary",
-    bg: "bg-primary/10",
+    bg: "bg-primary",
     def: "A signed proposal: one offer, one consideration. The orderHash is permanent on-chain record. Settlement is atomic.",
   },
   {
     label: "Event",
     icon: Zap,
     color: "text-brand-purple",
-    bg: "bg-brand-purple/10",
+    bg: "bg-brand-purple",
     def: "An on-chain occurrence emitted by a contract. The indexer is an event reducer: a deterministic function of the event log.",
   },
 ];
@@ -114,12 +114,8 @@ export default function DocsArchitecturePage() {
     <div className="space-y-10">
 
       <div className="space-y-2">
-        <div className="flex items-center gap-2">
-          <Layers className="h-5 w-5 text-primary" />
-          <span className="text-xs font-semibold uppercase tracking-widest text-primary/70">Architecture</span>
-        </div>
-        <h2 className="text-2xl font-bold">Architecture</h2>
-        <p className="text-muted-foreground text-lg leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Architecture</h1>
+        <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl">
           Medialane is built on a four-layer authority model. Each layer has one job.
           Authority flows downward only: apps cannot override the SDK, the SDK cannot
           override the indexer, and nothing overrides the contracts.
@@ -131,13 +127,13 @@ export default function DocsArchitecturePage() {
         <Section title="The Four Layers">
           <div className="space-y-3">
             {LAYERS.map(({ num, label, icon: Icon, color, bg, border, role, detail }) => (
-              <div key={num} className={`bento-cell border ${border} p-5 flex gap-4`}>
-                <div className={`h-10 w-10 rounded-xl ${bg} flex items-center justify-center shrink-0`}>
-                  <Icon className={`h-5 w-5 ${color}`} />
+              <div key={num} className={`surface p-5 flex gap-4`}>
+                <div className={`h-10 w-10 rounded-xl flex items-center justify-center shrink-0 ${bg}`}>
+                  <Icon className={`h-5 w-5 text-white`} />
                 </div>
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className={`text-xs font-mono ${color}`}>{num}</span>
+                    <span className="text-xs font-mono text-muted-foreground">{num}</span>
                     <p className="font-bold text-foreground">{label}</p>
                     <span className="text-sm text-muted-foreground">: {role}</span>
                   </div>
@@ -154,7 +150,7 @@ export default function DocsArchitecturePage() {
         </Section>
 
         <Section title="The Rebuild Test">
-          <div className="bento-cell border border-brand-orange/20 bg-brand-orange/5 p-5 space-y-3">
+          <div className="surface bg-muted p-5 space-y-3">
             <p className="font-bold text-foreground">Drop the database. Can everything reconstruct?</p>
             <p className="text-base text-muted-foreground leading-relaxed">
               If a piece of state can be reconstructed by replaying on-chain events and fetching
@@ -171,12 +167,12 @@ export default function DocsArchitecturePage() {
         <Section title="Six Core Primitives">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {PRIMITIVES.map(({ label, icon: Icon, color, bg, def }) => (
-              <div key={label} className="bento-cell p-4 space-y-2">
+              <div key={label} className="surface p-4 space-y-2">
                 <div className="flex items-center gap-2">
-                  <div className={`h-7 w-7 rounded-lg ${bg} flex items-center justify-center`}>
-                    <Icon className={`h-4 w-4 ${color}`} />
+                  <div className={`h-7 w-7 rounded-lg flex items-center justify-center ${bg}`}>
+                    <Icon className={`h-4 w-4 text-white`} />
                   </div>
-                  <p className={`font-bold text-base ${color}`}>{label}</p>
+                  <p className="font-semibold text-base text-foreground">{label}</p>
                 </div>
                 <p className="text-base text-muted-foreground leading-relaxed">{def}</p>
               </div>
@@ -186,7 +182,7 @@ export default function DocsArchitecturePage() {
 
         <Section title="Protocol vs. Platform">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="bento-cell border border-brand-purple/20 p-5 space-y-3">
+            <div className="surface p-5 space-y-3">
               <p className="font-bold text-foreground">Protocol</p>
               <ul className="space-y-1.5 text-sm">
                 {[
@@ -203,7 +199,7 @@ export default function DocsArchitecturePage() {
                 ))}
               </ul>
             </div>
-            <div className="bento-cell border border-brand-rose/20 p-5 space-y-3">
+            <div className="surface p-5 space-y-3">
               <p className="font-bold text-foreground">Platform</p>
               <ul className="space-y-1.5 text-sm">
                 {[
@@ -228,9 +224,9 @@ export default function DocsArchitecturePage() {
           </p>
           <p className="text-base">
             See{" "}
-            <Link href="/dev/protocol" className="text-primary hover:underline">Protocol Specification</Link>
+            <Link href="/dev/protocol" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Protocol Specification</Link>
             {" "}for contract addresses and the event model, and{" "}
-            <Link href="/learn/services" className="text-primary hover:underline">Services</Link>
+            <Link href="/learn/services" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Services</Link>
             {" "}for how the service registry works.
           </p>
         </Section>

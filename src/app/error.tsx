@@ -17,16 +17,16 @@ export default function GlobalError({
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[60vh] px-4 text-center space-y-6">
-      <div className="h-14 w-14 rounded-2xl bg-destructive/10 flex items-center justify-center">
-        <AlertTriangle className="h-7 w-7 text-destructive" />
+      <div className="h-14 w-14 rounded-2xl bg-destructive flex items-center justify-center">
+        <AlertTriangle className="h-7 w-7 text-white" />
       </div>
       <div className="space-y-2">
-        <h1 className="text-2xl font-bold">Something went wrong</h1>
+        <h1 className="font-display text-2xl font-semibold">Something went wrong</h1>
         <p className="text-muted-foreground text-base max-w-xs">
           An unexpected error occurred. Please try again or refresh the page.
         </p>
         {error.digest && (
-          <p className="text-[11px] text-muted-foreground/60 font-mono">
+          <p className="text-[11px] text-muted-foreground font-mono">
             Error ID: {error.digest}
           </p>
         )}

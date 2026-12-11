@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BookOpen, Fingerprint, Image, Rocket, Store, Globe, Shield, FileText, Award, Package, GitBranch, Layers, ArrowRight, Bot, Ticket, Users, Handshake, Lock, Code2, Coins, Eye, KeyRound, Wallet } from "lucide-react";
+import { Fingerprint, Image, Rocket, Store, Globe, Shield, FileText, Award, Package, GitBranch, Layers, ArrowRight, Bot, Ticket, Users, Handshake, Lock, Code2, Coins, Eye, KeyRound, Wallet } from "lucide-react";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/learn" },
@@ -195,10 +195,10 @@ export default function LearnPage() {
   return (
     <div className="space-y-10">
       <div className="space-y-3">
-        <div className="flex items-center gap-2">
-          <BookOpen className="h-5 w-5 text-primary" />
-          <span className="text-sm font-medium text-primary">Knowledge Base</span>
-        </div>
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Learn</h1>
+        <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl">
+          Understand IP ownership, blockchain technology, and how Medialane works.
+        </p>
         <p className="text-muted-foreground leading-relaxed max-w-2xl">
           Whether a creator is exploring blockchain for the first time or a developer is
           building on top of the Medialane protocol, this section covers everything needed
@@ -211,16 +211,16 @@ export default function LearnPage() {
           <Link
             key={href}
             href={href}
-            className="group bento-cell p-5 hover:border-primary/40 transition-colors"
+            className="surface p-5"
           >
             <div className="flex items-start gap-4">
-              <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/15 transition-colors">
-                <Icon className="h-5 w-5 text-primary" />
+              <div className="h-10 w-10 rounded-xl bg-primary flex items-center justify-center shrink-0">
+                <Icon className="h-5 w-5 text-white" />
               </div>
               <div className="space-y-1 flex-1 min-w-0">
                 <div className="flex items-center justify-between gap-2">
                   <p className="font-semibold text-base">{title}</p>
-                  <ArrowRight className="h-4 w-4 text-muted-foreground/50 group-hover:text-primary group-hover:translate-x-0.5 transition-all shrink-0" />
+                  <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0" />
                 </div>
                 <p className="text-base text-muted-foreground leading-relaxed">{description}</p>
               </div>

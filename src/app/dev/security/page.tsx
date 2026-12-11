@@ -24,8 +24,8 @@ export default function DocsSecurityPage() {
   return (
     <div className="space-y-10">
       <div className="space-y-2">
-        <h2 className="text-2xl font-bold">Security</h2>
-        <p className="text-muted-foreground text-lg leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Security</h1>
+        <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl">
           This page documents the security properties of the Medialane contracts,
           the current audit status, known risks, and how to report vulnerabilities.
         </p>
@@ -56,7 +56,7 @@ export default function DocsSecurityPage() {
                 desc: "The contracts include no pause function or circuit breaker, so no admin can stop the protocol. Fixes are delivered by redeploying a new contract.",
               },
             ].map(({ icon: Icon, title, desc }) => (
-              <div key={title} className="bento-cell p-4 space-y-2">
+              <div key={title} className="surface p-4 space-y-2">
                 <div className="flex items-center gap-2">
                   <Icon className="h-4 w-4 text-primary" />
                   <p className="text-base font-semibold text-foreground">{title}</p>
@@ -69,10 +69,10 @@ export default function DocsSecurityPage() {
 
         <Section title="Audit Status">
           <div className="space-y-2">
-            <div className="bento-cell px-4 py-3 space-y-1">
+            <div className="surface px-4 py-3 space-y-1">
               <div className="flex items-center justify-between">
                 <p className="text-base font-semibold text-foreground">Marketplace &amp; collection contracts: core team review</p>
-                <span className="text-[10px] font-medium text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-full">Fixes deployed June 2026</span>
+                <span className="text-[10px] font-medium text-emerald-500 bg-muted px-2 py-0.5 rounded-full">Fixes deployed June 2026</span>
               </div>
               <p className="text-base text-muted-foreground">
                 The core development team reviewed these contracts. Findings were fixed and the contracts redeployed in June 2026.
@@ -97,7 +97,7 @@ export default function DocsSecurityPage() {
         </Section>
 
         <Section title="Risk Disclosure">
-          <div className="bento-cell p-4 border-amber-500/30 bg-amber-500/5 space-y-2">
+          <div className="surface p-4 bg-muted space-y-2">
             <p className="text-base font-semibold text-foreground flex items-center gap-2">
               <AlertTriangle className="h-4 w-4 text-amber-500" />
               Important Notice
@@ -123,7 +123,7 @@ export default function DocsSecurityPage() {
           <p>
             Security vulnerabilities in the Medialane platform or the
             Mediolano protocol should be reported responsibly to{" "}
-            <a href="mailto:security@medialane.io" className="text-primary hover:underline">
+            <a href="mailto:security@medialane.io" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">
               security@medialane.io
             </a>
             . Do not disclose vulnerabilities publicly before giving the team a reasonable

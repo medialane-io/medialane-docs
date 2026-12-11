@@ -33,8 +33,8 @@ export default function LearnMarketplacePage() {
     <div className="space-y-10">
 
       <div className="space-y-2">
-        <h2 className="text-2xl font-bold">Marketplace</h2>
-        <p className="text-muted-foreground text-lg leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Marketplace</h1>
+        <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl">
           The Medialane Marketplace is a venue service: a set of immutable smart contracts
           where IP assets are listed, offered on, and traded, with no custody and no
           intermediary. Settlement is atomic: the NFT and the payment move in the same
@@ -45,7 +45,7 @@ export default function LearnMarketplacePage() {
       <div className="space-y-8">
 
         <Section title="The Marketplace Venue">
-          <div className="bento-cell border border-brand-purple/20 p-5 space-y-2">
+          <div className="surface p-5 space-y-2">
             <p className="font-bold text-foreground">The marketplace contract never holds assets.</p>
             <p className="text-base text-muted-foreground leading-relaxed">
               A listing is a signed order: a cryptographic intent that sits on-chain. The NFT
@@ -60,7 +60,7 @@ export default function LearnMarketplacePage() {
             for single-edition assets and{" "}
             <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">medialane-marketplace-erc1155</code>{" "}
             for multi-edition assets. See{" "}
-            <Link href="/learn/services" className="text-primary hover:underline">Services</Link>{" "}
+            <Link href="/learn/services" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Services</Link>{" "}
             for the full registry.
           </p>
         </Section>
@@ -88,7 +88,7 @@ EXPIRED      — past the order's expiry timestamp`}</Code>
 
         <Section title="Listings and Offers">
           <div className="space-y-2">
-            <div className="bento-cell px-4 py-3 space-y-1">
+            <div className="surface px-4 py-3 space-y-1">
               <p className="text-base font-semibold text-foreground">Fixed-price listing</p>
               <p className="text-base text-muted-foreground leading-relaxed">
                 Navigate to any asset page and click <strong>List for sale</strong>. Set a price
@@ -96,7 +96,7 @@ EXPIRED      — past the order's expiry timestamp`}</Code>
                 recorded on the marketplace contract. The asset stays in the seller&apos;s wallet.
               </p>
             </div>
-            <div className="bento-cell px-4 py-3 space-y-1">
+            <div className="surface px-4 py-3 space-y-1">
               <p className="text-base font-semibold text-foreground">Offer (bid)</p>
               <p className="text-base text-muted-foreground leading-relaxed">
                 Click <strong>Make offer</strong> on any asset, listed or not. The offer
@@ -104,7 +104,7 @@ EXPIRED      — past the order's expiry timestamp`}</Code>
                 Creators receive notifications in Portfolio → Offers received.
               </p>
             </div>
-            <div className="bento-cell px-4 py-3 space-y-1">
+            <div className="surface px-4 py-3 space-y-1">
               <p className="text-base font-semibold text-foreground">Counter-offer</p>
               <p className="text-base text-muted-foreground leading-relaxed">
                 When an offer is received, the owner can counter with a different price. A
@@ -112,7 +112,7 @@ EXPIRED      — past the order's expiry timestamp`}</Code>
                 cancel at any point before acceptance. Managed from Portfolio → Offers received.
               </p>
             </div>
-            <div className="bento-cell px-4 py-3 space-y-1">
+            <div className="surface px-4 py-3 space-y-1">
               <p className="text-base font-semibold text-foreground">Partial fills (ERC-1155)</p>
               <p className="text-base text-muted-foreground leading-relaxed">
                 Multi-edition assets support partial fills: buy any quantity up to the
@@ -126,8 +126,8 @@ EXPIRED      — past the order's expiry timestamp`}</Code>
         <Section title="Supported Currencies">
           <div className="space-y-2">
             {CURRENCIES.map(({ symbol, desc }) => (
-              <div key={symbol} className="bento-cell px-4 py-3 flex items-center gap-3">
-                <span className="font-mono text-xs bg-primary/10 text-primary px-2 py-1 rounded-md shrink-0">{symbol}</span>
+              <div key={symbol} className="surface px-4 py-3 flex items-center gap-3">
+                <span className="font-mono text-xs bg-muted text-foreground px-2 py-1 rounded-md shrink-0">{symbol}</span>
                 <p className="text-base text-muted-foreground">{desc}</p>
               </div>
             ))}
@@ -139,7 +139,7 @@ EXPIRED      — past the order's expiry timestamp`}</Code>
         </Section>
 
         <Section title="Buy With Any Token Held">
-          <div className="bento-cell border border-brand-blue/20 p-5 space-y-2">
+          <div className="surface p-5 space-y-2">
             <p className="font-bold text-foreground">Every price shows in USD, next to its listed currency.</p>
             <p className="text-base text-muted-foreground leading-relaxed">
               Knowing what STRK or ETH is worth is not needed to buy an asset —
@@ -176,7 +176,7 @@ EXPIRED      — past the order's expiry timestamp`}</Code>
             On medialane.io, transactions are frictionless: wallet setup, listing, and offer
             creation are all gas-sponsored. On the wallet-sovereign Starknet app, users pay
             their own gas. See{" "}
-            <Link href="/dev/fees" className="text-primary hover:underline">Fees &amp; Revenue</Link>{" "}
+            <Link href="/dev/fees" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Fees &amp; Revenue</Link>{" "}
             for the canonical breakdown.
           </p>
         </Section>

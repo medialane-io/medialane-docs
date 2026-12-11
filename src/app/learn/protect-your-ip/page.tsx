@@ -24,8 +24,8 @@ export default function LearnProtectIPPage() {
   return (
     <div className="space-y-10">
       <div className="space-y-2">
-        <h2 className="text-2xl font-bold">Protecting Intellectual Property</h2>
-        <p className="text-muted-foreground text-lg leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Protecting Intellectual Property</h1>
+        <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl">
           Creative work is automatically protected by international copyright law
           the moment it is created. What minting adds is a timestamped, immutable,
           publicly verifiable record of authorship.
@@ -59,7 +59,7 @@ export default function LearnProtectIPPage() {
                 desc: "Rights are independent of protection in the country of origin. A work is protected even if it has no formal registration anywhere.",
               },
             ].map(({ name, desc }) => (
-              <div key={name} className="bento-cell px-4 py-3 space-y-1">
+              <div key={name} className="surface px-4 py-3 space-y-1">
                 <p className="text-base font-semibold text-foreground">{name}</p>
                 <p className="text-base text-muted-foreground">{desc}</p>
               </div>
@@ -151,7 +151,7 @@ export default function LearnProtectIPPage() {
             Note that on-chain records are immutable: delisting from the Medialane
             interface affects platform visibility but does not alter the underlying
             Starknet state. For DMCA takedown requests, contact{" "}
-            <a href="mailto:dmca@medialane.io" className="text-primary hover:underline">
+            <a href="mailto:dmca@medialane.io" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">
               dmca@medialane.io
             </a>.
           </p>
@@ -166,7 +166,7 @@ export default function LearnProtectIPPage() {
           </p>
           <p>
             See the{" "}
-            <Link href="/learn/programmable-licensing" className="text-primary hover:underline">
+            <Link href="/learn/programmable-licensing" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">
               Programmable Licensing
             </Link>{" "}
             guide for full details on license types, royalties, AI training policy, and

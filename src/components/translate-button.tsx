@@ -76,10 +76,10 @@ export function TranslateButton() {
   return (
     <div ref={ref} className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2">
       {open && (
-        <div className="mb-1 w-52 rounded-xl border border-border bg-background shadow-xl overflow-hidden">
-          <div className="px-3 py-2 border-b border-border/50 flex items-center justify-between">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Translate page</span>
-            <button onClick={() => setOpen(false)} className="text-muted-foreground hover:text-foreground transition-colors">
+        <div className="mb-1 w-52 rounded-xl border border-border bg-background overflow-hidden">
+          <div className="px-3 py-2 border-b border-border flex items-center justify-between">
+            <span className="text-[11px] font-semibold text-muted-foreground">Translate page</span>
+            <button onClick={() => setOpen(false)} className="text-muted-foreground">
               <X className="h-3.5 w-3.5" />
             </button>
           </div>
@@ -88,7 +88,7 @@ export function TranslateButton() {
               <button
                 key={code}
                 onClick={() => select(code)}
-                className={`w-full text-left px-3 py-1.5 text-sm transition-colors hover:bg-muted/60 ${
+                className={`w-full text-left px-3 py-1.5 text-sm ${
                   active === code ? "text-primary font-medium" : "text-foreground"
                 }`}
               >
@@ -96,8 +96,8 @@ export function TranslateButton() {
               </button>
             ))}
           </div>
-          <div className="px-3 py-2 border-t border-border/50">
-            <p className="text-[10px] text-muted-foreground/60">Powered by Google Translate</p>
+          <div className="px-3 py-2 border-t border-border">
+            <p className="text-[10px] text-muted-foreground">Powered by Google Translate</p>
           </div>
         </div>
       )}
@@ -105,10 +105,10 @@ export function TranslateButton() {
       <button
         onClick={() => setOpen((v) => !v)}
         title="Translate this page"
-        className={`flex items-center gap-1.5 rounded-full border px-3 py-2 text-xs font-medium shadow-lg transition-all hover:scale-105 active:scale-95 ${
+        className={`flex items-center gap-1.5 rounded-full border px-3 py-2 text-xs font-medium ${
           isTranslated
-            ? "border-primary/40 bg-primary/10 text-primary"
-            : "border-border bg-background text-muted-foreground hover:text-foreground hover:border-border/80"
+            ? "border-transparent bg-primary text-primary-foreground"
+            : "border-border bg-background text-foreground"
         } ${!ready ? "opacity-0 pointer-events-none" : "opacity-100"}`}
       >
         <Globe className="h-3.5 w-3.5" />

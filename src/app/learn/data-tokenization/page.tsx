@@ -19,7 +19,7 @@ const content: FlowContent = {
   serviceId: "data-tokenization-erc721",
   see: (
     <>
-      See <Link href="/learn/programmable-licensing" className="text-primary hover:underline">Programmable Licensing</Link> for the terms an item can carry.
+      See <Link href="/learn/programmable-licensing" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Programmable Licensing</Link> for the terms an item can carry.
     </>
   ),
   gets: [

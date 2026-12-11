@@ -20,7 +20,11 @@ export const metadata: Metadata = {
 export default function DeveloperHubPage() {
   return (
     <div className="space-y-10">
-      <div className="max-w-2xl">
+      <div className="max-w-3xl space-y-4">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Developers</h1>
+        <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl">
+          Build on Medialane: the protocol, SDK, API, and contracts. For people and AI agents alike.
+        </p>
         <p className="text-muted-foreground leading-relaxed">
           Medialane is an open protocol: a set of immutable contracts and the SDK and API that
           expose them. Anyone can build on it without asking, and everything the apps do is
@@ -35,14 +39,14 @@ export default function DeveloperHubPage() {
           <Link
             key={href}
             href={href}
-            className="group rounded-xl border border-foreground/10 bg-foreground/[0.02] p-5 transition-colors hover:border-foreground/20 hover:bg-foreground/[0.04]"
+            className="rounded-xl border border-border bg-muted p-5"
           >
             <div className="flex items-center gap-3">
-              <span className="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <span className="flex size-9 items-center justify-center rounded-lg bg-primary text-white">
                 <Icon className="size-4" />
               </span>
               <span className="font-semibold text-foreground">{title}</span>
-              <ArrowUpRight className="ml-auto size-4 text-muted-foreground/40 transition-colors group-hover:text-foreground" />
+              <ArrowUpRight className="ml-auto size-4 text-muted-foreground" />
             </div>
             <p className="mt-3 text-base leading-relaxed text-muted-foreground">{description}</p>
           </Link>

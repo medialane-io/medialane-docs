@@ -25,8 +25,8 @@ export default function DocsDevsPage() {
   return (
     <div className="space-y-10">
       <div className="space-y-2">
-        <h2 className="text-2xl font-bold">Developer Guide</h2>
-        <p className="text-muted-foreground text-lg leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Developer Guide</h1>
+        <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl">
           Everything needed to integrate with Medialane, from API key setup to
           MDLN-boosted quotas.
         </p>
@@ -35,7 +35,7 @@ export default function DocsDevsPage() {
           reads chain events, the SDK that wraps both, and apps on top. The API and SDK give
           access to everything the apps can do, and nothing they do can override the contracts.
           See{" "}
-          <Link href="/dev/architecture" className="text-primary hover:underline">Architecture</Link>{" "}
+          <Link href="/dev/architecture" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Architecture</Link>{" "}
           for the full model.
         </p>
       </div>
@@ -45,7 +45,7 @@ export default function DocsDevsPage() {
         <Section title="1. Get an API Key">
           <p>
             API keys are self-service at{" "}
-            <a href="https://portal.medialane.io" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+            <a href="https://portal.medialane.io" target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">
               portal.medialane.io
             </a>.
             Sign in and create a key. An account has one key, and creating a new one replaces the current key.
@@ -72,17 +72,17 @@ export MEDIALANE_API_KEY=ml_live_your_key_here`}</Code>
               { label: "Builder", mdln: "2,000 MDLN", mult: "1.5×", credits: "150 credits per $1" },
               { label: "Pro",     mdln: "5,000 MDLN", mult: "2×",   credits: "200 credits per $1" },
             ].map(({ label, mdln, mult, credits }) => (
-              <div key={label} className="bento-cell px-4 py-2.5 flex items-center gap-4 flex-wrap text-sm">
+              <div key={label} className="surface px-4 py-2.5 flex items-center gap-4 flex-wrap text-sm">
                 <span className="font-semibold w-16 shrink-0">{label}</span>
                 <span className="text-muted-foreground font-mono">{mdln}</span>
-                <span className="font-bold font-mono text-primary ml-auto">{mult}</span>
+                <span className="font-bold font-mono text-foreground ml-auto">{mult}</span>
                 <span className="text-muted-foreground text-xs w-40 text-right">{credits}</span>
               </div>
             ))}
           </div>
           <p className="text-base">
             Deposit USDC in the portal to add credits. This is also the billing model for AI agents.
-            See the <Link href="/dev/agents" className="text-primary hover:underline">AI Agents guide</Link>.
+            See the <Link href="/dev/agents" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">AI Agents guide</Link>.
           </p>
         </Section>
 
@@ -147,13 +147,13 @@ console.log(collection?.contractAddress, collection?.name);`}</Code>
 
       <div className="flex flex-wrap gap-4">
         <a href="https://portal.medialane.io" target="_blank" rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary/80 transition-colors">
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">
           Open Portal <ExternalLink className="h-3.5 w-3.5" />
         </a>
-        <Link href="/dev/api" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary/80 transition-colors">
+        <Link href="/dev/api" className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">
           Full API Reference <ArrowRight className="h-3.5 w-3.5" />
         </Link>
-        <Link href="/dev/agents" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary/80 transition-colors">
+        <Link href="/dev/agents" className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">
           AI Agent Guide <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </div>

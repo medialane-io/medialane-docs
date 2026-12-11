@@ -62,26 +62,32 @@ const SECTIONS = [
 export default function GuidelinesPage() {
   return (
     <div className="space-y-10">
-      <p className="text-muted-foreground leading-relaxed max-w-2xl">
-        Medialane is committed to being a safe, fair, and transparent platform. These
-        documents govern how we operate and how community members are expected to participate.
-      </p>
+      <div className="space-y-4">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Guidelines</h1>
+        <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl">
+          Community standards, user policies, legal documents, and compliance guidelines.
+        </p>
+        <p className="text-muted-foreground leading-relaxed max-w-2xl">
+          Medialane is committed to being a safe, fair, and transparent platform. These
+          documents govern how we operate and how community members are expected to participate.
+        </p>
+      </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         {SECTIONS.map(({ href, icon: Icon, title, description }) => (
           <Link
             key={href}
             href={href}
-            className="group bento-cell p-5 hover:border-primary/40 transition-colors"
+            className="surface p-5"
           >
             <div className="flex items-start gap-4">
-              <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/15 transition-colors">
-                <Icon className="h-5 w-5 text-primary" />
+              <div className="h-10 w-10 rounded-xl bg-primary flex items-center justify-center shrink-0">
+                <Icon className="h-5 w-5 text-white" />
               </div>
               <div className="space-y-1 flex-1 min-w-0">
                 <div className="flex items-center justify-between gap-2">
                   <p className="font-semibold text-base">{title}</p>
-                  <ArrowRight className="h-4 w-4 text-muted-foreground/50 group-hover:text-primary group-hover:translate-x-0.5 transition-all shrink-0" />
+                  <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0" />
                 </div>
                 <p className="text-base text-muted-foreground leading-relaxed">{description}</p>
               </div>
@@ -90,10 +96,10 @@ export default function GuidelinesPage() {
         ))}
       </div>
 
-      <div className="bento-cell p-5 text-base text-muted-foreground leading-relaxed">
+      <div className="surface p-5 text-base text-muted-foreground leading-relaxed">
         <strong className="text-foreground">Questions?</strong> If you have questions about any of these documents, please{" "}
-        <Link href="/contact" className="text-primary hover:underline">contact us</Link>. For copyright or DMCA notices,
-        email <a href="mailto:dmca@medialane.io" className="text-primary hover:underline">dmca@medialane.io</a>.
+        <Link href="/contact" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">contact us</Link>. For copyright or DMCA notices,
+        email <a href="mailto:dmca@medialane.io" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">dmca@medialane.io</a>.
       </div>
     </div>
   );

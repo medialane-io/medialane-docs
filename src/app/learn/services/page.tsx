@@ -26,8 +26,8 @@ const SERVICES = [
     label: "NFT Collection (ERC-721)",
     icon: Image,
     color: "text-brand-purple",
-    bg: "bg-brand-purple/10",
-    border: "border-brand-purple/20",
+    bg: "bg-brand-purple",
+    border: "border-border",
     desc: "A creator-owned collection of Single NFTs, where each token is unique. The default service for art, photography, writing and other one-of-a-kind content.",
     caps: ["mint", "list", "buy", "make_offer", "transfer", "remix", "license"],
   },
@@ -36,8 +36,8 @@ const SERVICES = [
     label: "Limited Edition NFT Collection (ERC-1155)",
     icon: Music,
     color: "text-brand-blue",
-    bg: "bg-brand-blue/10",
-    border: "border-brand-blue/20",
+    bg: "bg-brand-blue",
+    border: "border-border",
     desc: "Limited Edition NFTs, where multiple collectors own copies of the same piece. Ideal for music tracks, art prints and other content where shared ownership makes sense.",
     caps: ["mint", "list", "buy", "make_offer", "transfer", "remix", "license"],
   },
@@ -46,8 +46,8 @@ const SERVICES = [
     label: "Programmable IP (genesis)",
     icon: Package,
     color: "text-primary",
-    bg: "bg-primary/10",
-    border: "border-primary/20",
+    bg: "bg-primary",
+    border: "border-border",
     desc: "Programmable IP on a single shared genesis contract, where many creators mint pieces into one collection. Distinct from per-creator IP Collections, which deploy a contract per creator.",
     caps: ["mint", "list", "buy", "make_offer", "transfer", "remix", "license"],
   },
@@ -56,8 +56,8 @@ const SERVICES = [
     label: "POP Protocol",
     icon: Award,
     color: "text-brand-orange",
-    bg: "bg-brand-orange/10",
-    border: "border-brand-orange/20",
+    bg: "bg-brand-orange",
+    border: "border-border",
     desc: "Proof-of-participation credentials. Soulbound tokens issued to people who attended, contributed, or reached a milestone. Non-transferable by design.",
     caps: ["mint", "claim"],
   },
@@ -66,8 +66,8 @@ const SERVICES = [
     label: "NFT Drop",
     icon: Clock,
     color: "text-brand-rose",
-    bg: "bg-brand-rose/10",
-    border: "border-brand-rose/20",
+    bg: "bg-brand-rose",
+    border: "border-border",
     desc: "Timed drops with supply caps and optional allowlists. Collectors mint directly from the drop contract during the mint window.",
     caps: ["mint", "claim"],
   },
@@ -76,8 +76,8 @@ const SERVICES = [
     label: "IP Tickets",
     icon: Ticket,
     color: "text-brand-blue",
-    bg: "bg-brand-blue/10",
-    border: "border-brand-blue/20",
+    bg: "bg-brand-blue",
+    border: "border-border",
     desc: "Verifiable on-chain tickets (ERC-1155). A factory deploys one tickets collection per creator; each ticket has its own supply and optional validity window, is verifiable on-chain, and trades on the marketplace like any asset.",
     caps: ["mint", "list", "buy", "make_offer", "cancel", "transfer", "redeem"],
   },
@@ -86,8 +86,8 @@ const SERVICES = [
     label: "IP Club",
     icon: Users,
     color: "text-brand-purple",
-    bg: "bg-brand-purple/10",
-    border: "border-brand-purple/20",
+    bg: "bg-brand-purple",
+    border: "border-border",
     desc: "Membership clubs as tiered ERC-1155 collections. A factory deploys one dedicated collection per creator; each token id is a membership tier with its own supply, optional validity window, and royalty. Memberships mint to holders and trade on the marketplace like any edition.",
     caps: ["mint", "list", "buy", "make_offer", "cancel", "transfer"],
   },
@@ -96,8 +96,8 @@ const SERVICES = [
     label: "IP Sponsorship",
     icon: Handshake,
     color: "text-brand-rose",
-    bg: "bg-brand-rose/10",
-    border: "border-brand-rose/20",
+    bg: "bg-brand-rose",
+    border: "border-border",
     desc: "Sponsorship licenses on owned assets, or on assets a sponsor wants to back. An owner opens an offer and sponsors bid, or a sponsor proposes terms directly; either way payment settles directly with no escrow, and the license mints as a standard, transferable ERC-721 the moment a deal is accepted.",
     caps: ["sponsor", "transfer"],
   },
@@ -106,8 +106,8 @@ const SERVICES = [
     label: "Coin",
     icon: TrendingUp,
     color: "text-brand-rose",
-    bg: "bg-brand-rose/10",
-    border: "border-brand-rose/20",
+    bg: "bg-brand-rose",
+    border: "border-border",
     desc: "A fixed-supply standard ERC-20 with permanently-locked liquidity. Launch price fixed at 0.01 quote/coin; up to 10% creator allocation, funded by the creator. Ownership renounced at launch: the contract is the only authority.",
     caps: ["launch", "swap", "transfer"],
   },
@@ -116,8 +116,8 @@ const SERVICES = [
     label: "Existing Memecoin (external ERC-20)",
     icon: Coins,
     color: "text-brand-orange",
-    bg: "bg-brand-orange/10",
-    border: "border-brand-orange/20",
+    bg: "bg-brand-orange",
+    border: "border-border",
     desc: "Coins launched elsewhere, brought in individually by owner claim with team review, never bulk-indexed. Listed on the Coins page with live prices.",
     caps: ["swap", "transfer"],
   },
@@ -126,8 +126,8 @@ const SERVICES = [
     label: "Marketplace (ERC-721)",
     icon: Store,
     color: "text-primary",
-    bg: "bg-primary/10",
-    border: "border-primary/20",
+    bg: "bg-primary",
+    border: "border-border",
     desc: "The ERC-721 trading venue. Supports fixed-price listings, offers, and atomic swap settlement. A service with marketplace capabilities.",
     caps: ["list", "buy", "make_offer", "cancel"],
   },
@@ -136,8 +136,8 @@ const SERVICES = [
     label: "Marketplace (ERC-1155)",
     icon: Store,
     color: "text-brand-blue",
-    bg: "bg-brand-blue/10",
-    border: "border-brand-blue/20",
+    bg: "bg-brand-blue",
+    border: "border-border",
     desc: "The ERC-1155 trading venue. Supports partial fills: collectors can buy any quantity of a multi-edition listing.",
     caps: ["list", "buy", "make_offer", "cancel"],
   },
@@ -165,8 +165,8 @@ export default function LearnServicesPage() {
     <div className="space-y-10">
 
       <div className="space-y-2">
-        <h2 className="text-2xl font-bold">Services</h2>
-        <p className="text-muted-foreground text-lg leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Services</h1>
+        <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl">
           Every action on Medialane (minting, trading, dropping, issuing credentials) is
           powered by a service: a registered module that produces assets, venues, or both.
           Services are how the protocol grows. The set of ways to create and monetize expands
@@ -186,7 +186,7 @@ export default function LearnServicesPage() {
             This design means adding a new capability to Medialane (a new collection type,
             a new marketplace, a new credential system) is a registry update. Existing integrations keep working without changes.
           </p>
-          <div className="bento-cell border border-brand-blue/20 bg-brand-blue/5 p-4 space-y-1">
+          <div className="surface bg-muted p-4 space-y-1">
             <p className="text-base font-semibold text-foreground">The service registry</p>
             <p className="text-base text-muted-foreground leading-relaxed">
               The registry lives in the{" "}
@@ -204,20 +204,20 @@ export default function LearnServicesPage() {
           </p>
           <div className="space-y-3">
             {SERVICES.map(({ id, label, icon: Icon, color, bg, border, desc, caps }) => (
-              <div key={id} className={`bento-cell border ${border} p-5 space-y-3`}>
+              <div key={id} className={`surface p-5 space-y-3`}>
                 <div className="flex items-start gap-3">
-                  <div className={`h-9 w-9 rounded-xl ${bg} flex items-center justify-center shrink-0`}>
-                    <Icon className={`h-4 w-4 ${color}`} />
+                  <div className={`h-9 w-9 rounded-xl flex items-center justify-center shrink-0 ${bg}`}>
+                    <Icon className={`h-4 w-4 text-white`} />
                   </div>
                   <div className="space-y-0.5">
                     <p className="font-bold text-foreground text-base">{label}</p>
-                    <p className={`font-mono text-xs ${color}`}>{id}</p>
+                    <p className="font-mono text-xs text-muted-foreground">{id}</p>
                   </div>
                 </div>
                 <p className="text-base text-muted-foreground leading-relaxed">{desc}</p>
                 <div className="flex flex-wrap gap-1.5">
                   {caps.map((cap) => (
-                    <span key={cap} className={`text-xs px-2 py-0.5 rounded-full ${bg} ${color} font-mono border ${border}`}>
+                    <span key={cap} className={`text-xs px-2 py-0.5 rounded-full font-mono text-white ${bg}`}>
                       {cap}
                     </span>
                   ))}
@@ -235,8 +235,8 @@ export default function LearnServicesPage() {
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {ALL_CAPS.map(({ cap, desc }) => (
-              <div key={cap} className="bento-cell px-4 py-3 flex items-center gap-3">
-                <code className="text-xs font-mono text-primary bg-primary/10 px-2 py-0.5 rounded shrink-0">{cap}</code>
+              <div key={cap} className="surface px-4 py-3 flex items-center gap-3">
+                <code className="text-xs font-mono text-foreground bg-muted px-2 py-0.5 rounded shrink-0">{cap}</code>
                 <span className="text-sm text-muted-foreground">{desc}</span>
               </div>
             ))}

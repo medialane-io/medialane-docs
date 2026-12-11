@@ -14,8 +14,8 @@ export function FlowPage({ content }: { content: FlowContent }) {
   return (
     <div className="space-y-10">
       <div className="space-y-2">
-        <h2 className="text-2xl font-bold">{title}</h2>
-        <p className="text-muted-foreground text-lg leading-relaxed">{lead}</p>
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">{title}</h1>
+        <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl">{lead}</p>
         <p className="text-base text-muted-foreground">
           Service ID:{" "}
           <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">{serviceId}</code>

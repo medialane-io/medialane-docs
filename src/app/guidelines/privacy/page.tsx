@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Eye } from "lucide-react";
+import { } from "lucide-react";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/guidelines/privacy" },
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 function Section({ num, title, children }: { num: string; title: string; children: React.ReactNode }) {
   return (
     <div className="space-y-3">
-      <h3 className="font-bold text-base">{num}. {title}</h3>
+      <h3 className="font-display font-semibold text-base">{num}. {title}</h3>
       <div className="text-muted-foreground leading-relaxed space-y-3 text-sm">{children}</div>
     </div>
   );
@@ -33,12 +33,8 @@ export default function PrivacyPage() {
     <div className="space-y-8">
 
       <div className="space-y-3">
-        <div className="flex items-center gap-2">
-          <Eye className="h-5 w-5 text-primary" />
-          <span className="text-xs font-semibold uppercase tracking-widest text-primary/70">Privacy</span>
-        </div>
-        <h2 className="text-2xl font-bold">Privacy Policy</h2>
-        <p className="text-muted-foreground leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Privacy Policy</h1>
+        <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl">
           This Privacy Policy describes how Medialane DAO collects, uses, and protects
           your personal information when you use the Medialane platform.
         </p>
@@ -119,7 +115,7 @@ export default function PrivacyPage() {
           <p>
             Depending on your jurisdiction, you may have the right to access, correct,
             delete, or export your personal data. To exercise these rights, contact us at{" "}
-            <a href="mailto:privacy@medialane.io" className="text-primary hover:underline">
+            <a href="mailto:privacy@medialane.io" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">
               privacy@medialane.io
             </a>.
           </p>
@@ -143,7 +139,7 @@ export default function PrivacyPage() {
             The Service is not directed to children under 18. We do not knowingly collect
             personal information from minors. If you believe a minor has provided us with
             personal information, contact us at{" "}
-            <a href="mailto:privacy@medialane.io" className="text-primary hover:underline">
+            <a href="mailto:privacy@medialane.io" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">
               privacy@medialane.io
             </a>.
           </p>
@@ -161,7 +157,7 @@ export default function PrivacyPage() {
         <Section num="11" title="Contact">
           <p>
             For privacy-related questions or requests, contact us at{" "}
-            <a href="mailto:privacy@medialane.io" className="text-primary hover:underline">
+            <a href="mailto:privacy@medialane.io" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">
               privacy@medialane.io
             </a>.
           </p>

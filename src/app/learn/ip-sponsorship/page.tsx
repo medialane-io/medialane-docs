@@ -24,8 +24,8 @@ export default function LearnIPSponsorshipPage() {
   return (
     <div className="space-y-10">
       <div className="space-y-2">
-        <h2 className="text-2xl font-bold">IP Sponsorship</h2>
-        <p className="text-muted-foreground text-lg leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">IP Sponsorship</h1>
+        <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl">
           IP Sponsorship lets a creator sell a sponsorship license on an asset they own,
           where a brand or backer pays to attach their name or support to the NFT, and it lets
           a sponsor propose that deal directly on any asset they&apos;d like to back. Either
@@ -38,7 +38,7 @@ export default function LearnIPSponsorshipPage() {
           One contract is both the offer/bid/proposal registry and the license collection: the
           license mints internally, as a standard, transferable ERC-721 token, the moment a deal
           is accepted. See{" "}
-          <Link href="/learn/services" className="text-primary hover:underline">Services</Link>{" "}
+          <Link href="/learn/services" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Services</Link>{" "}
           for the full capability set.
         </p>
       </div>
@@ -63,7 +63,7 @@ export default function LearnIPSponsorshipPage() {
             (who back it), and both can initiate.
           </p>
           <div className="space-y-3">
-            <div className="bento-cell px-4 py-3 space-y-1">
+            <div className="surface px-4 py-3 space-y-1">
               <p className="text-base font-semibold text-foreground">Authors open an offer</p>
               <p className="text-base text-muted-foreground">
                 Only the current owner of an asset can open a sponsorship offer on it,
@@ -72,7 +72,7 @@ export default function LearnIPSponsorshipPage() {
                 royalty, and the license terms sponsors will receive.
               </p>
             </div>
-            <div className="bento-cell px-4 py-3 space-y-1">
+            <div className="surface px-4 py-3 space-y-1">
               <p className="text-base font-semibold text-foreground">Sponsors bid, or propose</p>
               <p className="text-base text-muted-foreground">
                 Anyone can place a bid on an open offer, meeting or exceeding the minimum, and
@@ -130,7 +130,7 @@ export default function LearnIPSponsorshipPage() {
           </p>
           <p className="text-base">
             See{" "}
-            <Link href="/dev/fees" className="text-primary hover:underline">Fees &amp; Revenue</Link>{" "}
+            <Link href="/dev/fees" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Fees &amp; Revenue</Link>{" "}
             for the canonical breakdown.
           </p>
         </Section>

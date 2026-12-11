@@ -23,8 +23,8 @@ export default function LearnIPCollection1155Page() {
   return (
     <div className="space-y-10">
       <div className="space-y-2">
-        <h2 className="text-2xl font-bold">Limited Edition NFT</h2>
-        <p className="text-muted-foreground text-lg leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Limited Edition NFT</h1>
+        <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl">
           A Limited Edition NFT is an immutable, licensed NFT in multiple copies, built on the ERC-1155 token standard. Its Limited Edition NFT Collection is one contract that holds any number of them, each with its own artwork, copies and metadata.
         </p>
       </div>
@@ -49,7 +49,7 @@ export default function LearnIPCollection1155Page() {
           <p>
             The flow has two steps: create the collection once, then create Limited Edition NFTs in it whenever there is new content to release.
           </p>
-          <div className="bento-cell px-4 py-3 space-y-1">
+          <div className="surface px-4 py-3 space-y-1">
             <p className="text-base font-semibold text-foreground">Step 1: Create a collection</p>
             <p className="text-base leading-relaxed">
               From <strong>Launchpad → Limited Edition NFT Collection</strong>, choose a name,
@@ -58,7 +58,7 @@ export default function LearnIPCollection1155Page() {
               in the Portfolio and under <strong>Launchpad → Limited Edition NFT</strong>.
             </p>
           </div>
-          <div className="bento-cell px-4 py-3 space-y-1">
+          <div className="surface px-4 py-3 space-y-1">
             <p className="text-base font-semibold text-foreground">Step 2: Create a Limited Edition NFT</p>
             <p className="text-base leading-relaxed">
               Under <strong>Launchpad → Limited Edition NFT</strong>, choose <strong>Create Limited Edition NFT</strong> for the collection. Upload the file, then set a title, description and number of copies. Each one gets a new token ID in the collection contract, with its metadata anchored to IPFS.
@@ -82,14 +82,14 @@ export default function LearnIPCollection1155Page() {
 
         <Section title="ERC-1155 vs ERC-721: When to Choose Which">
           <div className="space-y-2">
-            <div className="bento-cell px-4 py-3 space-y-1">
+            <div className="surface px-4 py-3 space-y-1">
               <p className="text-base font-semibold text-foreground">Choose ERC-721 when uniqueness is the value</p>
               <p className="text-base leading-relaxed">
                 1-of-1 artworks, IP certificates, high-value collectibles where provable
                 scarcity is the point. Each collector owns something no one else can.
               </p>
             </div>
-            <div className="bento-cell px-4 py-3 space-y-1">
+            <div className="surface px-4 py-3 space-y-1">
               <p className="text-base font-semibold text-foreground">Choose ERC-1155 when editions are the format</p>
               <p className="text-base leading-relaxed">
                 Content meant for many people to own authentically: music, prints,

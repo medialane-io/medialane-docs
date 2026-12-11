@@ -26,8 +26,8 @@ export default function LearnCertificateEmissionPage() {
   return (
     <div className="space-y-10">
       <div className="space-y-2">
-        <h2 className="text-2xl font-bold">Certificate Emission</h2>
-        <p className="text-muted-foreground text-lg leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Certificate Emission</h1>
+        <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl">
           Certificate Emission issues a certificate to everyone on a list, in one go. Each recipient
           receives their own non-transferable certificate, and anyone can confirm it against the chain
           without asking the issuer.
@@ -36,7 +36,7 @@ export default function LearnCertificateEmissionPage() {
           Service ID:{" "}
           <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">certificate-emission</code>{" "}
           For proof-of-participation credentials created independently, see{" "}
-          <Link href="/learn/pop-protocol" className="text-primary hover:underline">POP Protocol</Link>.
+          <Link href="/learn/pop-protocol" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">POP Protocol</Link>.
         </p>
       </div>
 

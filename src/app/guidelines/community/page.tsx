@@ -35,8 +35,8 @@ export default function CommunityGuidelinesPage() {
   return (
     <div className="space-y-10">
       <div className="space-y-2">
-        <h2 className="text-2xl font-bold">Community Guidelines</h2>
-        <p className="text-muted-foreground text-lg leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Community Guidelines</h1>
+        <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl">
           Medialane is a creative community. These guidelines exist to keep it respectful,
           fair, and valuable for every creator, collector, and developer who participates.
         </p>
@@ -101,8 +101,8 @@ export default function CommunityGuidelinesPage() {
           <p>The following are never permitted, in any community space or on the platform:</p>
           <div className="space-y-2">
             {PROHIBITED.map((rule, i) => (
-              <div key={i} className="flex items-start gap-3 px-4 py-3 rounded-lg border border-border/60 bg-muted/20">
-                <span className="text-xs font-mono text-muted-foreground/60 pt-0.5 shrink-0">{String(i + 1).padStart(2, "0")}</span>
+              <div key={i} className="flex items-start gap-3 px-4 py-3 rounded-lg border border-border bg-muted">
+                <span className="text-xs font-mono text-muted-foreground pt-0.5 shrink-0">{String(i + 1).padStart(2, "0")}</span>
                 <p className="text-base text-muted-foreground leading-relaxed">{rule}</p>
               </div>
             ))}
@@ -112,15 +112,15 @@ export default function CommunityGuidelinesPage() {
         <Section title="Reporting Violations">
           <p>
             If you encounter content or behaviour that violates these guidelines, report it to{" "}
-            <a href="mailto:trust@medialane.io" className="text-primary hover:underline">trust@medialane.io</a>{" "}
+            <a href="mailto:trust@medialane.io" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">trust@medialane.io</a>{" "}
             (or{" "}
-            <a href="mailto:community@medialane.io" className="text-primary hover:underline">community@medialane.io</a>)
+            <a href="mailto:community@medialane.io" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">community@medialane.io</a>)
             with as much detail as possible: asset links, transaction hashes, or screenshots
             where relevant. Do not engage or escalate directly.
           </p>
           <p>
             For copyright infringement specifically, use{" "}
-            <a href="mailto:dmca@medialane.io" className="text-primary hover:underline">dmca@medialane.io</a>.
+            <a href="mailto:dmca@medialane.io" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">dmca@medialane.io</a>.
           </p>
         </Section>
 
@@ -134,7 +134,7 @@ export default function CommunityGuidelinesPage() {
           </p>
           <p>
             Appeals can be submitted to{" "}
-            <a href="mailto:support@medialane.io" className="text-primary hover:underline">support@medialane.io</a>.
+            <a href="mailto:support@medialane.io" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">support@medialane.io</a>.
             We aim to respond to all appeals within 5 business days.
           </p>
         </Section>
@@ -147,9 +147,9 @@ export default function CommunityGuidelinesPage() {
           </p>
           <p>
             See also our{" "}
-            <Link href="/guidelines/user-guidelines" className="text-primary hover:underline">User Guidelines</Link>
+            <Link href="/guidelines/user-guidelines" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">User Guidelines</Link>
             {" "}and{" "}
-            <Link href="/guidelines/terms" className="text-primary hover:underline">Terms of Use</Link>.
+            <Link href="/guidelines/terms" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Terms of Use</Link>.
           </p>
         </Section>
       </div>

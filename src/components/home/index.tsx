@@ -1,6 +1,6 @@
 import Link from "next/link";
 import {
-  BookOpen, FileCode2, LifeBuoy, Info, ArrowRight,
+  BookOpen, FileCode2, LifeBuoy, Info,
   ExternalLink, LayoutGrid, Building2, FileCheck, Link2,
   Rocket, Store, Lock, Infinity as InfinityIcon, ShieldCheck, Bot, Eye,
   Terminal,
@@ -15,8 +15,7 @@ const HUBS = [
     description:
       "Turn creative work into revenue products: NFT drops, limited edition NFTs, memberships and subscriptions, tickets, commissions, coins, and more. New product types are added as services, so the ways to monetize stay open-ended.",
     color: "text-brand-purple",
-    bg: "bg-brand-purple/10",
-    border: "border-brand-purple/20",
+    bg: "bg-brand-purple",
   },
   {
     icon: Store,
@@ -25,8 +24,7 @@ const HUBS = [
     description:
       "A secondary exchange for buying, selling, auctioning, licensing, and remixing IP. Atomic settlement: payment and asset move in one transaction, or both revert. Assets stay in the owner's wallet, interoperable with the wider ecosystem, at minimal fees.",
     color: "text-brand-orange",
-    bg: "bg-brand-orange/10",
-    border: "border-brand-orange/20",
+    bg: "bg-brand-orange",
   },
 ];
 
@@ -73,7 +71,7 @@ const AGENT_PAYMENT_USE_CASES = [
   {
     icon: Bot,
     color: "text-brand-purple",
-    bg: "bg-brand-purple/10",
+    bg: "bg-brand-purple",
     title: "Autonomous AI agents",
     description:
       "An agent funds itself, calls the API, and tops up on-chain when credits run low, discovering prices and settling machine-to-machine, with no operator in the loop.",
@@ -81,7 +79,7 @@ const AGENT_PAYMENT_USE_CASES = [
   {
     icon: Building2,
     color: "text-brand-blue",
-    bg: "bg-brand-blue/10",
+    bg: "bg-brand-blue",
     title: "Products & services",
     description:
       "Usage-based access, billed per call. Every payment is on-chain and verifiable.",
@@ -89,7 +87,7 @@ const AGENT_PAYMENT_USE_CASES = [
   {
     icon: Terminal,
     color: "text-brand-rose",
-    bg: "bg-brand-rose/10",
+    bg: "bg-brand-rose",
     title: "Any service that can sign",
     description:
       "Permissionless by design: a wallet keypair is the whole identity. Any script, backend, or device that can sign a transaction can pay and consume the API.",
@@ -110,7 +108,7 @@ const SECTIONS = [
     title: "Learn",
     description: "Start here. Programmable IP, licensing, remix, tokenization, and zero-knowledge: the concepts behind the protocol.",
     color: "text-brand-orange",
-    bg: "bg-brand-orange/10 group-hover:bg-brand-orange/20",
+    bg: "bg-brand-orange",
   },
   {
     href: "/dev",
@@ -118,7 +116,7 @@ const SECTIONS = [
     title: "Docs",
     description: "Build on Medialane. Protocol specification, SDK, API reference, smart-contract addresses, and integration guides.",
     color: "text-brand-rose",
-    bg: "bg-brand-rose/10 group-hover:bg-brand-rose/20",
+    bg: "bg-brand-rose",
   },
   {
     href: "/apps",
@@ -126,7 +124,7 @@ const SECTIONS = [
     title: "Apps",
     description: "Use the platform. Creator Launchpad, Marketplace, the Web3 dApp, developer portal, and the DAO.",
     color: "text-brand-purple",
-    bg: "bg-brand-purple/10 group-hover:bg-brand-purple/20",
+    bg: "bg-brand-purple",
   },
   {
     href: "/dao",
@@ -134,7 +132,7 @@ const SECTIONS = [
     title: "DAO",
     description: "Govern the protocol. Constitution, governance charter, the MDLN token, and treasury.",
     color: "text-brand-blue",
-    bg: "bg-brand-blue/10 group-hover:bg-brand-blue/20",
+    bg: "bg-brand-blue",
   },
   {
     href: "/about",
@@ -142,7 +140,7 @@ const SECTIONS = [
     title: "About",
     description: "The vision, the Mediolano substrate, and how the protocol is architected.",
     color: "text-brand-blue",
-    bg: "bg-brand-blue/10 group-hover:bg-brand-blue/20",
+    bg: "bg-brand-blue",
   },
   {
     href: "/guidelines",
@@ -150,7 +148,7 @@ const SECTIONS = [
     title: "Guidelines",
     description: "Community standards, user policies, terms, privacy, and compliance.",
     color: "text-primary",
-    bg: "bg-primary/10 group-hover:bg-primary/20",
+    bg: "bg-primary",
   },
   {
     href: "/support",
@@ -158,7 +156,7 @@ const SECTIONS = [
     title: "Support",
     description: "FAQs, troubleshooting, and direct access to the team.",
     color: "text-brand-rose",
-    bg: "bg-brand-rose/10 group-hover:bg-brand-rose/20",
+    bg: "bg-brand-rose",
   },
   {
     href: "/links",
@@ -166,7 +164,7 @@ const SECTIONS = [
     title: "Links",
     description: "Official channels: X, YouTube, GitHub, Telegram.",
     color: "text-brand-orange",
-    bg: "bg-brand-orange/10 group-hover:bg-brand-orange/20",
+    bg: "bg-brand-orange",
   },
 ];
 
@@ -230,193 +228,150 @@ const TOPIC_GROUPS = [
   },
 ];
 
+const H2 = "font-display text-[1.7rem] font-semibold leading-[1.12] sm:text-[2rem] lg:text-[2.5rem]";
+const LEAD = "text-[1.0625rem] leading-relaxed text-muted-foreground";
+const BTN = "inline-flex items-center gap-2 rounded-full px-6 py-3 text-base font-medium";
+
+function SectionHeading({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <div className="max-w-2xl space-y-3.5">
+      <h2 className={H2}>{title}</h2>
+      <p className={LEAD}>{children}</p>
+    </div>
+  );
+}
+
 export function HomePage() {
   return (
-    <PageContainer className="pt-8 space-y-20">
+    <PageContainer width="wide" className="pt-28 space-y-28">
 
-      <div className="relative overflow-hidden rounded-3xl">
-        <div className="aurora-purple w-[460px] h-[460px] -top-28 -left-20 animate-blob" style={{ position: "absolute" }} />
-        <div className="aurora-blue w-[360px] h-[360px] -top-12 right-0 animate-blob-slow" style={{ position: "absolute" }} />
+      <div className="max-w-3xl space-y-7">
+        <h1 className="font-display text-5xl font-semibold leading-[1.04] sm:text-6xl lg:text-7xl">
+          Medialane documentation
+        </h1>
 
-        <div className="relative space-y-6 py-12 px-2 max-w-3xl">
+        <p className="text-lg leading-relaxed text-muted-foreground sm:text-xl">
+          Medialane lets humans, organizations, and AI agents turn intellectual property
+          into revenue streams. It runs on immutable smart contracts on Starknet, and anyone can use it without permission.
+        </p>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.05]">
-            Medialane<br /> <span className="gradient-text">documentation.</span>
-          </h1>
-
-          <p className="text-lg text-muted-foreground leading-relaxed">
-            Medialane lets humans, organizations, and AI agents turn intellectual property
-            into revenue streams. It runs on immutable smart contracts on Starknet, and anyone can use it without permission.
-          </p>
-
-          <div className="flex flex-wrap gap-3 pt-1">
-            <Link
-              href="/learn"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-primary text-primary-foreground hover:bg-primary/90 transition-all"
-            >
-              <BookOpen className="h-4 w-4" /> Start with the basics
-            </Link>
-            <Link
-              href="/dev"
-              className="inline-flex items-center gap-2 border border-border/60 bg-background/60 backdrop-blur-sm px-5 py-2.5 rounded-xl text-sm font-medium hover:bg-muted/60 transition-all"
-            >
-              <FileCode2 className="h-4 w-4" /> Read the protocol docs
-            </Link>
-            <a
-              href="https://medialane.io"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 border border-border/60 bg-background/60 backdrop-blur-sm px-5 py-2.5 rounded-xl text-sm font-medium hover:bg-muted/60 transition-all"
-            >
-              Open the app <ExternalLink className="h-4 w-4" />
-            </a>
-          </div>
+        <div className="flex flex-wrap gap-3">
+          <Link href="/learn" className={`${BTN} bg-primary text-primary-foreground`}>
+            <BookOpen className="h-4 w-4" /> Start with the basics
+          </Link>
+          <Link href="/dev" className={`${BTN} border border-border text-foreground`}>
+            <FileCode2 className="h-4 w-4" /> Read the protocol docs
+          </Link>
+          <a
+            href="https://medialane.io"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${BTN} border border-border text-foreground`}
+          >
+            Open the app <ExternalLink className="h-4 w-4" />
+          </a>
         </div>
       </div>
 
-      <div className="space-y-6">
-        <div className="space-y-3 max-w-2xl">
-          <h2 className="text-2xl sm:text-3xl font-black tracking-tight">
-            Launchpad and <span className="gradient-text">Marketplace</span>
-          </h2>
-          <p className="text-muted-foreground leading-relaxed">
-            Medialane builds a commercial layer on top of Mediolano&apos;s zero-fee,
-            Berne-aligned tokenization. Both hubs are permissionless, and both protocols
-            are zero-fee; any fee is applied at the platform layer.
-          </p>
-        </div>
+      <section className="space-y-9">
+        <SectionHeading title="Launchpad and Marketplace">
+          Medialane builds a commercial layer on top of Mediolano&apos;s zero-fee,
+          Berne-aligned tokenization. Both hubs are permissionless, and both protocols
+          are zero-fee; any fee is applied at the platform layer.
+        </SectionHeading>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          {HUBS.map(({ icon: Icon, name, tagline, description, color, bg, border }) => (
-            <div key={name} className={`bento-cell p-6 space-y-3 border ${border}`}>
-              <div className="flex items-center gap-3">
-                <div className={`h-11 w-11 rounded-xl ${bg} flex items-center justify-center shrink-0`}>
-                  <Icon className={`h-5 w-5 ${color}`} />
-                </div>
-                <div>
-                  <p className={`font-black text-base ${color}`}>{name}</p>
-                  <p className="text-base text-muted-foreground">{tagline}</p>
-                </div>
+        <div className="grid grid-cols-1 overflow-hidden rounded-[1.75rem] lg:grid-cols-2">
+          {HUBS.map(({ icon: Icon, name, tagline, description, bg }) => (
+            <div key={name} className={`${bg} space-y-4 p-8 text-white lg:p-10`}>
+              <Icon className="h-7 w-7" />
+              <div className="space-y-1">
+                <h3 className="font-display text-2xl font-semibold">{name}</h3>
+                <p className="font-medium">{tagline}</p>
               </div>
-              <p className="text-base text-muted-foreground leading-relaxed">{description}</p>
+              <p className="leading-relaxed">{description}</p>
             </div>
           ))}
         </div>
-      </div>
+      </section>
 
-      <div className="space-y-6">
-        <div className="space-y-3 max-w-2xl">
-          <h2 className="text-2xl sm:text-3xl font-black tracking-tight">
-            How Medialane <span className="gradient-text-warm">works</span>
-          </h2>
-          <p className="text-muted-foreground leading-relaxed">
-            A few load-bearing ideas shape everything. They&apos;re what make Medialane a
-            protocol creators can rely on, with rules fixed at the contract level.
-          </p>
-        </div>
+      <section className="space-y-9">
+        <SectionHeading title="How Medialane works">
+          A few load-bearing ideas shape everything. They&apos;re what make Medialane a
+          protocol creators can rely on, with rules fixed at the contract level.
+        </SectionHeading>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {PRINCIPLES.map(({ icon: Icon, title, description }) => (
-            <div key={title} className="bento-cell p-5 space-y-3">
-              <div className="h-10 w-10 rounded-xl bg-muted flex items-center justify-center">
-                <Icon className="h-4.5 w-4.5 text-primary" />
-              </div>
-              <h3 className="font-bold text-base">{title}</h3>
-              <p className="text-base text-muted-foreground leading-relaxed">{description}</p>
+            <div key={title} className="space-y-3">
+              <Icon className="h-6 w-6 text-primary" />
+              <h3 className="font-display text-lg font-semibold">{title}</h3>
+              <p className="leading-relaxed text-muted-foreground">{description}</p>
             </div>
           ))}
         </div>
-      </div>
+      </section>
 
-      <div className="space-y-6">
-        <div className="space-y-3 max-w-2xl">
-          <span className="pill-badge">x402 · pay-per-call</span>
-          <h2 className="text-2xl sm:text-3xl font-black tracking-tight">
-            Pay-per-call payments for <span className="gradient-text">agents</span>
-          </h2>
-          <p className="text-muted-foreground leading-relaxed">
-            Agents are first-class users on Medialane. The API speaks{" "}
-            <strong className="text-foreground">x402</strong>, the open HTTP standard for machine
-            payments: a request returns a price, the agent pays per call in USDC on Starknet, and
-            continues. A wallet keypair serves as the agent&apos;s identity.
-          </p>
-        </div>
+      <section className="space-y-9">
+        <SectionHeading title="Pay-per-call payments for agents">
+          Agents are first-class users on Medialane. The API speaks{" "}
+          <strong className="text-foreground">x402</strong>, the open HTTP standard for machine
+          payments: a request returns a price, the agent pays per call in USDC on Starknet, and
+          continues. A wallet keypair serves as the agent&apos;s identity.
+        </SectionHeading>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {AGENT_PAYMENT_USE_CASES.map(({ icon: Icon, title, description, color, bg }) => (
-            <div key={title} className="bento-cell p-5 space-y-3">
-              <div className={`h-10 w-10 rounded-xl ${bg} flex items-center justify-center`}>
-                <Icon className={`h-4.5 w-4.5 ${color}`} />
-              </div>
-              <h3 className="font-bold text-base">{title}</h3>
-              <p className="text-base text-muted-foreground leading-relaxed">{description}</p>
+        <div className="grid grid-cols-1 gap-x-10 gap-y-10 sm:grid-cols-3">
+          {AGENT_PAYMENT_USE_CASES.map(({ icon: Icon, title, description, color }) => (
+            <div key={title} className="space-y-3">
+              <Icon className={`h-6 w-6 ${color}`} />
+              <h3 className="font-display text-lg font-semibold">{title}</h3>
+              <p className="leading-relaxed text-muted-foreground">{description}</p>
             </div>
           ))}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {X402_STEPS.map(({ n, title, description }) => (
-            <div key={n} className="bento-cell p-5 space-y-2">
-              <div className="flex items-center gap-2">
-                <span className="h-6 w-6 rounded-lg bg-primary/10 text-primary text-xs font-black flex items-center justify-center shrink-0">{n}</span>
-                <h3 className="font-bold text-base">{title}</h3>
-              </div>
-              <p className="text-base text-muted-foreground leading-relaxed">{description}</p>
+            <div key={n} className="surface space-y-2 p-6">
+              <h3 className="font-display text-lg font-semibold">{title}</h3>
+              <p className="leading-relaxed text-muted-foreground">{description}</p>
             </div>
           ))}
         </div>
 
-        <Link
-          href="/dev/agents"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-primary text-primary-foreground hover:bg-primary/90 transition-all"
-        >
+        <Link href="/dev/agents" className={`${BTN} bg-primary text-primary-foreground`}>
           <Bot className="h-4 w-4" /> Read the agent quickstart
         </Link>
-      </div>
+      </section>
 
-      <div className="space-y-6">
-        <div className="space-y-3 max-w-2xl">
-          <h2 className="text-2xl sm:text-3xl font-black tracking-tight">
-            Explore the <span className="gradient-text">hub</span>
-          </h2>
-          <p className="text-muted-foreground leading-relaxed">
-            Everything needed to understand, build on, and use Medialane.
-          </p>
-        </div>
+      <section className="space-y-9">
+        <SectionHeading title="Explore the hub">
+          Everything needed to understand, build on, and use Medialane.
+        </SectionHeading>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          {SECTIONS.map(({ href, icon: Icon, title, description, color, bg }) => (
-            <Link
-              key={href}
-              href={href}
-              className="group bento-cell p-5 hover:border-primary/20 hover:scale-[1.01] transition-all"
-            >
-              <div className="flex items-start gap-4">
-                <div className={`h-10 w-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${bg}`}>
-                  <Icon className={`h-4.5 w-4.5 ${color}`} />
-                </div>
-                <div className="space-y-1 flex-1 min-w-0">
-                  <div className="flex items-center justify-between gap-2">
-                    <p className={`font-bold text-base ${color}`}>{title}</p>
-                    <ArrowRight className="h-3.5 w-3.5 text-muted-foreground/30 group-hover:text-primary group-hover:translate-x-0.5 transition-all shrink-0" />
-                  </div>
-                  <p className="text-base text-muted-foreground leading-relaxed">{description}</p>
-                </div>
-              </div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {SECTIONS.map(({ href, icon: Icon, title, description, bg }) => (
+            <Link key={href} href={href} className="surface flex items-start gap-4 p-6">
+              <span className={`icon-tile h-11 w-11 ${bg}`}>
+                <Icon className="h-5 w-5" />
+              </span>
+              <span className="min-w-0 space-y-1">
+                <span className="block font-display text-lg font-semibold text-foreground">{title}</span>
+                <span className="block leading-relaxed text-muted-foreground">{description}</span>
+              </span>
             </Link>
           ))}
         </div>
 
-        <div className="space-y-4 pt-4">
-          <p className="text-base font-bold uppercase tracking-widest text-muted-foreground/60">Browse by topic</p>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-7">
-            {TOPIC_GROUPS.map(({ heading, color, links }) => (
-              <div key={heading} className="space-y-2.5">
-                <p className={`text-xs font-bold uppercase tracking-wider ${color}`}>{heading}</p>
-                <ul className="space-y-1.5">
+        <div className="space-y-6 pt-6">
+          <h3 className="font-display text-xl font-semibold">Browse by topic</h3>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
+            {TOPIC_GROUPS.map(({ heading, links }) => (
+              <div key={heading} className="space-y-3">
+                <p className="text-sm font-semibold text-foreground">{heading}</p>
+                <ul className="space-y-2">
                   {links.map(({ href, label }) => (
                     <li key={href}>
-                      <Link href={href} className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                      <Link href={href} className="text-[0.9375rem] text-muted-foreground">
                         {label}
                       </Link>
                     </li>
@@ -426,7 +381,7 @@ export function HomePage() {
             ))}
           </div>
         </div>
-      </div>
+      </section>
 
     </PageContainer>
   );

@@ -24,9 +24,8 @@ export default function BlockchainPage() {
     <div className="space-y-10">
 
       <div className="space-y-3">
-        <span className="pill-badge">Fundamentals</span>
-        <h2 className="text-2xl font-bold">What is Blockchain?</h2>
-        <p className="text-muted-foreground leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">What is Blockchain?</h1>
+        <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl">
           A blockchain is a distributed, append-only ledger: a database that is maintained by thousands
           of computers simultaneously, where records can be added but never erased or silently altered.
           This simple property has profound implications for ownership, trust, and intellectual property.
@@ -34,7 +33,7 @@ export default function BlockchainPage() {
       </div>
 
       <div className="space-y-4">
-        <h3 className="text-lg font-semibold">Core Properties</h3>
+        <h3 className="font-display text-lg font-semibold">Core Properties</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {[
             { icon: Layers, title: "Immutability", desc: "Once a record is added to a blockchain, it stays. Every transaction, ownership transfer, and license grant is permanent and auditable." },
@@ -42,9 +41,9 @@ export default function BlockchainPage() {
             { icon: Shield, title: "Trustlessness", desc: "Smart contracts execute exactly as written, and their code is public for anyone to verify." },
             { icon: Clock, title: "Transparency", desc: "All transactions are publicly visible. Anyone can verify who owns what, when a transfer happened, and what licenses are attached, without asking anyone for permission." },
           ].map(({ icon: Icon, title, desc }) => (
-            <div key={title} className="bento-cell p-5 space-y-3">
-              <div className="h-9 w-9 rounded-lg bg-primary/10 flex items-center justify-center">
-                <Icon className="h-4 w-4 text-primary" />
+            <div key={title} className="surface p-5 space-y-3">
+              <div className="h-9 w-9 rounded-lg bg-primary flex items-center justify-center">
+                <Icon className="h-4 w-4 text-white" />
               </div>
               <h4 className="font-semibold text-base">{title}</h4>
               <p className="text-base text-muted-foreground leading-relaxed">{desc}</p>
@@ -53,8 +52,8 @@ export default function BlockchainPage() {
         </div>
       </div>
 
-      <div className="bento-cell p-6 space-y-4">
-        <h3 className="font-semibold">How It Works</h3>
+      <div className="surface p-6 space-y-4">
+        <h3 className="font-display font-semibold">How It Works</h3>
         <p className="text-base text-muted-foreground leading-relaxed">
           When an NFT is minted on Medialane, a record is written to the Starknet blockchain stating:
           &ldquo;This wallet address is the owner of this IP asset, registered at this timestamp, with these license terms.&rdquo;
@@ -66,8 +65,8 @@ export default function BlockchainPage() {
         </p>
       </div>
 
-      <div className="bento-cell p-6 space-y-3">
-        <h3 className="font-semibold">Medialane & Starknet</h3>
+      <div className="surface p-6 space-y-3">
+        <h3 className="font-display font-semibold">Medialane & Starknet</h3>
         <p className="text-base text-muted-foreground leading-relaxed">
           Medialane is built on <strong className="text-foreground">Starknet</strong>, an Ethereum Layer 2 network
           that uses zero-knowledge proofs to bundle thousands of transactions into a single cryptographic proof

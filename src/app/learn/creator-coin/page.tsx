@@ -24,8 +24,8 @@ export default function LearnCreatorCoinPage() {
   return (
     <div className="space-y-10">
       <div className="space-y-2">
-        <h2 className="text-2xl font-bold">Coin</h2>
-        <p className="text-muted-foreground text-lg leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Coin</h1>
+        <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl">
           A coin is a standard token for a community, a game or a project, launched with its own liquidity pair. The liquidity pool is public and permanently locked, and anyone can back it by holding the coin.
         </p>
         <p className="text-base text-muted-foreground">
@@ -34,7 +34,7 @@ export default function LearnCreatorCoinPage() {
           (launched on Medialane) and{" "}
           <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">external-erc20</code>{" "}
           (claimed coins launched elsewhere). See{" "}
-          <Link href="/learn/services" className="text-primary hover:underline">Services</Link>{" "}
+          <Link href="/learn/services" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Services</Link>{" "}
           for the full capability set.
         </p>
       </div>

@@ -24,8 +24,8 @@ export default function LearnIPTicketsPage() {
   return (
     <div className="space-y-10">
       <div className="space-y-2">
-        <h2 className="text-2xl font-bold">IP Tickets</h2>
-        <p className="text-muted-foreground text-lg leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">IP Tickets</h1>
+        <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl">
           IP Tickets let creators issue access, to a show, a screening, a workshop, a
           community, as a real on-chain asset. A ticket is a first-class IP asset: it
           can be listed, bought, sold, and transferred on the Medialane marketplace like
@@ -36,7 +36,7 @@ export default function LearnIPTicketsPage() {
           Service ID:{" "}
           <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">ip-tickets</code>.
           A factory contract deploys one tickets collection per creator, the same pattern as an NFT Collection. See{" "}
-          <Link href="/learn/services" className="text-primary hover:underline">Services</Link>{" "}
+          <Link href="/learn/services" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Services</Link>{" "}
           for the full capability set.
         </p>
       </div>
@@ -69,7 +69,7 @@ export default function LearnIPTicketsPage() {
             present their tickets).
           </p>
           <div className="space-y-3">
-            <div className="bento-cell px-4 py-3 space-y-1">
+            <div className="surface px-4 py-3 space-y-1">
               <p className="text-base font-semibold text-foreground">Creators</p>
               <p className="text-base text-muted-foreground">
                 Any creator can create a tickets collection, no approval required. The
@@ -79,7 +79,7 @@ export default function LearnIPTicketsPage() {
                 on-chain and is permanent once created.
               </p>
             </div>
-            <div className="bento-cell px-4 py-3 space-y-1">
+            <div className="surface px-4 py-3 space-y-1">
               <p className="text-base font-semibold text-foreground">Holders</p>
               <p className="text-base text-muted-foreground">
                 Any Medialane user can hold and trade a ticket like any other asset.
@@ -128,7 +128,7 @@ export default function LearnIPTicketsPage() {
           <p>
             IP Tickets are deliberately built on the same asset model as any other
             Medialane asset, unlike a soulbound credential like a{" "}
-            <Link href="/learn/pop-protocol" className="text-primary hover:underline">POP Protocol</Link>{" "}
+            <Link href="/learn/pop-protocol" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">POP Protocol</Link>{" "}
             badge. A ticket represents a claim to access, and access rights are
             legitimately resellable: think of them as the on-chain equivalent of a paper
             ticket, with a transparent resale market and royalties to the creator on every resale.

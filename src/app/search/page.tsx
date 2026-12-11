@@ -16,12 +16,12 @@ export default function SearchPage() {
   return (
     <PageContainer className="pb-16 space-y-10">
       <div className="space-y-4">
-        <div className="flex items-center gap-2 text-primary">
+        <div className="flex items-center gap-2 text-foreground">
           <Search className="h-5 w-5" />
-          <span className="text-sm font-semibold uppercase tracking-wider">Knowledge Index</span>
+          <span className="text-sm font-semibold">Knowledge Index</span>
         </div>
-        <h1 className="text-3xl font-bold">Find answers</h1>
-        <p className="text-muted-foreground max-w-2xl leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Find answers</h1>
+        <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">
           Browse the documentation by topic. Product education lives here;
           DAO, MDLN, treasury, and canonical governance records live at medialane.org.
         </p>
@@ -38,7 +38,7 @@ export default function SearchPage() {
           <section key={title} className="space-y-3">
             <div className="flex items-center gap-2">
               <Icon className="h-4 w-4 text-primary" />
-              <h2 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">{title}</h2>
+              <h2 className="font-display text-sm font-semibold text-muted-foreground">{title}</h2>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {links.map(({ href, label, desc }) => (
@@ -49,13 +49,13 @@ export default function SearchPage() {
         ))}
       </div>
 
-      <div className="bento-cell p-5 flex items-start gap-3">
+      <div className="surface p-5 flex items-start gap-3">
         <LifeBuoy className="h-5 w-5 text-primary shrink-0 mt-0.5" />
         <div className="space-y-1">
           <p className="text-base font-semibold">Still looking?</p>
           <p className="text-base text-muted-foreground leading-relaxed">
-            Start with <Link href="/support" className="text-primary hover:underline">Support</Link> or{" "}
-            <Link href="/contact" className="text-primary hover:underline">Contact</Link> and include any wallet address,
+            Start with <Link href="/support" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Support</Link> or{" "}
+            <Link href="/contact" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Contact</Link> and include any wallet address,
             transaction hash, collection address, token ID, or order hash relevant to the question.
           </p>
         </div>

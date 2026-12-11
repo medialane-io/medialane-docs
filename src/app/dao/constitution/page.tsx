@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Scroll } from "lucide-react";
+import { } from "lucide-react";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/dao/constitution" },
@@ -69,12 +69,8 @@ export default function ConstitutionPage() {
     <div className="space-y-8">
 
       <div className="space-y-3">
-        <div className="flex items-center gap-2">
-          <Scroll className="h-5 w-5 text-primary" />
-          <span className="text-xs font-semibold uppercase tracking-widest text-primary/70">Founding Document</span>
-        </div>
-        <h2 className="text-2xl font-bold">Constitution</h2>
-        <p className="text-muted-foreground leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Constitution</h1>
+        <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl">
           The constitution of Medialane DAO is the foundational document governing the organization&apos;s
           purpose, membership, governance structure, and values.
         </p>
@@ -87,25 +83,25 @@ export default function ConstitutionPage() {
 
       <div className="space-y-6">
         {ARTICLES.map(({ article, title, content }) => (
-          <div key={article} className="bento-cell p-6 space-y-3">
+          <div key={article} className="surface p-6 space-y-3">
             <div className="space-y-1">
-              <p className="text-base font-semibold text-primary/70 uppercase tracking-widest">{article}</p>
-              <h3 className="font-bold text-base">{title}</h3>
+              <p className="text-base font-semibold text-foreground">{article}</p>
+              <h3 className="font-display font-semibold text-base">{title}</h3>
             </div>
             <p className="text-base text-muted-foreground leading-relaxed">{content}</p>
           </div>
         ))}
       </div>
 
-      <div className="bento-cell p-5 space-y-2 text-sm text-muted-foreground">
+      <div className="surface p-5 space-y-2 text-sm text-muted-foreground">
         <p className="font-semibold text-foreground">Status: Ratified</p>
         <p>
           This summary mirrors the ratified Medialane DAO constitution. For the authoritative
           document, token addresses, and live governance links, use the DAO hub at{" "}
-          <a href="https://medialane.org/docs/Constitution-of-Medialane-DAO" className="text-primary hover:underline">
+          <a href="https://medialane.org/docs/Constitution-of-Medialane-DAO" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">
             medialane.org
           </a>. For the current fee and revenue model, see{" "}
-          <a href="/dev/fees" className="text-primary hover:underline">Fees &amp; Revenue</a>.
+          <a href="/dev/fees" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Fees &amp; Revenue</a>.
         </p>
       </div>
 

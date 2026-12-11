@@ -19,7 +19,7 @@ const content: FlowContent = {
   serviceId: "ip-ticketing",
   see: (
     <>
-      For tickets created one at a time and traded on the marketplace, see <Link href="/learn/ip-tickets" className="text-primary hover:underline">IP Tickets</Link>.
+      For tickets created one at a time and traded on the marketplace, see <Link href="/learn/ip-tickets" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">IP Tickets</Link>.
     </>
   ),
   gets: [

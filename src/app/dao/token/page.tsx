@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Coins, Vote, Lock, Users, TrendingUp, Gift, Zap } from "lucide-react";
+import { Vote, Lock, Users, TrendingUp, Gift, Zap } from "lucide-react";
 import { CANONICAL } from "@/lib/canonical";
 
 export const metadata: Metadata = {
@@ -79,17 +79,13 @@ export default function TokenPage() {
     <div className="space-y-12">
 
       <div className="space-y-3">
-        <div className="flex items-center gap-2">
-          <Coins className="h-5 w-5 text-primary" />
-          <span className="text-xs font-semibold uppercase tracking-widest text-primary/70">Governance Token</span>
-        </div>
-        <h2 className="text-2xl font-bold">MDLN Token</h2>
-        <p className="text-muted-foreground leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">MDLN Token</h1>
+        <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl">
           MDLN is the governance token of Medialane DAO. Holders vote directly on platform
           decisions: treasury allocations, protocol changes, community initiatives, and governance rules.
         </p>
         <div className="flex items-center gap-3">
-          <span className="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+          <span className="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-muted text-emerald-400 border border-border">
             Live on Ethereum &amp; Starknet
           </span>
           <span className="text-xs text-muted-foreground">Bridged via StarkGate · Liquidity pool on Ekubo</span>
@@ -103,7 +99,7 @@ export default function TokenPage() {
           { label: "Starknet",   value: "ERC-20 (StarkGate)" },
           { label: "Max Supply", value: CANONICAL.mdln.totalSupply },
         ].map(({ label, value }) => (
-          <div key={label} className="bento-cell px-4 py-3 space-y-1">
+          <div key={label} className="surface px-4 py-3 space-y-1">
             <p className="text-base text-muted-foreground">{label}</p>
             <p className="font-semibold text-base">{value}</p>
           </div>
@@ -111,12 +107,12 @@ export default function TokenPage() {
       </div>
 
       <div className="space-y-4">
-        <h3 className="text-lg font-semibold">Token Utility</h3>
+        <h3 className="font-display text-lg font-semibold">Token Utility</h3>
         <div className="space-y-3">
           {UTILITIES.map(({ icon: Icon, title, description }) => (
-            <div key={title} className="bento-cell p-5 flex items-start gap-4">
-              <div className="h-9 w-9 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                <Icon className="h-4 w-4 text-primary" />
+            <div key={title} className="surface p-5 flex items-start gap-4">
+              <div className="h-9 w-9 rounded-lg bg-primary flex items-center justify-center shrink-0">
+                <Icon className="h-4 w-4 text-white" />
               </div>
               <div className="space-y-1">
                 <h4 className="font-semibold text-base">{title}</h4>
@@ -128,12 +124,12 @@ export default function TokenPage() {
       </div>
 
       <div className="space-y-4">
-        <h3 className="text-lg font-semibold">Token Distribution</h3>
+        <h3 className="font-display text-lg font-semibold">Token Distribution</h3>
         <p className="text-base text-muted-foreground">MDLN has a fixed {CANONICAL.mdln.totalSupply} token supply. 100% is DAO-controlled, with no VC, team, or insider allocation.</p>
         <div className="space-y-2">
           {DISTRIBUTION.map(({ category, pct, desc }) => (
-            <div key={category} className="bento-cell p-4 flex items-start gap-4">
-              <span className="text-sm font-bold text-primary shrink-0 w-12">{pct}</span>
+            <div key={category} className="surface p-4 flex items-start gap-4">
+              <span className="text-sm font-bold text-foreground shrink-0 w-12">{pct}</span>
               <div className="space-y-0.5">
                 <p className="text-base font-semibold">{category}</p>
                 <p className="text-base text-muted-foreground">{desc}</p>
@@ -144,11 +140,11 @@ export default function TokenPage() {
       </div>
 
       <div className="space-y-4">
-        <h3 className="text-lg font-semibold">Membership Tiers</h3>
+        <h3 className="font-display text-lg font-semibold">Membership Tiers</h3>
         <div className="space-y-2">
           {MEMBERSHIP_TIERS.map(({ tier, requirement, rights }) => (
-            <div key={tier} className="bento-cell p-4 flex items-start gap-4">
-              <span className="text-xs font-mono text-primary shrink-0 w-20">{requirement}</span>
+            <div key={tier} className="surface p-4 flex items-start gap-4">
+              <span className="text-xs font-mono text-foreground shrink-0 w-20">{requirement}</span>
               <div className="space-y-0.5">
                 <p className="text-base font-semibold">{tier}</p>
                 <p className="text-base text-muted-foreground">{rights}</p>
@@ -159,20 +155,20 @@ export default function TokenPage() {
       </div>
 
       <div className="space-y-4">
-        <h3 className="text-lg font-semibold">Developer Portal Multiplier</h3>
+        <h3 className="font-display text-lg font-semibold">Developer Portal Multiplier</h3>
         <p className="text-base text-muted-foreground leading-relaxed">
           MDLN holders receive more credits for the same deposit. The multiplier applies
           the moment credits are added in the{" "}
-          <a href="https://portal.medialane.io" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+          <a href="https://portal.medialane.io" target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">
             developer portal
           </a>. The multiplier applies equally to human developers and autonomous AI agents.
         </p>
         <div className="space-y-2">
           {PLATFORM_MULTIPLIER_TIERS.map(({ label, mdln, mult, rate }) => (
-            <div key={label} className="bento-cell px-4 py-3 flex items-center gap-4 flex-wrap text-sm">
+            <div key={label} className="surface px-4 py-3 flex items-center gap-4 flex-wrap text-sm">
               <span className="font-semibold w-16 shrink-0">{label}</span>
               <span className="text-muted-foreground font-mono flex-1">{mdln}</span>
-              <span className="font-bold font-mono text-primary">{mult}</span>
+              <span className="font-bold font-mono text-foreground">{mult}</span>
               <span className="text-xs text-muted-foreground w-32 text-right">{rate}</span>
             </div>
           ))}
@@ -184,7 +180,7 @@ export default function TokenPage() {
       </div>
 
       <div className="space-y-4">
-        <h3 className="text-lg font-semibold">Ethereum Deployment &amp; StarkGate Bridge</h3>
+        <h3 className="font-display text-lg font-semibold">Ethereum Deployment &amp; StarkGate Bridge</h3>
         <p className="text-base text-muted-foreground leading-relaxed">
           MDLN is deployed on Ethereum mainnet as an ERC-20 token and bridgeable to Starknet
           via StarkGate, the same model used by the STRK token. Ethereum was chosen for the
@@ -198,7 +194,7 @@ export default function TokenPage() {
             { label: "Starknet", desc: "Bridged MDLN (ERC-20) for use in developer portal multipliers, on-chain tooling, and future protocol integrations." },
             { label: "Ekubo", desc: "Liquidity pool on Starknet. Bridged MDLN is tradeable onchain without returning to Ethereum." },
           ].map(({ label, desc }) => (
-            <div key={label} className="bento-cell px-4 py-3 space-y-1">
+            <div key={label} className="surface px-4 py-3 space-y-1">
               <p className="text-base font-semibold text-foreground">{label}</p>
               <p className="text-base text-muted-foreground leading-relaxed">{desc}</p>
             </div>
@@ -212,14 +208,14 @@ export default function TokenPage() {
       </div>
 
       <div className="space-y-4">
-        <h3 className="text-lg font-semibold">{CANONICAL.creatorAirdropName}</h3>
+        <h3 className="font-display text-lg font-semibold">{CANONICAL.creatorAirdropName}</h3>
         <p className="text-base text-muted-foreground leading-relaxed">
           A {CANONICAL.marketplaceFee} marketplace fee flows to the creators fund at the platform layer.
           For year one, {CANONICAL.creatorAirdropWindow}, that revenue routes automatically to the{" "}
           {CANONICAL.creatorAirdropName}, already the DAO&apos;s adopted arrangement. From year two, MDLN
           holders vote annually on Snapshot to decide how revenue is used: {CANONICAL.creatorAirdropName},
           token buyback, token burn, protocol development, or operations.
-          See <Link href="/dev/fees" className="text-primary hover:underline">Fees &amp; Revenue</Link>{" "}
+          See <Link href="/dev/fees" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Fees &amp; Revenue</Link>{" "}
           for the canonical breakdown.
         </p>
         <div className="space-y-3">
@@ -235,7 +231,7 @@ export default function TokenPage() {
               desc: `Each year after the campaign, DAO members vote on Snapshot on whether revenue funds the ${CANONICAL.creatorAirdropName}, buyback, burn, development, operations, or another approved use.`,
             },
           ].map(({ phase, trigger, desc }) => (
-            <div key={phase} className="bento-cell p-5 space-y-2">
+            <div key={phase} className="surface p-5 space-y-2">
               <div className="flex items-start justify-between gap-3">
                 <p className="font-semibold text-base">{phase}</p>
                 <span className="text-xs text-muted-foreground shrink-0">{trigger}</span>
@@ -246,7 +242,7 @@ export default function TokenPage() {
         </div>
       </div>
 
-      <div className="bento-cell p-5 text-sm text-muted-foreground leading-relaxed space-y-2">
+      <div className="surface p-5 text-sm text-muted-foreground leading-relaxed space-y-2">
         <p className="font-semibold text-foreground text-base">Disclaimer</p>
         <p>
           MDLN is a governance token intended for participation in Medialane DAO governance. It is not

@@ -43,9 +43,9 @@ const APPS = [
     ],
     tags: ["Marketplace", "NFT Minting", "Creator Launchpad", "POP Protocol", "NFT Drop", "Gasless", "USD Pricing"],
     badge: "Live",
-    badgeColor: "bg-green-500/15 text-green-400 border-green-500/30",
-    accent: "from-brand-blue/20 to-brand-blue/5 border-brand-blue/20",
-    iconBg: "bg-brand-blue/15",
+    badgeColor: "bg-muted text-emerald-700 dark:text-emerald-400 border-border",
+    accent: "border-border",
+    iconBg: "bg-brand-blue",
     iconColor: "text-brand-blue",
     icon: Store,
   },
@@ -66,9 +66,9 @@ const APPS = [
     ],
     tags: ["Web3", "Self-Custody", "Starknet Wallets", "Smart Contracts", "Session Keys"],
     badge: "Live",
-    badgeColor: "bg-green-500/15 text-green-400 border-green-500/30",
-    accent: "from-brand-purple/20 to-brand-purple/5 border-brand-purple/20",
-    iconBg: "bg-brand-purple/15",
+    badgeColor: "bg-muted text-emerald-700 dark:text-emerald-400 border-border",
+    accent: "border-border",
+    iconBg: "bg-brand-purple",
     iconColor: "text-brand-purple",
     icon: Zap,
   },
@@ -86,9 +86,9 @@ const APPS = [
     ],
     tags: ["API Keys", "MDLN Multiplier", "AI Agents", "USDC Credits", "Self-Service"],
     badge: "Live",
-    badgeColor: "bg-green-500/15 text-green-400 border-green-500/30",
-    accent: "from-brand-orange/20 to-brand-orange/5 border-brand-orange/20",
-    iconBg: "bg-brand-orange/15",
+    badgeColor: "bg-muted text-emerald-700 dark:text-emerald-400 border-border",
+    accent: "border-border",
+    iconBg: "bg-brand-orange",
     iconColor: "text-brand-orange",
     icon: Terminal,
   },
@@ -108,8 +108,8 @@ const APPS = [
     tags: ["Governance", "MDLN Token", "Voting", "Treasury", "Snapshot"],
     badge: "Coming soon",
     badgeColor: "bg-muted text-muted-foreground border-border",
-    accent: "from-brand-rose/20 to-brand-rose/5 border-brand-rose/20",
-    iconBg: "bg-brand-rose/15",
+    accent: "border-border",
+    iconBg: "bg-brand-rose",
     iconColor: "text-brand-rose",
     icon: Building2,
   },
@@ -122,7 +122,7 @@ const PLATFORM_FEATURES = [
     description:
       "All core contracts (marketplace, IP registry, royalties) are fully immutable, deployed without admin keys or an upgrade path. The rules live in the code, fixed for every participant including Medialane.",
     color: "text-brand-orange",
-    bg: "bg-brand-orange/10",
+    bg: "bg-brand-orange",
   },
   {
     icon: Shield,
@@ -130,7 +130,7 @@ const PLATFORM_FEATURES = [
     description:
       "Every asset is anchored to the Mediolano protocol, aligned with the Berne Convention for automatic copyright recognition in 181 countries from the moment of creation.",
     color: "text-brand-blue",
-    bg: "bg-brand-blue/10",
+    bg: "bg-brand-blue",
   },
   {
     icon: Lock,
@@ -138,7 +138,7 @@ const PLATFORM_FEATURES = [
     description:
       "Built on Starknet's ZK-STARK technology. Every transaction is provably valid, verified by hash-based STARK proofs with no trusted setup.",
     color: "text-primary",
-    bg: "bg-primary/10",
+    bg: "bg-primary",
   },
   {
     icon: FileText,
@@ -146,7 +146,7 @@ const PLATFORM_FEATURES = [
     description:
       "Define license terms at mint time: commercial rights, derivatives, distribution. Terms are enforced automatically by smart contracts on every trade. Royalties flow instantly.",
     color: "text-brand-purple",
-    bg: "bg-brand-purple/10",
+    bg: "bg-brand-purple",
   },
   {
     icon: Bot,
@@ -154,7 +154,7 @@ const PLATFORM_FEATURES = [
     description:
       "Autonomous agents are first-class participants. AI entities can register IP, scan licenses, generate derivatives, and participate in the marketplace with full accountability.",
     color: "text-brand-rose",
-    bg: "bg-brand-rose/10",
+    bg: "bg-brand-rose",
   },
   {
     icon: BookOpen,
@@ -162,7 +162,7 @@ const PLATFORM_FEATURES = [
     description:
       "Mediolano (the independent public goods protocol Medialane builds on) is fully open source. Smart contracts, indexer, and SDK are publicly verifiable, so nothing depends on trusting a vendor.",
     color: "text-brand-orange",
-    bg: "bg-brand-orange/10",
+    bg: "bg-brand-orange",
   },
 ];
 
@@ -171,7 +171,7 @@ const AUDIENCES = [
     icon: Sparkles,
     title: "For Creators",
     color: "text-brand-purple",
-    bg: "bg-brand-purple/10",
+    bg: "bg-brand-purple",
     items: [
       "Create an NFT with licensing from any content",
       "Set programmable licenses and royalty rates",
@@ -185,7 +185,7 @@ const AUDIENCES = [
     icon: Tag,
     title: "For Collectors",
     color: "text-brand-blue",
-    bg: "bg-brand-blue/10",
+    bg: "bg-brand-blue",
     items: [
       "Discover unique IP from global creators",
       "Buy with cryptographic provenance on-chain",
@@ -200,7 +200,7 @@ const AUDIENCES = [
     icon: Code2,
     title: "For Developers",
     color: "text-brand-orange",
-    bg: "bg-brand-orange/10",
+    bg: "bg-brand-orange",
     items: [
       "REST API with comprehensive coverage",
       "TypeScript SDK: @medialane/sdk",
@@ -219,7 +219,7 @@ const SC_GUARANTEES = [
     description:
       "All critical operations (minting, trading, royalty distribution, licensing) execute inside audited Cairo smart contracts on Starknet. The outcome of a submitted transaction is determined by the code.",
     color: "text-brand-blue",
-    bg: "bg-brand-blue/10",
+    bg: "bg-brand-blue",
   },
   {
     icon: Ban,
@@ -227,7 +227,7 @@ const SC_GUARANTEES = [
     description:
       "IP lives on a decentralised blockchain maintained by many independent participants, so no single operator controls it.",
     color: "text-brand-rose",
-    bg: "bg-brand-rose/10",
+    bg: "bg-brand-rose",
   },
   {
     icon: Unlock,
@@ -235,7 +235,7 @@ const SC_GUARANTEES = [
     description:
       "Anyone can mint, list, buy, or build on Medialane by calling the contract directly, with no whitelist or approval process sitting in front of it. The Mediolano protocol is open to every creator and developer.",
     color: "text-brand-orange",
-    bg: "bg-brand-orange/10",
+    bg: "bg-brand-orange",
   },
   {
     icon: Crown,
@@ -243,7 +243,7 @@ const SC_GUARANTEES = [
     description:
       "NFTs exist in the owner's wallet, not on Medialane's servers. The wallet key is what signs for them. If Medialane's frontend went offline, the assets would remain on-chain and transferable through any other interface.",
     color: "text-brand-purple",
-    bg: "bg-brand-purple/10",
+    bg: "bg-brand-purple",
   },
 ];
 
@@ -286,9 +286,8 @@ export default function AppsPage() {
     <PageContainer className="space-y-20">
 
       <div className="space-y-5">
-        <span className="pill-badge">Platform</span>
-        <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-tight">
-          The Medialane <span className="gradient-text">Ecosystem</span>
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">
+          The Medialane <span className="">Ecosystem</span>
         </h1>
         <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl">
           A suite of applications for creators, collectors, developers, and governance
@@ -298,7 +297,7 @@ export default function AppsPage() {
 
       <div className="space-y-6">
         <div className="space-y-1">
-          <h2 className="text-2xl font-bold">Applications</h2>
+          <h2 className="font-display text-2xl font-semibold">Applications</h2>
           <p className="text-muted-foreground text-base">Four dedicated apps for every participant in the Medialane ecosystem.</p>
         </div>
 
@@ -308,17 +307,17 @@ export default function AppsPage() {
             return (
               <div
                 key={app.name}
-                className={`bento-cell flex flex-col overflow-hidden`}
+                className={`surface flex flex-col overflow-hidden`}
               >
-                <div className={`bg-gradient-to-r ${app.accent} px-5 pt-5 pb-4 border-b border-border/40`}>
+                <div className={`px-5 pt-5 pb-4 border-b border-border ${app.accent}`}>
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <div className={`h-9 w-9 rounded-lg ${app.iconBg} flex items-center justify-center shrink-0`}>
-                        <Icon className={`h-4.5 w-4.5 ${app.iconColor}`} />
+                      <div className={`h-9 w-9 rounded-lg flex items-center justify-center shrink-0 ${app.iconBg}`}>
+                        <Icon className="h-4.5 w-4.5 text-white" />
                       </div>
                       <div>
                         <p className="font-bold text-base">{app.name}</p>
-                        <p className={`text-xs font-mono ${app.iconColor} opacity-80`}>{app.label}</p>
+                        <p className="text-xs font-mono text-muted-foreground">{app.label}</p>
                       </div>
                     </div>
                     <span className={`text-xs font-medium px-2.5 py-0.5 rounded-full border shrink-0 ${app.badgeColor}`}>
@@ -343,7 +342,7 @@ export default function AppsPage() {
                     {app.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="text-xs px-2 py-0.5 rounded-full bg-muted/60 text-muted-foreground border border-border/60"
+                        className="text-xs px-2 py-0.5 rounded-full bg-muted text-muted-foreground border border-border"
                       >
                         {tag}
                       </span>
@@ -355,12 +354,12 @@ export default function AppsPage() {
                       href={app.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border transition-colors ${app.iconBg} ${app.iconColor} border-current/20 hover:opacity-90`}
+                      className={`inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-white ${app.iconBg}`}
                     >
                       Open {app.name} <ExternalLink className="h-3.5 w-3.5" />
                     </a>
                   ) : (
-                    <span className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-muted/40 text-muted-foreground border border-border/60 cursor-not-allowed">
+                    <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium bg-muted text-muted-foreground border border-border cursor-not-allowed">
                       Coming soon
                     </span>
                   )}
@@ -373,17 +372,17 @@ export default function AppsPage() {
 
       <div className="space-y-6">
         <div className="space-y-1">
-          <h2 className="text-2xl font-bold">Platform Features</h2>
+          <h2 className="font-display text-2xl font-semibold">Platform Features</h2>
           <p className="text-muted-foreground text-base">Capabilities shared across every Medialane application.</p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {PLATFORM_FEATURES.map(({ icon: Icon, title, description, color, bg }) => (
-            <div key={title} className="bento-cell p-5 space-y-3">
-              <div className={`h-10 w-10 rounded-xl ${bg} flex items-center justify-center`}>
-                <Icon className={`h-5 w-5 ${color}`} />
+            <div key={title} className="surface p-5 space-y-3">
+              <div className={`h-10 w-10 rounded-xl flex items-center justify-center ${bg}`}>
+                <Icon className={`h-5 w-5 text-white`} />
               </div>
-              <h3 className="font-semibold text-base">{title}</h3>
+              <h3 className="font-display font-semibold text-base">{title}</h3>
               <p className="text-base text-muted-foreground leading-relaxed">{description}</p>
             </div>
           ))}
@@ -392,8 +391,7 @@ export default function AppsPage() {
 
       <div className="space-y-6">
         <div className="space-y-2">
-          <span className="text-xs font-semibold uppercase tracking-widest text-primary/70">Architecture</span>
-          <h2 className="text-2xl font-bold">Smart Contract Based</h2>
+          <h2 className="font-display text-2xl font-semibold">Smart Contract Based</h2>
           <p className="text-muted-foreground text-base max-w-2xl">
             Every core operation on Medialane is executed by audited smart contracts on Starknet. That gives the platform four properties.
           </p>
@@ -401,17 +399,17 @@ export default function AppsPage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {SC_GUARANTEES.map(({ icon: Icon, title, description, color, bg }) => (
-            <div key={title} className="bento-cell p-6 space-y-3">
-              <div className={`h-10 w-10 rounded-xl ${bg} flex items-center justify-center`}>
-                <Icon className={`h-5 w-5 ${color}`} />
+            <div key={title} className="surface p-6 space-y-3">
+              <div className={`h-10 w-10 rounded-xl flex items-center justify-center ${bg}`}>
+                <Icon className={`h-5 w-5 text-white`} />
               </div>
-              <h3 className="font-semibold">{title}</h3>
+              <h3 className="font-display font-semibold">{title}</h3>
               <p className="text-base text-muted-foreground leading-relaxed">{description}</p>
             </div>
           ))}
         </div>
 
-        <div className="bento-cell p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+        <div className="surface p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
           <div className="flex items-center gap-3 flex-1">
             <Globe className="h-4 w-4 text-primary shrink-0" />
             <p className="text-base text-muted-foreground">
@@ -423,7 +421,7 @@ export default function AppsPage() {
             href="https://github.com/medialane-io/medialane-contracts"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary/80 transition-colors shrink-0"
+            className="inline-flex items-center gap-1.5 text-sm shrink-0 font-medium text-foreground underline underline-offset-4 decoration-muted-foreground"
           >
             View contracts <ExternalLink className="h-3.5 w-3.5" />
           </a>
@@ -432,18 +430,18 @@ export default function AppsPage() {
 
       <div className="space-y-6">
         <div className="space-y-1">
-          <h2 className="text-2xl font-bold">Creators, Collectors, and Builders</h2>
+          <h2 className="font-display text-2xl font-semibold">Creators, Collectors, and Builders</h2>
           <p className="text-muted-foreground text-base">Medialane has dedicated tools for each.</p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {AUDIENCES.map(({ icon: Icon, title, color, bg, items, cta }) => (
-            <div key={title} className="bento-cell p-5 space-y-4 flex flex-col">
+            <div key={title} className="surface p-5 space-y-4 flex flex-col">
               <div className="flex items-center gap-3">
-                <div className={`h-9 w-9 rounded-lg ${bg} flex items-center justify-center shrink-0`}>
-                  <Icon className={`h-4 w-4 ${color}`} />
+                <div className={`h-9 w-9 rounded-lg flex items-center justify-center shrink-0 ${bg}`}>
+                  <Icon className={`h-4 w-4 text-white`} />
                 </div>
-                <h3 className="font-semibold text-base">{title}</h3>
+                <h3 className="font-display font-semibold text-base">{title}</h3>
               </div>
 
               <ul className="space-y-1.5 flex-1">
@@ -460,14 +458,14 @@ export default function AppsPage() {
                   href={cta.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-1.5 text-xs font-medium ${color} hover:opacity-80 transition-opacity`}
+                  className={`inline-flex items-center gap-1.5 text-xs font-medium ${color}`}
                 >
                   {cta.label} <ExternalLink className="h-3 w-3" />
                 </a>
               ) : (
                 <Link
                   href={cta.href}
-                  className={`inline-flex items-center gap-1.5 text-xs font-medium ${color} hover:opacity-80 transition-opacity`}
+                  className={`inline-flex items-center gap-1.5 text-xs font-medium ${color}`}
                 >
                   {cta.label} <ArrowRight className="h-3 w-3" />
                 </Link>
@@ -479,14 +477,14 @@ export default function AppsPage() {
 
       <div className="space-y-6">
         <div className="space-y-1">
-          <h2 className="text-2xl font-bold">SDK & Developer Tools</h2>
+          <h2 className="font-display text-2xl font-semibold">SDK & Developer Tools</h2>
           <p className="text-muted-foreground text-base">Everything needed to build on top of the Medialane platform.</p>
         </div>
 
-        <div className="bento-cell p-6 space-y-6">
+        <div className="surface p-6 space-y-6">
           <div className="flex items-start gap-4">
-            <div className="h-11 w-11 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-              <Package className="h-5 w-5 text-primary" />
+            <div className="h-11 w-11 rounded-xl bg-primary flex items-center justify-center shrink-0">
+              <Package className="h-5 w-5 text-white" />
             </div>
             <div className="space-y-1">
               <p className="font-bold">@medialane/sdk</p>
@@ -499,34 +497,34 @@ export default function AppsPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
             {INSTALL_COMMANDS.map(({ label, cmd }) => (
-              <div key={label} className="flex items-center gap-3 bg-muted/40 border border-border/60 rounded-lg px-4 py-2.5">
-                <span className="text-xs font-mono text-muted-foreground/60 w-8 shrink-0">{label}</span>
-                <code className="text-xs font-mono text-foreground/80 truncate">{cmd}</code>
+              <div key={label} className="flex items-center gap-3 bg-muted border border-border rounded-lg px-4 py-2.5">
+                <span className="text-xs font-mono text-muted-foreground w-8 shrink-0">{label}</span>
+                <code className="text-xs font-mono text-foreground truncate">{cmd}</code>
               </div>
             ))}
           </div>
 
-          <div className="bg-muted/30 border border-border/60 rounded-lg p-4 font-mono text-xs space-y-1 text-muted-foreground overflow-x-auto">
-            <div><span className="text-primary">import</span> {"{ MedialaneClient, executeIntent }"} <span className="text-primary">from</span> <span className="text-brand-orange">&apos;@medialane/sdk/starknet&apos;</span>;</div>
-            <div className="pt-1"><span className="text-primary">const</span> client = <span className="text-primary">new</span> <span className="text-brand-blue">MedialaneClient</span>{"({ backendUrl, apiKey })"};</div>
-            <div className="pt-1"><span className="text-primary">const</span> token = <span className="text-primary">await</span> client.api.<span className="text-brand-blue">getToken</span>(<span className="text-brand-orange">&apos;0x1234...&apos;</span>, <span className="text-brand-orange">&apos;42&apos;</span>);</div>
-            <div><span className="text-primary">const</span> {"{ data: intent }"} = <span className="text-primary">await</span> client.api.<span className="text-brand-blue">createListingIntent</span>(params);</div>
-            <div><span className="text-primary">await</span> <span className="text-brand-blue">executeIntent</span>(provider, signer, client, intent);</div>
+          <div className="bg-muted border border-border rounded-lg p-4 font-mono text-xs space-y-1 text-muted-foreground overflow-x-auto">
+            <div><span className="text-foreground">import</span> {"{ MedialaneClient, executeIntent }"} <span className="text-foreground">from</span> <span className="text-brand-orange">&apos;@medialane/sdk/starknet&apos;</span>;</div>
+            <div className="pt-1"><span className="text-foreground">const</span> client = <span className="text-foreground">new</span> <span className="text-brand-blue">MedialaneClient</span>{"({ backendUrl, apiKey })"};</div>
+            <div className="pt-1"><span className="text-foreground">const</span> token = <span className="text-foreground">await</span> client.api.<span className="text-brand-blue">getToken</span>(<span className="text-brand-orange">&apos;0x1234...&apos;</span>, <span className="text-brand-orange">&apos;42&apos;</span>);</div>
+            <div><span className="text-foreground">const</span> {"{ data: intent }"} = <span className="text-foreground">await</span> client.api.<span className="text-brand-blue">createListingIntent</span>(params);</div>
+            <div><span className="text-foreground">await</span> <span className="text-brand-blue">executeIntent</span>(provider, signer, client, intent);</div>
           </div>
 
           <div className="flex flex-wrap gap-4">
             <a href="https://www.npmjs.com/package/@medialane/sdk" target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary/80 transition-colors">
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">
               NPM package <ExternalLink className="h-3.5 w-3.5" />
             </a>
             <a href="https://github.com/medialane-io/medialane-sdk" target="_blank" rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary/80 transition-colors">
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">
               GitHub <ExternalLink className="h-3.5 w-3.5" />
             </a>
-            <Link href="/dev/sdk" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary/80 transition-colors">
+            <Link href="/dev/sdk" className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">
               Full SDK docs <ArrowRight className="h-3.5 w-3.5" />
             </Link>
-            <Link href="/apps" className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary/80 transition-colors">
+            <Link href="/apps" className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">
               Developer Portal <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -535,11 +533,11 @@ export default function AppsPage() {
 
       <div className="space-y-6">
         <div className="space-y-1">
-          <h2 className="text-2xl font-bold">Open Source</h2>
+          <h2 className="font-display text-2xl font-semibold">Open Source</h2>
           <p className="text-muted-foreground text-base">
             All core repositories are public under the{" "}
             <a href="https://github.com/medialane-io" target="_blank" rel="noopener noreferrer"
-              className="text-primary hover:underline">medialane-io</a>{" "}
+              className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">medialane-io</a>{" "}
             GitHub organisation.
           </p>
         </div>
@@ -551,14 +549,14 @@ export default function AppsPage() {
               href={url}
               target="_blank"
               rel="noopener noreferrer"
-              className="group bento-cell p-4 hover:border-primary/30 transition-colors flex items-start gap-3"
+              className="surface p-4 flex items-start gap-3"
             >
-              <GitBranch className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5 group-hover:text-primary transition-colors" />
+              <GitBranch className="h-4 w-4 text-muted-foreground shrink-0 mt-0.5" />
               <div className="space-y-1 flex-1 min-w-0">
-                <p className="text-base font-mono font-medium text-foreground/80 group-hover:text-primary transition-colors truncate">{label}</p>
+                <p className="text-base font-mono font-medium text-foreground truncate">{label}</p>
                 <p className="text-base text-muted-foreground leading-relaxed">{description}</p>
               </div>
-              <ExternalLink className="h-3.5 w-3.5 text-muted-foreground/40 group-hover:text-primary shrink-0 transition-colors mt-0.5" />
+              <ExternalLink className="h-3.5 w-3.5 text-muted-foreground shrink-0 mt-0.5" />
             </a>
           ))}
         </div>

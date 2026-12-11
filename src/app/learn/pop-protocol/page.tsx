@@ -24,8 +24,8 @@ export default function LearnPOPPage() {
   return (
     <div className="space-y-10">
       <div className="space-y-2">
-        <h2 className="text-2xl font-bold">POP Protocol</h2>
-        <p className="text-muted-foreground text-lg leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">POP Protocol</h1>
+        <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl">
           The POP Protocol (Proof of Participation) allows event organisers, communities,
           and platforms to issue verifiable on-chain credentials to participants, permanently
           anchored on Starknet.
@@ -35,7 +35,7 @@ export default function LearnPOPPage() {
           <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">pop-protocol</code>.
           The factory contract deploys one soulbound ERC-721 collection per event.
           See{" "}
-          <Link href="/learn/services" className="text-primary hover:underline">Services</Link>{" "}
+          <Link href="/learn/services" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Services</Link>{" "}
           for the full capability set.
         </p>
       </div>
@@ -66,7 +66,7 @@ export default function LearnPOPPage() {
             <strong className="text-foreground">Participants</strong>.
           </p>
           <div className="space-y-3">
-            <div className="bento-cell px-4 py-3 space-y-1">
+            <div className="surface px-4 py-3 space-y-1">
               <p className="text-base font-semibold text-foreground">Providers (Event Creators)</p>
               <p className="text-base text-muted-foreground">
                 Approved providers can create POP events. Each event has a name, description,
@@ -75,7 +75,7 @@ export default function LearnPOPPage() {
                 approval or an allowlist.
               </p>
             </div>
-            <div className="bento-cell px-4 py-3 space-y-1">
+            <div className="surface px-4 py-3 space-y-1">
               <p className="text-base font-semibold text-foreground">Participants (Claimants)</p>
               <p className="text-base text-muted-foreground">
                 Any Medialane user can claim a POP credential for an active event they
