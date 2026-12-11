@@ -1,10 +1,6 @@
-import { Urbanist } from "next/font/google";
 import { SiteFooter as MedialaneSiteFooter } from "@medialane/ui/site-footer";
 import type { SiteFooterLink, SiteFooterLinkGroup } from "@medialane/ui/data/site-footer";
 import { NAV_COMMANDS } from "@/lib/nav-commands";
-
-/** The heading font of the other Medialane sites, set on the footer only so the docs pages keep theirs. */
-const urbanist = Urbanist({ subsets: ["latin"], display: "swap", variable: "--font-display" });
 
 const NAV_LINKS = new Map(NAV_COMMANDS.flatMap(({ items }) => items).map(({ id, label, href }) => [id, { label, href: href ?? "/" }]));
 
@@ -30,8 +26,6 @@ const DOCS_FOOTER_BOTTOM_LINKS: SiteFooterLink[] = [
 
 export function SiteFooter() {
   return (
-    <div className={`mt-auto ${urbanist.variable}`}>
-      <MedialaneSiteFooter linkGroups={DOCS_FOOTER_LINK_GROUPS} bottomLinks={DOCS_FOOTER_BOTTOM_LINKS} />
-    </div>
+    <MedialaneSiteFooter linkGroups={DOCS_FOOTER_LINK_GROUPS} bottomLinks={DOCS_FOOTER_BOTTOM_LINKS} />
   );
 }

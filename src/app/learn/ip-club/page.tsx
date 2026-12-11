@@ -24,8 +24,8 @@ export default function LearnIPClubPage() {
   return (
     <div className="space-y-10">
       <div className="space-y-2">
-        <h2 className="text-2xl font-bold">IP Club</h2>
-        <p className="text-muted-foreground text-lg leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">IP Club</h1>
+        <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl">
           IP Club lets a creator run a membership community where the membership card is a
           real, tradeable on-chain asset. Holding a card is what proves membership: any
           application can verify it directly from the chain, with no centralized member list
@@ -36,7 +36,7 @@ export default function LearnIPClubPage() {
           <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">ip-club</code>.
           A factory deploys one dedicated ERC-1155 collection per creator; each token id is
           a membership tier. See{" "}
-          <Link href="/learn/services" className="text-primary hover:underline">Services</Link>{" "}
+          <Link href="/learn/services" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Services</Link>{" "}
           for the full capability set.
         </p>
       </div>
@@ -64,7 +64,7 @@ export default function LearnIPClubPage() {
             membership card).
           </p>
           <div className="space-y-3">
-            <div className="bento-cell px-4 py-3 space-y-1">
+            <div className="surface px-4 py-3 space-y-1">
               <p className="text-base font-semibold text-foreground">Creators</p>
               <p className="text-base text-muted-foreground">
                 Any creator can create a club, no approval required. A club is a tier
@@ -75,7 +75,7 @@ export default function LearnIPClubPage() {
                 any other Medialane asset sells.
               </p>
             </div>
-            <div className="bento-cell px-4 py-3 space-y-1">
+            <div className="surface px-4 py-3 space-y-1">
               <p className="text-base font-semibold text-foreground">Members</p>
               <p className="text-base text-muted-foreground">
                 A membership card is a standard tradeable asset: buy one on the marketplace,
@@ -109,7 +109,7 @@ export default function LearnIPClubPage() {
 
         <Section title="Membership Cards Are Tradeable Assets">
           <p>
-            Unlike a <Link href="/learn/pop-protocol" className="text-primary hover:underline">POP Protocol</Link>{" "}
+            Unlike a <Link href="/learn/pop-protocol" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">POP Protocol</Link>{" "}
             credential, a club membership is <strong className="text-foreground">not</strong>{" "}
             soulbound: it lives in the holder&apos;s Portfolio and can be sold, gifted, or transferred
             like any collection item. Membership follows the card: whoever holds a valid card

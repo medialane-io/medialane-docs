@@ -25,8 +25,8 @@ export default function ProgrammableIPPage() {
     <div className="space-y-10">
 
       <div className="space-y-3">
-        <h2 className="text-2xl font-bold">Programmable IP</h2>
-        <p className="text-muted-foreground leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Programmable IP</h1>
+        <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl">
           Programmable IP is structured data anchored onchain. The terms of a work are
           embedded directly in its token, readable by any application, agent, or contract,
           and permanent from the moment of minting.
@@ -37,19 +37,19 @@ export default function ProgrammableIPPage() {
         </p>
       </div>
 
-      <div className="bento-cell p-5 space-y-3">
-        <p className="text-base font-semibold text-primary uppercase tracking-widest">At a glance</p>
+      <div className="surface p-5 space-y-3">
+        <p className="text-base font-semibold text-foreground">At a glance</p>
         <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-muted-foreground">
-          <li className="flex items-start gap-2"><span className="text-green-400 shrink-0">✓</span> License embedded in the token itself</li>
-          <li className="flex items-start gap-2"><span className="text-green-400 shrink-0">✓</span> Timestamped authorship record on-chain</li>
-          <li className="flex items-start gap-2"><span className="text-green-400 shrink-0">✓</span> Terms travel with every transfer</li>
-          <li className="flex items-start gap-2"><span className="text-green-400 shrink-0">✓</span> Permissionless, no approval required</li>
-          <li className="flex items-start gap-2"><span className="text-green-400 shrink-0">✓</span> Machine-readable by applications and agents</li>
+          <li className="flex items-start gap-2"><span className="text-emerald-700 dark:text-emerald-400 shrink-0">✓</span> License embedded in the token itself</li>
+          <li className="flex items-start gap-2"><span className="text-emerald-700 dark:text-emerald-400 shrink-0">✓</span> Timestamped authorship record on-chain</li>
+          <li className="flex items-start gap-2"><span className="text-emerald-700 dark:text-emerald-400 shrink-0">✓</span> Terms travel with every transfer</li>
+          <li className="flex items-start gap-2"><span className="text-emerald-700 dark:text-emerald-400 shrink-0">✓</span> Permissionless, no approval required</li>
+          <li className="flex items-start gap-2"><span className="text-emerald-700 dark:text-emerald-400 shrink-0">✓</span> Machine-readable by applications and agents</li>
         </ul>
       </div>
 
       <div className="space-y-4">
-        <h3 className="text-lg font-semibold">What it does</h3>
+        <h3 className="font-display text-lg font-semibold">What it does</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {[
             {
@@ -73,9 +73,9 @@ export default function ProgrammableIPPage() {
               desc: "Derivative works record their parent asset on-chain. This creates a traceable provenance chain from any remix back to the original source, publicly visible and tamper-proof.",
             },
           ].map(({ icon: Icon, title, desc }) => (
-            <div key={title} className="bento-cell p-5 space-y-3">
-              <div className="h-9 w-9 rounded-lg bg-primary/10 flex items-center justify-center">
-                <Icon className="h-4 w-4 text-primary" />
+            <div key={title} className="surface p-5 space-y-3">
+              <div className="h-9 w-9 rounded-lg bg-primary flex items-center justify-center">
+                <Icon className="h-4 w-4 text-white" />
               </div>
               <h4 className="font-semibold text-base">{title}</h4>
               <p className="text-base text-muted-foreground leading-relaxed">{desc}</p>
@@ -84,8 +84,8 @@ export default function ProgrammableIPPage() {
         </div>
       </div>
 
-      <div className="bento-cell p-6 space-y-3">
-        <h3 className="font-semibold text-base">The Mediolano Protocol</h3>
+      <div className="surface p-6 space-y-3">
+        <h3 className="font-display font-semibold text-base">The Mediolano Protocol</h3>
         <p className="text-base text-muted-foreground leading-relaxed">
           The IP record infrastructure on Medialane is built on the{" "}
           <strong className="text-foreground">Mediolano protocol</strong>, an open-source,
@@ -98,9 +98,9 @@ export default function ProgrammableIPPage() {
         </p>
         <p className="text-base text-muted-foreground leading-relaxed">
           Learn more about{" "}
-          <Link href="/learn/protect-your-ip" className="text-primary hover:underline">IP protection &amp; the Berne Convention</Link>{" "}
+          <Link href="/learn/protect-your-ip" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">IP protection &amp; the Berne Convention</Link>{" "}
           and{" "}
-          <Link href="/learn/programmable-licensing" className="text-primary hover:underline">programmable licensing</Link>.
+          <Link href="/learn/programmable-licensing" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">programmable licensing</Link>.
         </p>
       </div>
 

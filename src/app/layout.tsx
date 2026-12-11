@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Urbanist } from "next/font/google";
 import { Providers } from "./providers";
 import "@medialane/ui/styles";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"], display: "swap" });
+
+/** The heading font of the other Medialane sites. */
+const urbanist = Urbanist({ subsets: ["latin"], display: "swap", variable: "--font-display" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://docs.medialane.io"),
@@ -114,7 +117,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           .skiptranslate { display: none !important; }
         `}</style>
       </head>
-      <body className={inter.className}>
+      <body className={`${inter.className} ${urbanist.variable}`}>
         <div id="google_translate_element" />
         <Providers>{children}</Providers>
       </body>

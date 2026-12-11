@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { FileText } from "lucide-react";
+import { } from "lucide-react";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/guidelines/terms" },
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 function Section({ num, title, children }: { num: string; title: string; children: React.ReactNode }) {
   return (
     <div className="space-y-3">
-      <h3 className="font-bold text-base">{num}. {title}</h3>
+      <h3 className="font-display font-semibold text-base">{num}. {title}</h3>
       <div className="text-muted-foreground leading-relaxed space-y-3 text-sm">{children}</div>
     </div>
   );
@@ -33,12 +33,8 @@ export default function TermsPage() {
     <div className="space-y-8">
 
       <div className="space-y-3">
-        <div className="flex items-center gap-2">
-          <FileText className="h-5 w-5 text-primary" />
-          <span className="text-xs font-semibold uppercase tracking-widest text-primary/70">Legal</span>
-        </div>
-        <h2 className="text-2xl font-bold">Terms of Use</h2>
-        <p className="text-muted-foreground leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Terms of Use</h1>
+        <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl">
           Please read these Terms of Use carefully before using the Medialane platform.
           By accessing or using Medialane, you agree to be bound by these terms.
         </p>
@@ -221,7 +217,7 @@ export default function TermsPage() {
         <Section num="13" title="Contact">
           <p>
             If you have questions about these Terms, contact us at{" "}
-            <a href="mailto:legal@medialane.io" className="text-primary hover:underline">
+            <a href="mailto:legal@medialane.io" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">
               legal@medialane.io
             </a>.
           </p>

@@ -23,8 +23,8 @@ export default function LearnNFTPage() {
   return (
     <div className="space-y-10">
       <div className="space-y-2">
-        <h2 className="text-2xl font-bold">What is an NFT?</h2>
-        <p className="text-muted-foreground text-lg leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">What is an NFT?</h1>
+        <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl">
           A non-fungible token (NFT) is a unique digital record stored on a blockchain.
           Unlike cryptocurrencies, where one coin is interchangeable with any other,
           each NFT is distinct and represents ownership of a specific digital or real-world asset.
@@ -92,7 +92,7 @@ export default function LearnNFTPage() {
             each suited to different creative formats:
           </p>
           <div className="space-y-3">
-            <div className="bento-cell px-4 py-3 space-y-2">
+            <div className="surface px-4 py-3 space-y-2">
               <p className="text-base font-semibold text-foreground">ERC-721: The unique original</p>
               <p className="text-base leading-relaxed">
                 Think of it like a physical painting. There is only one original,
@@ -101,11 +101,11 @@ export default function LearnNFTPage() {
                 of that specific piece. Ideal for 1-of-1 artworks, IP certificates, patents,
                 and anything where uniqueness is the point.
               </p>
-              <p className="text-base text-muted-foreground/70 italic">
+              <p className="text-base text-muted-foreground italic">
                 Used by: Single NFTs, NFT Collections, POP Protocol credentials, NFT Drops.
               </p>
             </div>
-            <div className="bento-cell px-4 py-3 space-y-2">
+            <div className="surface px-4 py-3 space-y-2">
               <p className="text-base font-semibold text-foreground">ERC-1155: The printing press</p>
               <p className="text-base leading-relaxed">
                 Think of it like a printing press. 100 identical copies of a
@@ -114,7 +114,7 @@ export default function LearnNFTPage() {
                 quantities. Mint 50 copies of a music track, 200 editions of a poster, or
                 1,000 membership passes, all in one transaction.
               </p>
-              <p className="text-base text-muted-foreground/70 italic">
+              <p className="text-base text-muted-foreground italic">
                 Used by: Limited Edition NFTs, for music, art series and other content released in multiple copies.
               </p>
             </div>

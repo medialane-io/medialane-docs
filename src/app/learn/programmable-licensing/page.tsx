@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 function LicenseRow({ name, description }: { name: string; description: string }) {
   return (
-    <div className="bento-cell px-4 py-3 flex items-start gap-3">
+    <div className="surface px-4 py-3 flex items-start gap-3">
       <div>
         <p className="text-base font-semibold text-foreground">{name}</p>
         <p className="text-base text-muted-foreground leading-relaxed">{description}</p>
@@ -45,8 +45,8 @@ export default function LearnProgrammableLicensingPage() {
     <div className="space-y-10">
 
       <div className="space-y-2">
-        <h2 className="text-2xl font-bold">Programmable Licensing</h2>
-        <p className="text-muted-foreground text-lg leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Programmable Licensing</h1>
+        <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl">
           Every IP asset minted on Medialane carries a machine-readable license embedded
           in its on-chain metadata. The terms travel with the asset to any marketplace,
           viewer, or aggregator that reads metadata.
@@ -69,7 +69,7 @@ export default function LearnProgrammableLicensingPage() {
         </Section>
 
         <Section title="Soft Enforcement Is the Default">
-          <div className="bento-cell border border-brand-orange/20 bg-brand-orange/5 p-5 space-y-3">
+          <div className="surface bg-muted p-5 space-y-3">
             <p className="font-bold text-foreground">The contract does not revert on license violation.</p>
             <p className="text-base text-muted-foreground leading-relaxed">
               Enforcement of license terms is social, legal, and jurisdictional, the same
@@ -93,8 +93,8 @@ export default function LearnProgrammableLicensingPage() {
           </p>
           <div className="space-y-2">
             {CORE_TRAITS.map(({ trait, desc }) => (
-              <div key={trait} className="bento-cell px-4 py-3 flex items-start gap-3">
-                <span className="font-mono text-xs bg-primary/10 text-primary px-2 py-1 rounded-md shrink-0 mt-0.5">{trait}</span>
+              <div key={trait} className="surface px-4 py-3 flex items-start gap-3">
+                <span className="font-mono text-xs bg-muted text-foreground px-2 py-1 rounded-md shrink-0 mt-0.5">{trait}</span>
                 <p className="text-base text-muted-foreground leading-relaxed">{desc}</p>
               </div>
             ))}
@@ -112,7 +112,7 @@ export default function LearnProgrammableLicensingPage() {
         </Section>
 
         <Section title="Immutable at Mint">
-          <div className="bento-cell border border-brand-purple/20 p-5 space-y-2">
+          <div className="surface p-5 space-y-2">
             <p className="font-bold text-foreground">Terms cannot be edited after minting.</p>
             <p className="text-base text-muted-foreground leading-relaxed">
               Once a token is minted, its license terms are fixed. The metadata lives on IPFS
@@ -137,7 +137,7 @@ export default function LearnProgrammableLicensingPage() {
               { name: "Escrow and time-lock", desc: "Certain services can hold funds in escrow pending license verification." },
               { name: "Revocation", desc: "Some service types support on-chain revocation for specific license categories." },
             ].map(({ name, desc }) => (
-              <div key={name} className="bento-cell px-4 py-3 space-y-1">
+              <div key={name} className="surface px-4 py-3 space-y-1">
                 <p className="text-base font-semibold text-foreground">{name}</p>
                 <p className="text-base text-muted-foreground leading-relaxed">{desc}</p>
               </div>
@@ -145,7 +145,7 @@ export default function LearnProgrammableLicensingPage() {
           </div>
           <p className="text-base">
             See{" "}
-            <Link href="/learn/remix" className="text-primary hover:underline">NFT Remix</Link>
+            <Link href="/learn/remix" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">NFT Remix</Link>
             {" "}for how remixing and on-chain attribution work.
           </p>
         </Section>
@@ -164,7 +164,7 @@ export default function LearnProgrammableLicensingPage() {
               { name: "The creator decides", desc: "The request goes to the creator. They can accept or decline; nothing is minted or charged unless they accept. It's a voluntary agreement, never enforced by the platform." },
               { name: "Licensed derivative is delivered", desc: "On acceptance, the licensed derivative is minted and listed for the requester to complete. Track requests under Portfolio → Licensing." },
             ].map(({ name, desc }) => (
-              <div key={name} className="bento-cell px-4 py-3 space-y-1">
+              <div key={name} className="surface px-4 py-3 space-y-1">
                 <p className="text-base font-semibold text-foreground">{name}</p>
                 <p className="text-base text-muted-foreground leading-relaxed">{desc}</p>
               </div>

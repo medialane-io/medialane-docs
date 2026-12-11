@@ -44,14 +44,14 @@ export default function LearnRemixPage() {
     <div className="space-y-10">
 
       <div className="space-y-2">
-        <h2 className="text-2xl font-bold">NFT Remix</h2>
-        <p className="text-muted-foreground text-lg leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">NFT Remix</h1>
+        <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl">
           An NFT Remix is a new NFT that builds on an existing one. Remixing is
           permissionless: anyone can build on any asset, and the relationship is
           recorded on-chain, publicly and immutably, with the parent staying linked to
           the derivative. When the creator&apos;s blessing or a paid license is needed instead,
           that is a separate, optional flow; see{" "}
-          <Link href="/learn/programmable-licensing" className="text-primary hover:underline">Licensing</Link>.
+          <Link href="/learn/programmable-licensing" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Licensing</Link>.
         </p>
       </div>
 
@@ -74,7 +74,7 @@ export default function LearnRemixPage() {
         </Section>
 
         <Section title="Soft Enforcement in Derivative Chains">
-          <div className="bento-cell border border-brand-orange/20 bg-brand-orange/5 p-5 space-y-3">
+          <div className="surface bg-muted p-5 space-y-3">
             <p className="font-bold text-foreground">The contract does not revert on license violation.</p>
             <p className="text-base text-muted-foreground leading-relaxed">
               The same principle that governs licensing generally applies to remixes:
@@ -91,7 +91,7 @@ export default function LearnRemixPage() {
           </div>
           <p className="text-base">
             See{" "}
-            <Link href="/learn/programmable-licensing" className="text-primary hover:underline">Programmable Licensing</Link>{" "}
+            <Link href="/learn/programmable-licensing" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Programmable Licensing</Link>{" "}
             for the full soft enforcement model.
           </p>
         </Section>
@@ -106,7 +106,7 @@ export default function LearnRemixPage() {
           </p>
           <div className="space-y-2">
             {LICENSE_RULES.map(({ rule, desc }) => (
-              <div key={rule} className="bento-cell px-4 py-3 space-y-1">
+              <div key={rule} className="surface px-4 py-3 space-y-1">
                 <p className="text-base font-semibold text-foreground">{rule}</p>
                 <p className="text-base text-muted-foreground leading-relaxed">{desc}</p>
               </div>
@@ -136,27 +136,27 @@ export default function LearnRemixPage() {
             Remix and Licensing are two distinct, independent actions:
           </p>
           <div className="space-y-2">
-            <div className="bento-cell px-4 py-3 space-y-1">
+            <div className="surface px-4 py-3 space-y-1">
               <p className="text-base font-semibold text-foreground">Remix: free, permissionless</p>
               <p className="text-base text-muted-foreground leading-relaxed">
                 Mint an attributed derivative. Free and permissionless: the remixer&apos;s content, the remixer&apos;s license.
               </p>
             </div>
-            <div className="bento-cell px-4 py-3 space-y-1">
+            <div className="surface px-4 py-3 space-y-1">
               <p className="text-base font-semibold text-foreground">Licensing: optional, by agreement</p>
               <p className="text-base text-muted-foreground leading-relaxed">
                 Propose a license deal to the creator: proposed terms plus a fee. If the creator accepts, the
                 licensed derivative is minted and listed for the requester. Use it to pay or credit the
                 original creator, get a formal commercial license, or remix a work the creator
                 marked no-derivatives. See{" "}
-                <Link href="/learn/programmable-licensing" className="text-primary hover:underline">Programmable Licensing</Link>.
+                <Link href="/learn/programmable-licensing" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Programmable Licensing</Link>.
               </p>
             </div>
           </div>
         </Section>
 
         <Section title="Attribution on Immutable Records">
-          <div className="bento-cell border border-brand-purple/20 p-5 space-y-2">
+          <div className="surface p-5 space-y-2">
             <p className="font-bold text-foreground">Attribution is embedded in the token.</p>
             <p className="text-base text-muted-foreground leading-relaxed">
               When attribution is required by the parent's license, the original creator's
@@ -183,7 +183,7 @@ export default function LearnRemixPage() {
           </p>
           <p className="text-base">
             See{" "}
-            <Link href="/dev/agents" className="text-primary hover:underline">AI Agents</Link>{" "}
+            <Link href="/dev/agents" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">AI Agents</Link>{" "}
             for the agent account model and HTTP 402 billing.
           </p>
         </Section>

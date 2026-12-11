@@ -23,8 +23,8 @@ export default function LearnWeb3Page() {
   return (
     <div className="space-y-10">
       <div className="space-y-2">
-        <h2 className="text-2xl font-bold">Web3 & Starknet</h2>
-        <p className="text-muted-foreground text-lg leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Web3 & Starknet</h1>
+        <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl">
           Medialane is built on Starknet, a Layer 2 blockchain secured by zero-knowledge
           proofs. This page explains what that means and why it matters for creators.
         </p>

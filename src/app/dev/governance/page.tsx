@@ -24,8 +24,8 @@ export default function DocsGovernancePage() {
   return (
     <div className="space-y-10">
       <div className="space-y-2">
-        <h2 className="text-2xl font-bold">Governance & DAO</h2>
-        <p className="text-muted-foreground text-lg leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Governance & DAO</h1>
+        <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl">
           The platform is governed by the{" "}
           <strong className="text-foreground">Medialane DAO</strong>. This document describes
           the governance principles, membership structure, and how decisions are made.
@@ -68,7 +68,7 @@ export default function DocsGovernancePage() {
               { title: "Innovation", desc: "Continuous protocol improvement, driven by the community." },
               { title: "Inclusivity", desc: "Anyone can participate: creators, collectors, developers, organizations, and AI agents." },
             ].map(({ title, desc }) => (
-              <div key={title} className="bento-cell p-4 space-y-1.5">
+              <div key={title} className="surface p-4 space-y-1.5">
                 <p className="text-base font-semibold text-foreground">{title}</p>
                 <p className="text-base text-muted-foreground leading-relaxed">{desc}</p>
               </div>
@@ -87,8 +87,8 @@ export default function DocsGovernancePage() {
               ["Voting", "Token-weighted Snapshot voting. One MDLN equals one vote."],
               ["Execution", "Approved proposals are executed through smart contracts, multisig, or working groups."],
             ].map(([step, desc], i) => (
-              <div key={step} className="bento-cell px-4 py-3 flex items-start gap-3">
-                <span className="h-6 w-6 rounded-full bg-primary/10 text-primary text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+              <div key={step} className="surface px-4 py-3 flex items-start gap-3">
+                <span className="h-6 w-6 rounded-full bg-primary text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
                   {i + 1}
                 </span>
                 <div>
@@ -104,7 +104,7 @@ export default function DocsGovernancePage() {
           <p>
             The Medialane DAO treasury receives grants and ecosystem revenue. The 1% marketplace fee
             flows separately to the creators fund at the platform layer, with allocation governed by
-            the DAO (see <Link href="/dev/fees" className="text-primary hover:underline">Fees &amp; Revenue</Link>). Funds are
+            the DAO (see <Link href="/dev/fees" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Fees &amp; Revenue</Link>). Funds are
             allocated by community governance to:
           </p>
           <ul className="list-disc list-inside space-y-1.5 text-sm">
@@ -116,7 +116,7 @@ export default function DocsGovernancePage() {
           </ul>
           <p>
             For the canonical fee and revenue model, see{" "}
-            <Link href="/dev/fees" className="text-primary hover:underline">Fees &amp; Revenue</Link>.
+            <Link href="/dev/fees" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Fees &amp; Revenue</Link>.
           </p>
         </Section>
 
@@ -169,9 +169,9 @@ export default function DocsGovernancePage() {
             community members are welcome to participate now:
           </p>
           <ul className="list-disc list-inside space-y-1.5 text-sm">
-            <li>Follow <a href="https://x.com/medialane_io" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">@medialane_io</a> for governance announcements</li>
-            <li>Reach out via <a href="mailto:dao@medialane.org" className="text-primary hover:underline">dao@medialane.org</a> to contribute or propose initiatives</li>
-            <li>Join Telegram: <a href="https://t.me/IntegrityWeb" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">@IntegrityWeb</a></li>
+            <li>Follow <a href="https://x.com/medialane_io" target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">@medialane_io</a> for governance announcements</li>
+            <li>Reach out via <a href="mailto:dao@medialane.org" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">dao@medialane.org</a> to contribute or propose initiatives</li>
+            <li>Join Telegram: <a href="https://t.me/IntegrityWeb" target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">@IntegrityWeb</a></li>
           </ul>
         </Section>
       </div>

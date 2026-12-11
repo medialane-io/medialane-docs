@@ -24,8 +24,8 @@ export default function LearnFundingYourAccountPage() {
   return (
     <div className="space-y-10">
       <div className="space-y-2">
-        <h2 className="text-2xl font-bold">Funding an Account</h2>
-        <p className="text-muted-foreground text-lg leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Funding an Account</h1>
+        <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl">
           An account is a real self-custody address on Starknet. To send, hold, or spend
           tokens with it, that address needs to actually hold something. These are the
           common ways to get tokens onto Starknet and into an account.
@@ -116,9 +116,9 @@ export default function LearnFundingYourAccountPage() {
         <Section title="Learn More">
           <p>
             See{" "}
-            <Link href="/learn/media-wallet" className="text-primary hover:underline">Media Wallet</Link>
+            <Link href="/learn/media-wallet" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Media Wallet</Link>
             {" "}for how an account and its keys work, and{" "}
-            <Link href="/learn/web3" className="text-primary hover:underline">Web3 &amp; Starknet</Link>
+            <Link href="/learn/web3" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Web3 &amp; Starknet</Link>
             {" "}for background on the network an account lives on.
           </p>
         </Section>

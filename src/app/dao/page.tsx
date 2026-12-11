@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Building2, Scroll, Vote, Coins, ExternalLink, ArrowRight, Users, Globe, Award } from "lucide-react";
+import { Scroll, Vote, Coins, ExternalLink, ArrowRight, Users, Globe, Award } from "lucide-react";
 import { CANONICAL } from "@/lib/canonical";
 
 export const metadata: Metadata = {
@@ -53,23 +53,19 @@ export default function DAOPage() {
     <div className="space-y-12">
 
       <div className="space-y-4">
-        <div className="flex items-center gap-2">
-          <Building2 className="h-5 w-5 text-primary" />
-          <span className="text-xs font-semibold uppercase tracking-widest text-primary/70">Decentralized Autonomous Organization</span>
-        </div>
-        <h2 className="text-2xl font-bold">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">
           Medialane DAO
-        </h2>
-        <p className="text-muted-foreground leading-relaxed max-w-2xl">
+        </h1>
+        <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl">
           Medialane DAO is the governance structure for the platform, bridging on-chain token voting
           with community-driven decision making over protocol development, treasury, and the future of
           creator capital markets.
         </p>
       </div>
 
-      <div className="bento-cell p-6 space-y-4">
+      <div className="surface p-6 space-y-4">
         <div className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+          <span className="h-2 w-2 rounded-full bg-emerald-400" />
           <p className="text-base font-semibold">Status: Live governance</p>
         </div>
         <p className="text-base text-muted-foreground leading-relaxed">
@@ -82,7 +78,7 @@ export default function DAOPage() {
             { label: "Token", value: "MDLN" },
             { label: "Governance", value: "MDLN + Snapshot" },
           ].map(({ label, value }) => (
-            <div key={label} className="bg-muted/30 rounded-lg px-4 py-3 space-y-1">
+            <div key={label} className="bg-muted rounded-lg px-4 py-3 space-y-1">
               <p className="text-base text-muted-foreground">{label}</p>
               <p className="text-base font-semibold">{value}</p>
             </div>
@@ -91,21 +87,21 @@ export default function DAOPage() {
       </div>
 
       <div className="space-y-4">
-        <h3 className="text-lg font-semibold">Governance &amp; Treasury</h3>
+        <h3 className="font-display text-lg font-semibold">Governance &amp; Treasury</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {PILLARS.map(({ icon: Icon, title, description, href }) => (
             <Link
               key={href}
               href={href}
-              className="group bento-cell p-5 hover:border-primary/40 transition-colors space-y-3"
+              className="surface p-5 space-y-3"
             >
-              <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary/15 transition-colors">
-                <Icon className="h-5 w-5 text-primary" />
+              <div className="h-10 w-10 rounded-xl bg-primary flex items-center justify-center">
+                <Icon className="h-5 w-5 text-white" />
               </div>
               <div className="space-y-1">
                 <div className="flex items-center justify-between gap-2">
                   <p className="font-semibold text-base">{title}</p>
-                  <ArrowRight className="h-4 w-4 text-muted-foreground/40 group-hover:text-primary group-hover:translate-x-0.5 transition-all shrink-0" />
+                  <ArrowRight className="h-4 w-4 text-muted-foreground shrink-0" />
                 </div>
                 <p className="text-base text-muted-foreground leading-relaxed">{description}</p>
               </div>
@@ -114,10 +110,10 @@ export default function DAOPage() {
         </div>
       </div>
 
-      <div className="bento-cell p-6 space-y-4">
+      <div className="surface p-6 space-y-4">
         <div className="flex items-center gap-2">
           <Globe className="h-4 w-4 text-primary" />
-          <h3 className="font-semibold">Direction</h3>
+          <h3 className="font-display font-semibold">Direction</h3>
         </div>
         <p className="text-base text-muted-foreground leading-relaxed">
           Today, Medialane DAO governs through MDLN token voting on Snapshot and a multi-sig treasury.
@@ -133,32 +129,32 @@ export default function DAOPage() {
       <div className="space-y-4">
         <div className="flex items-center gap-2">
           <Users className="h-4 w-4 text-primary" />
-          <h3 className="font-semibold">Participate</h3>
+          <h3 className="font-display font-semibold">Participate</h3>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <a
             href="https://snapshot.org/#/s:medialane.eth"
             target="_blank"
             rel="noopener noreferrer"
-            className="group bento-cell p-4 hover:border-primary/40 transition-colors flex items-center justify-between gap-3"
+            className="surface p-4 flex items-center justify-between gap-3"
           >
             <div>
               <p className="font-semibold text-base">Snapshot Voting</p>
               <p className="text-base text-muted-foreground mt-0.5">Off-chain governance votes using MDLN</p>
             </div>
-            <ExternalLink className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0" />
+            <ExternalLink className="h-4 w-4 text-muted-foreground shrink-0" />
           </a>
           <a
             href="https://medialane.org"
             target="_blank"
             rel="noopener noreferrer"
-            className="group bento-cell p-4 hover:border-primary/40 transition-colors flex items-center justify-between gap-3"
+            className="surface p-4 flex items-center justify-between gap-3"
           >
             <div>
               <p className="font-semibold text-base">DAO Hub</p>
               <p className="text-base text-muted-foreground mt-0.5">Open medialane.org for live DAO details</p>
             </div>
-            <ExternalLink className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors shrink-0" />
+            <ExternalLink className="h-4 w-4 text-muted-foreground shrink-0" />
           </a>
         </div>
       </div>

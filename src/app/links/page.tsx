@@ -30,7 +30,7 @@ const LINKS = [
         description: "Platform updates, ecosystem news, and community highlights.",
         url: "https://x.com/medialane_io",
         color: "text-foreground",
-        bg: "bg-foreground/10 group-hover:bg-foreground/15",
+        bg: "bg-muted",
       },
       {
         name: "Telegram",
@@ -38,7 +38,7 @@ const LINKS = [
         description: "Join the Integrity Web community: creators, developers, and collectors.",
         url: "https://t.me/IntegrityWeb",
         color: "text-brand-blue",
-        bg: "bg-brand-blue/10 group-hover:bg-brand-blue/15",
+        bg: "bg-brand-blue",
       },
     ],
   },
@@ -51,7 +51,7 @@ const LINKS = [
         description: "Tutorials, platform walkthroughs, and ecosystem interviews.",
         url: "https://youtube.com/@medialane",
         color: "text-brand-rose",
-        bg: "bg-brand-rose/10 group-hover:bg-brand-rose/15",
+        bg: "bg-brand-rose",
       },
     ],
   },
@@ -64,7 +64,7 @@ const LINKS = [
         description: "Open-source contracts, SDK, and protocol repositories.",
         url: "https://github.com/medialane-io",
         color: "text-foreground",
-        bg: "bg-foreground/10 group-hover:bg-foreground/15",
+        bg: "bg-muted",
       },
       {
         name: "NPM: @medialane/sdk",
@@ -72,7 +72,7 @@ const LINKS = [
         description: "The official TypeScript SDK for the Medialane platform.",
         url: "https://www.npmjs.com/package/@medialane/sdk",
         color: "text-brand-orange",
-        bg: "bg-brand-orange/10 group-hover:bg-brand-orange/15",
+        bg: "bg-brand-orange",
       },
     ],
   },
@@ -85,7 +85,7 @@ const LINKS = [
         description: "Off-chain governance voting for Medialane DAO proposals.",
         url: "https://snapshot.org/#/s:medialane.eth",
         color: "text-brand-purple",
-        bg: "bg-brand-purple/10 group-hover:bg-brand-purple/15",
+        bg: "bg-brand-purple",
       },
     ],
   },
@@ -96,11 +96,10 @@ export default function LinksPage() {
     <PageContainer width="narrow" className="space-y-14">
 
       <div className="space-y-4">
-        <span className="pill-badge">Community</span>
-        <h1 className="text-4xl sm:text-5xl font-bold tracking-tight leading-tight">
-          Official <span className="gradient-text">Links</span>
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">
+          Official <span className="">Links</span>
         </h1>
-        <p className="text-lg text-muted-foreground leading-relaxed">
+        <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl">
           All official Medialane channels, social profiles, and developer resources in one place.
         </p>
       </div>
@@ -108,7 +107,7 @@ export default function LinksPage() {
       <div className="space-y-10">
         {LINKS.map(({ category, items }) => (
           <div key={category} className="space-y-3">
-            <h2 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">{category}</h2>
+            <h2 className="font-display text-xs font-semibold text-muted-foreground">{category}</h2>
             <div className="space-y-2">
               {items.map(({ name, handle, description, url, color, bg }) => (
                 <a
@@ -116,16 +115,16 @@ export default function LinksPage() {
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group bento-cell p-4 flex items-center gap-4 hover:border-primary/30 transition-colors"
+                  className="surface p-4 flex items-center gap-4"
                 >
-                  <div className={`h-10 w-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${bg}`}>
-                    <ExternalLink className={`h-4 w-4 ${color}`} />
+                  <div className={`h-10 w-10 rounded-xl flex items-center justify-center shrink-0 ${bg}`}>
+                    <ExternalLink className={`h-4 w-4 text-white`} />
                   </div>
                   <div className="flex-1 min-w-0 space-y-0.5">
                     <p className="font-semibold text-base">{name}</p>
                     <p className="text-base text-muted-foreground">{description}</p>
                   </div>
-                  <span className={`text-xs font-mono shrink-0 ${color} opacity-70 group-hover:opacity-100 transition-opacity hidden sm:block`}>
+                  <span className="text-xs font-mono shrink-0 hidden sm:block text-muted-foreground">
                     {handle}
                   </span>
                 </a>
@@ -135,7 +134,7 @@ export default function LinksPage() {
         ))}
       </div>
 
-      <div className="bento-cell p-4 text-sm text-muted-foreground">
+      <div className="surface p-4 text-sm text-muted-foreground">
         <strong className="text-foreground">Verify before clicking.</strong> Medialane only operates through the links above.
         Medialane will never DM anyone asking for seed phrases, private keys, or funds. Unsolicited messages claiming to be Medialane are scams.
       </div>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { FileCode2, ExternalLink, Shield, Lock } from "lucide-react";
+import { ExternalLink, Shield, Lock } from "lucide-react";
 import { CONTRACTS_BY_CATEGORY } from "@/lib/contracts";
 
 export const metadata: Metadata = {
@@ -25,21 +25,17 @@ export default function ContractsPage() {
     <div className="space-y-10">
 
       <div className="space-y-3">
-        <div className="flex items-center gap-2">
-          <FileCode2 className="h-5 w-5 text-primary" />
-          <span className="text-xs font-semibold uppercase tracking-widest text-primary/70">Smart Contracts</span>
-        </div>
-        <h2 className="text-2xl font-bold">Contracts</h2>
-        <p className="text-muted-foreground leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Contracts</h1>
+        <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl">
           All Medialane contracts are Cairo smart contracts deployed on Starknet Mainnet.
           The current v3 contracts are fully immutable, deployed without admin keys, upgrade paths, or an emergency pause. The code enforces the rules.
         </p>
       </div>
 
-      <div className="bento-cell p-5 space-y-3 border-primary/20">
+      <div className="surface p-5 space-y-3">
         <div className="flex items-center gap-2">
           <Lock className="h-4 w-4 text-primary" />
-          <h3 className="font-semibold text-base">Immutable &amp; Permissionless by Design</h3>
+          <h3 className="font-display font-semibold text-base">Immutable &amp; Permissionless by Design</h3>
         </div>
         <p className="text-base text-muted-foreground leading-relaxed">
           The current contracts are fully immutable and are deployed without an admin account,{" "} <code className="font-mono bg-muted px-1 py-0.5 rounded">UpgradeableComponent</code>, owner role, or emergency pause. Evolution happens by redeploy, and the class hashes cannot be rotated. The collection factories shipped fresh v0.2.0 / v0.3.0
@@ -49,7 +45,7 @@ export default function ContractsPage() {
         </p>
         <div className="flex flex-wrap gap-2">
           {["Immutable", "Permissionless", "Atomic swaps", "ZK-proven execution"].map((t) => (
-            <span key={t} className="text-[11px] px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
+            <span key={t} className="text-[11px] px-2 py-0.5 rounded-full bg-muted text-foreground border border-border">
               {t}
             </span>
           ))}
@@ -58,19 +54,19 @@ export default function ContractsPage() {
 
       {CONTRACTS_BY_CATEGORY.map(({ category, items }) => (
         <div key={category} className="space-y-3">
-          <h3 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">{category}</h3>
+          <h3 className="font-display text-sm font-semibold text-muted-foreground">{category}</h3>
           <div className="space-y-2">
             {items.map(({ name, chain, address, desc }) => (
-              <div key={name} className="bento-cell p-5 space-y-2">
+              <div key={name} className="surface p-5 space-y-2">
                 <div className="flex items-center gap-2 flex-wrap">
                   <p className="text-base font-semibold text-foreground">{name}</p>
-                  <span className="pill-badge text-[10px] uppercase tracking-widest">{chain}</span>
+                  <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-foreground">{chain}</span>
                 </div>
                 <a
                   href={`https://starkscan.co/contract/${address}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono text-xs text-primary/70 break-all hover:text-primary transition-colors inline-flex items-center gap-1"
+                  className="font-mono text-xs break-all inline-flex items-center gap-1 font-medium text-foreground underline underline-offset-4 decoration-muted-foreground"
                 >
                   {address}
                   <ExternalLink className="h-3 w-3 shrink-0" />
@@ -82,10 +78,10 @@ export default function ContractsPage() {
         </div>
       ))}
 
-      <div className="bento-cell p-5 space-y-3">
+      <div className="surface p-5 space-y-3">
         <div className="flex items-center gap-2">
           <Shield className="h-4 w-4 text-muted-foreground" />
-          <h3 className="font-semibold text-base">Standards &amp; Compatibility</h3>
+          <h3 className="font-display font-semibold text-base">Standards &amp; Compatibility</h3>
         </div>
         <div className="flex flex-wrap gap-2">
           {[
@@ -97,7 +93,7 @@ export default function ContractsPage() {
             "SNIP-9 (Session Keys)",
             "SNIP-12 (Typed Data Signing)",
           ].map((s) => (
-            <span key={s} className="text-xs px-2.5 py-1 rounded-full bg-primary/10 text-primary border border-primary/20 font-mono">
+            <span key={s} className="text-xs px-2.5 py-1 rounded-full bg-muted text-foreground border border-border font-mono">
               {s}
             </span>
           ))}
@@ -109,7 +105,7 @@ export default function ContractsPage() {
           href="https://starkscan.co"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary/80 transition-colors"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline underline-offset-4 decoration-muted-foreground"
         >
           Starkscan Explorer <ExternalLink className="h-3.5 w-3.5" />
         </a>
@@ -117,7 +113,7 @@ export default function ContractsPage() {
           href="https://github.com/medialane-io"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:text-primary/80 transition-colors"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline underline-offset-4 decoration-muted-foreground"
         >
           GitHub Organisation <ExternalLink className="h-3.5 w-3.5" />
         </a>

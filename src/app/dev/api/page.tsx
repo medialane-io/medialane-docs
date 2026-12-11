@@ -17,13 +17,13 @@ export const metadata: Metadata = {
 
 function MethodBadge({ method }: { method: "GET" | "POST" | "PATCH" | "DELETE" }) {
   const colors: Record<string, string> = {
-    GET: "bg-green-500/15 text-green-300 border-green-500/30",
-    POST: "bg-blue-500/15 text-blue-300 border-blue-500/30",
-    PATCH: "bg-amber-500/15 text-amber-300 border-amber-500/30",
-    DELETE: "bg-red-500/15 text-red-300 border-red-500/30",
+    GET: "bg-emerald-600",
+    POST: "bg-brand-blue",
+    PATCH: "bg-amber-600",
+    DELETE: "bg-red-600",
   }
   return (
-    <span className={`inline-flex items-center px-2 py-0.5 rounded text-xs font-mono font-bold border ${colors[method]}`}>
+    <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-mono font-bold text-white ${colors[method]}`}>
       {method}
     </span>
   )
@@ -45,8 +45,8 @@ function Endpoint({
   response: string
 }) {
   return (
-    <div className="mb-10 rounded-xl border border-foreground/10 bg-foreground/[0.02] overflow-hidden">
-      <div className="px-5 py-4 border-b border-foreground/10 flex items-center gap-3">
+    <div className="mb-10 rounded-xl border border-border bg-muted overflow-hidden">
+      <div className="px-5 py-4 border-b border-border flex items-center gap-3">
         <MethodBadge method={method} />
         <code className="font-mono text-sm text-foreground">{path}</code>
       </div>
@@ -55,11 +55,11 @@ function Endpoint({
 
         {params && params.length > 0 && (
           <div>
-            <p className="text-base font-semibold uppercase tracking-widest text-muted-foreground mb-2">Parameters</p>
-            <div className="rounded-lg border border-foreground/10 overflow-hidden">
+            <p className="text-base font-semibold text-muted-foreground mb-2">Parameters</p>
+            <div className="rounded-lg border border-border overflow-hidden">
               {params.map((p, i) => (
-                <div key={p.name} className={`grid grid-cols-[auto_auto_1fr] gap-3 px-4 py-2.5 text-xs items-start ${i < params.length - 1 ? "border-b border-foreground/5" : ""}`}>
-                  <code className="font-mono text-primary whitespace-nowrap">{p.name}</code>
+                <div key={p.name} className={`grid grid-cols-[auto_auto_1fr] gap-3 px-4 py-2.5 text-xs items-start ${i < params.length - 1 ? "border-b border-border" : ""}`}>
+                  <code className="font-mono text-foreground whitespace-nowrap">{p.name}</code>
                   <span className={`font-mono text-muted-foreground whitespace-nowrap ${p.required ? "text-red-400" : ""}`}>
                     {p.type}{p.required ? " *" : ""}
                   </span>
@@ -72,16 +72,16 @@ function Endpoint({
         )}
 
         <div>
-          <p className="text-base font-semibold uppercase tracking-widest text-muted-foreground mb-2">cURL</p>
-          <div className="rounded-lg bg-black/50 border border-foreground/10">
-            <pre className="p-4 text-xs font-mono text-green-300/90 overflow-x-auto whitespace-pre">{curl}</pre>
+          <p className="text-base font-semibold text-muted-foreground mb-2">cURL</p>
+          <div className="code-panel">
+            <pre className="p-5 text-[0.8125rem] font-mono text-foreground overflow-x-auto whitespace-pre leading-relaxed">{curl}</pre>
           </div>
         </div>
 
         <div>
-          <p className="text-base font-semibold uppercase tracking-widest text-muted-foreground mb-2">Response</p>
-          <div className="rounded-lg bg-black/50 border border-foreground/10">
-            <pre className="p-4 text-xs font-mono text-cyan-300/90 overflow-x-auto whitespace-pre">{response}</pre>
+          <p className="text-base font-semibold text-muted-foreground mb-2">Response</p>
+          <div className="code-panel">
+            <pre className="p-5 text-[0.8125rem] font-mono text-foreground overflow-x-auto whitespace-pre leading-relaxed">{response}</pre>
           </div>
         </div>
       </div>
@@ -106,17 +106,14 @@ const ERROR_CODES = [
 export default function ApiReferencePage() {
   return (
     <div className="space-y-2">
-      <Badge className="bg-primary/10 text-primary border-primary/30 px-3 py-1 text-xs">
-        API Reference
-      </Badge>
-      <h2 className="text-2xl font-bold">API Reference</h2>
-      <p className="text-muted-foreground text-lg mb-8">
-        Full endpoint reference for the Medialane REST API. Base URL: <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">{BASE}</code>. All endpoints are versioned under <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">/v1/</code>.
+      <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">API Reference</h1>
+      <p className="text-muted-foreground text-lg mb-8 max-w-3xl">
+        Full endpoint reference for the Medialane REST API. Base URL: <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">{BASE}</code>. All endpoints are versioned under <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">/v1/</code>.
       </p>
 
       <DocH2 id="authentication" border>Authentication</DocH2>
       <p className="text-muted-foreground mb-3">
-        Every request carries an API key in the <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">x-api-key</code> header. Keys are self-service from the <a href="https://portal.medialane.io/account" className="text-primary hover:underline">account dashboard</a>. An account has one key; creating a new key replaces the current one.
+        Every request carries an API key in the <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">x-api-key</code> header. Keys are self-service from the <a href="https://portal.medialane.io/account" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">account dashboard</a>. An account has one key; creating a new key replaces the current one.
       </p>
       <DocCodeBlock lang="bash">{`curl "${BASE}/v1/orders" \\
   -H "x-api-key: ${KEY}"
@@ -124,14 +121,14 @@ export default function ApiReferencePage() {
 # Bearer token also accepted:
 # -H "Authorization: Bearer ${KEY}"`}</DocCodeBlock>
       <p className="text-muted-foreground text-base">
-        Keys are prefixed <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">ml_live_</code>. Keep them secret, and treat them like passwords.
+        Keys are prefixed <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">ml_live_</code>. Keep them secret, and treat them like passwords.
       </p>
       <p className="text-muted-foreground text-base">
-        The API key identifies the app that is calling: every app is a client holding its own key, and an account belongs to the client it registered through. An account has at most one wallet and one email. When a request acts for a user, it also carries that user&apos;s sign-in, either a wallet sign-in token (<code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">Authorization: Bearer siws_...</code>) or an account session from email sign-in (<code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">x-account-session</code>). Routes that act for a user accept either. See <a href="#sign-in" className="text-primary hover:underline">Sign-in</a>.
+        The API key identifies the app that is calling: every app is a client holding its own key, and an account belongs to the client it registered through. An account has at most one wallet and one email. When a request acts for a user, it also carries that user&apos;s sign-in, either a wallet sign-in token (<code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">Authorization: Bearer siws_...</code>) or an account session from email sign-in (<code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">x-account-session</code>). Routes that act for a user accept either. See <a href="#sign-in" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Sign-in</a>.
       </p>
 
       <DocH2 id="response-format" border>Response Format</DocH2>
-      <p className="text-muted-foreground mb-3">All responses are JSON. List responses wrap rows in a <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">data</code> array with pagination in <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">meta</code>.</p>
+      <p className="text-muted-foreground mb-3">All responses are JSON. List responses wrap rows in a <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">data</code> array with pagination in <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">meta</code>.</p>
       <DocH3>Success</DocH3>
       <DocCodeBlock>{`{
   "data": [...],
@@ -144,14 +141,14 @@ export default function ApiReferencePage() {
 }`}</DocCodeBlock>
 
       <DocH2 id="error-codes" border>Error Codes</DocH2>
-      <div className="rounded-xl border border-foreground/10 overflow-hidden mb-2">
-        <div className="grid grid-cols-3 px-5 py-3 bg-foreground/[0.03] border-b border-foreground/10 text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+      <div className="rounded-xl border border-border overflow-hidden mb-2">
+        <div className="grid grid-cols-3 px-5 py-3 bg-muted border-b border-border text-xs font-semibold text-muted-foreground">
           <span>Code</span>
           <span>Name</span>
           <span>Description</span>
         </div>
         {ERROR_CODES.map((row, i) => (
-          <div key={row.code} className={`grid grid-cols-3 px-5 py-3 items-center text-sm ${i < ERROR_CODES.length - 1 ? "border-b border-foreground/5" : ""}`}>
+          <div key={row.code} className={`grid grid-cols-3 px-5 py-3 items-center text-sm ${i < ERROR_CODES.length - 1 ? "border-b border-border" : ""}`}>
             <span className="font-mono font-semibold text-red-400">{row.code}</span>
             <span className="text-foreground">{row.name}</span>
             <span className="text-muted-foreground">{row.desc}</span>
@@ -161,11 +158,11 @@ export default function ApiReferencePage() {
 
       <DocH2 id="credits" border>Credits &amp; Billing</DocH2>
       <p className="text-muted-foreground mb-3 text-base">
-        Credits are the billing unit: 1 credit = $0.01. A balance is funded with USDC on Starknet from the <a href="https://portal.medialane.io/account" className="text-primary hover:underline">account dashboard</a> or the <a href="/dev/agents" className="text-primary hover:underline">x402 flow</a>; credits appear within ~2 minutes and never expire. This table is live, pulled from the same endpoint every call is priced against (<code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">GET /v1/pricing</code>), never a hand-maintained copy:
+        Credits are the billing unit: 1 credit = $0.01. A balance is funded with USDC on Starknet from the <a href="https://portal.medialane.io/account" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">account dashboard</a> or the <a href="/dev/agents" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">x402 flow</a>; credits appear within ~2 minutes and never expire. This table is live, pulled from the same endpoint every call is priced against (<code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">GET /v1/pricing</code>), never a hand-maintained copy:
       </p>
       <PricingTable />
       <p className="text-muted-foreground text-base">
-        When credits run out the API returns <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">402 Payment Required</code> with an <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">X-Credits-Remaining: 0</code> header. An autonomous agent can detect the 402 and top up on its own; see <a href="/dev/agents" className="text-primary hover:underline">AI Agents</a>.
+        When credits run out the API returns <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">402 Payment Required</code> with an <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">X-Credits-Remaining: 0</code> header. An autonomous agent can detect the 402 and top up on its own; see <a href="/dev/agents" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">AI Agents</a>.
       </p>
 
       <DocH2 id="health" border>Health</DocH2>
@@ -338,11 +335,11 @@ export default function ApiReferencePage() {
       <DocH2 id="coins" border>Coins</DocH2>
       <p className="text-muted-foreground text-base mb-3">
         Fungible coins are their own resource (since the 2026-06-14 split), distinct from collections.
-        A coin has service <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">creator-coin</code> (or
-        <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">external-erc20</code> for claimed coins) and
-        <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">standard: "ERC20"</code>. List them with
-        <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">GET /v1/coins</code>. A coin&apos;s image and
-        description live on the coin (platform layer) and are editable by its creator via <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">PATCH /v1/coins/:contract</code>.
+        A coin has service <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">creator-coin</code> (or
+        <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">external-erc20</code> for claimed coins) and
+        <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">standard: "ERC20"</code>. List them with
+        <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">GET /v1/coins</code>. A coin&apos;s image and
+        description live on the coin (platform layer) and are editable by its creator via <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">PATCH /v1/coins/:contract</code>.
       </p>
 
       <Endpoint
@@ -1176,7 +1173,7 @@ export default function ApiReferencePage() {
 
       <DocH2 id="events" border>Events (SSE)</DocH2>
       <p className="text-base text-muted-foreground mb-6">
-        Subscribe to a real-time Server-Sent Events stream for transfers, order lifecycle events, and keepalive pings. Authentication uses a query parameter since browsers cannot send custom headers with the native <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">EventSource</code> API.
+        Subscribe to a real-time Server-Sent Events stream for transfers, order lifecycle events, and keepalive pings. Authentication uses a query parameter since browsers cannot send custom headers with the native <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">EventSource</code> API.
       </p>
 
       <Endpoint
@@ -1221,9 +1218,9 @@ data: {}`}
       />
 
       <div className="mb-10 space-y-4">
-        <p className="text-base font-semibold uppercase tracking-widest text-muted-foreground">Browser (native EventSource)</p>
-        <div className="rounded-lg bg-black/50 border border-foreground/10">
-          <pre className="p-4 text-xs font-mono text-green-300/90 overflow-x-auto whitespace-pre">{`const url = \`${BASE}/v1/events?apiKey=\${YOUR_KEY}\`
+        <p className="text-base font-semibold text-muted-foreground">Browser (native EventSource)</p>
+        <div className="code-panel">
+          <pre className="p-5 text-[0.8125rem] font-mono text-foreground overflow-x-auto whitespace-pre leading-relaxed">{`const url = \`${BASE}/v1/events?apiKey=\${YOUR_KEY}\`
 const source = new EventSource(url)
 
 source.addEventListener("transfer", (e) => {
@@ -1250,9 +1247,9 @@ source.addEventListener("error", () => {
 })`}</pre>
         </div>
 
-        <p className="text-base font-semibold uppercase tracking-widest text-muted-foreground mt-4">Node.js (eventsource npm package)</p>
-        <div className="rounded-lg bg-black/50 border border-foreground/10">
-          <pre className="p-4 text-xs font-mono text-green-300/90 overflow-x-auto whitespace-pre">{`import EventSource from "eventsource"
+        <p className="text-base font-semibold text-muted-foreground mt-4">Node.js (eventsource npm package)</p>
+        <div className="code-panel">
+          <pre className="p-5 text-[0.8125rem] font-mono text-foreground overflow-x-auto whitespace-pre leading-relaxed">{`import EventSource from "eventsource"
 
 const url = \`${BASE}/v1/events?apiKey=\${YOUR_KEY}\`
 const source = new EventSource(url)
@@ -1281,7 +1278,7 @@ const resumeSource = new EventSource(url, {
 
       <DocH2 id="portal" border>Portal (Self-service)</DocH2>
       <p className="text-base text-muted-foreground mb-6">
-        Portal endpoints manage the account: API keys, credits, top-ups, launchpad runs. They act for a signed-in user, so every call also carries <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">Authorization: Bearer</code> with a wallet sign-in token or an account session. Creating or deleting a key needs a recent sign-in (within 10 minutes). These calls are never metered.
+        Portal endpoints manage the account: API keys, credits, top-ups, launchpad runs. They act for a signed-in user, so every call also carries <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">Authorization: Bearer</code> with a wallet sign-in token or an account session. Creating or deleting a key needs a recent sign-in (within 10 minutes). These calls are never metered.
       </p>
 
       <Endpoint
@@ -1405,7 +1402,7 @@ const resumeSource = new EventSource(url, {
 
       <DocH3>Top-ups</DocH3>
       <p className="text-muted-foreground mb-6 text-base">
-        A top-up pays for credits with a method from <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">/methods</code>: create it, sign the challenge with the paying wallet, send the payment, then submit. Request bodies depend on the method; the SDK&apos;s <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">getFundingMethods</code>, <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">createFunding</code>, <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">getFundingChallenge</code>, <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">authorizeFunding</code>, <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">submitFunding</code> and <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">cancelFunding</code> build them. An account can have any number of top-ups open.
+        A top-up pays for credits with a method from <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">/methods</code>: create it, sign the challenge with the paying wallet, send the payment, then submit. Request bodies depend on the method; the SDK&apos;s <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">getFundingMethods</code>, <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">createFunding</code>, <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">getFundingChallenge</code>, <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">authorizeFunding</code>, <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">submitFunding</code> and <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">cancelFunding</code> build them. An account can have any number of top-ups open.
       </p>
       <Endpoint
         method="GET"
@@ -1447,7 +1444,7 @@ const resumeSource = new EventSource(url, {
 
       <DocH3>Launchpad runs</DocH3>
       <p className="text-muted-foreground mb-6 text-base">
-        A run is a paid, multi-step launch (data tokenization, IP ticketing) for an account: create it with a spec, check out with credits or a settled top-up, then execute its steps. The SDK&apos;s <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">createLaunchpadRunsClient</code> wraps every step; the routes live under <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">/v1/portal/runs</code>.
+        A run is a paid, multi-step launch (data tokenization, IP ticketing) for an account: create it with a spec, check out with credits or a settled top-up, then execute its steps. The SDK&apos;s <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">createLaunchpadRunsClient</code> wraps every step; the routes live under <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">/v1/portal/runs</code>.
       </p>
       <Endpoint
         method="POST"
@@ -1764,7 +1761,7 @@ const resumeSource = new EventSource(url, {
 
       <DocH2 id="counter-offers" border>Counter-offers</DocH2>
       <p className="text-base text-muted-foreground mb-6">
-        Sellers can respond to buyer bids with a counter-offer: a new on-chain listing linked to the original bid via <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">parentOrderHash</code>. The original bid&apos;s status is unaffected; instead its <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">hasActiveCounterOffer</code> flag is set to <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">true</code> (the legacy <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">COUNTER_OFFERED</code> order status was removed). The buyer can then accept (fulfill the counter listing) or ignore it.
+        Sellers can respond to buyer bids with a counter-offer: a new on-chain listing linked to the original bid via <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">parentOrderHash</code>. The original bid&apos;s status is unaffected; instead its <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">hasActiveCounterOffer</code> flag is set to <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">true</code> (the legacy <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">COUNTER_OFFERED</code> order status was removed). The buyer can then accept (fulfill the counter listing) or ignore it.
       </p>
 
       <Endpoint
@@ -2028,7 +2025,7 @@ const resumeSource = new EventSource(url, {
 
       <DocH2 id="pop-protocol" border>POP Protocol</DocH2>
       <p className="text-base text-muted-foreground mb-6">
-        Proof of Participation claim collections for events: conferences, workshops, hackathons, bootcamps. Each collection has one claimable token per eligible wallet. On-chain minting is handled via the SDK <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">client.services.pop</code>.
+        Proof of Participation claim collections for events: conferences, workshops, hackathons, bootcamps. Each collection has one claimable token per eligible wallet. On-chain minting is handled via the SDK <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">client.services.pop</code>.
       </p>
 
       <Endpoint
@@ -2070,7 +2067,7 @@ const resumeSource = new EventSource(url, {
 
       <DocH2 id="collection-drop" border>NFT Drop</DocH2>
       <p className="text-base text-muted-foreground mb-6">
-        Indexed drops: terms, supply, sales and mints, rebuilt from the drop contracts' events. Transactions go through <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">client.services.drop</code> or the drop intents.
+        Indexed drops: terms, supply, sales and mints, rebuilt from the drop contracts' events. Transactions go through <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">client.services.drop</code> or the drop intents.
       </p>
 
       <Endpoint
@@ -2194,7 +2191,7 @@ const resumeSource = new EventSource(url, {
 
       <DocH2 id="sponsorship" border>IP Sponsorship</DocH2>
       <p className="text-base text-muted-foreground mb-6">
-        Direct-settlement sponsorship deals: an asset owner posts an <strong>offer</strong> (open bidding or one invited sponsor) or a sponsor sends a fixed-terms <strong>proposal</strong> on any asset. Acceptance settles payment and mints a <strong>license</strong> (a real, transferable ERC-721) to the sponsor, atomically, in one transaction. The contract never holds funds; there is no escrow. Every write below is an unsigned intent (<code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">requiresSignature: false</code>); see <a href="#intents" className="text-primary hover:underline">Intents</a> for the general shape.
+        Direct-settlement sponsorship deals: an asset owner posts an <strong>offer</strong> (open bidding or one invited sponsor) or a sponsor sends a fixed-terms <strong>proposal</strong> on any asset. Acceptance settles payment and mints a <strong>license</strong> (a real, transferable ERC-721) to the sponsor, atomically, in one transaction. The contract never holds funds; there is no escrow. Every write below is an unsigned intent (<code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">requiresSignature: false</code>); see <a href="#intents" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Intents</a> for the general shape.
       </p>
 
       <Endpoint
@@ -2627,7 +2624,7 @@ const resumeSource = new EventSource(url, {
 
       <DocH2 id="sign-in" border>Sign-in</DocH2>
       <p className="text-base text-muted-foreground mb-6">
-        Users sign in through the app they use, and every call carries that app&apos;s API key. Wallet sign-in (SIWS) proves control of a wallet and returns a token used as <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">Authorization: Bearer</code>. Email sign-in sends a 6-digit code and returns an account session.
+        Users sign in through the app they use, and every call carries that app&apos;s API key. Wallet sign-in (SIWS) proves control of a wallet and returns a token used as <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">Authorization: Bearer</code>. Email sign-in sends a 6-digit code and returns an account session.
       </p>
       <Endpoint
         method="POST"
@@ -2721,7 +2718,7 @@ const resumeSource = new EventSource(url, {
 
       <DocH2 id="accounts" border>Accounts</DocH2>
       <p className="text-base text-muted-foreground mb-6">
-        An account holds its sign-in records (its wallets and email) and a status: <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">ACTIVE</code>, <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">PENDING</code> (an email account whose email is not yet verified) or <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">INACTIVE</code> (refused). Accounts have no type and no roles.
+        An account holds its sign-in records (its wallets and email) and a status: <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">ACTIVE</code>, <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">PENDING</code> (an email account whose email is not yet verified) or <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">INACTIVE</code> (refused). Accounts have no type and no roles.
       </p>
       <Endpoint
         method="POST"
@@ -3043,7 +3040,7 @@ const resumeSource = new EventSource(url, {
 
       <DocH2 id="technical" border>Technical Details</DocH2>
 
-      <h3 className="text-lg font-semibold text-foreground mt-6 mb-2">SNIP-12 Domain</h3>
+      <h3 className="font-display text-lg font-semibold text-foreground mt-6 mb-2">SNIP-12 Domain</h3>
       <p className="text-base text-muted-foreground mb-4">
         Medialane uses SNIP-12 for off-chain message signing. A custom signer should use the following domain:
       </p>
@@ -3053,9 +3050,9 @@ const resumeSource = new EventSource(url, {
   "revision": "1"
 }`}</DocCodeBlock>
 
-      <h3 className="text-lg font-semibold text-foreground mt-6 mb-2">Address Normalization</h3>
+      <h3 className="font-display text-lg font-semibold text-foreground mt-6 mb-2">Address Normalization</h3>
       <p className="text-base text-muted-foreground mb-4">
-        The API normalizes all addresses server-side to 64-character lowercase hex strings (prefixed with <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">0x</code>). Any valid Starknet address format (short, long, or mixed-case) can be passed, and the API will handle normalization automatically. The <code className="font-mono text-xs bg-foreground/10 px-1.5 py-0.5 rounded">@medialane/sdk</code> also normalizes addresses before every API call.
+        The API normalizes all addresses server-side to 64-character lowercase hex strings (prefixed with <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">0x</code>). Any valid Starknet address format (short, long, or mixed-case) can be passed, and the API will handle normalization automatically. The <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">@medialane/sdk</code> also normalizes addresses before every API call.
       </p>
     </div>
   )

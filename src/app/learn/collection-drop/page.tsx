@@ -24,8 +24,8 @@ export default function LearnCollectionDropPage() {
   return (
     <div className="space-y-10">
       <div className="space-y-2">
-        <h2 className="text-2xl font-bold">NFT Drop</h2>
-        <p className="text-muted-foreground text-lg leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">NFT Drop</h1>
+        <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl">
           An NFT Drop launches a new collection that an audience gets directly from its creator, free or at a set price. A creator chooses an{" "}
           <strong className="text-foreground">edition</strong> (one artwork in numbered copies) or a{" "}
           <strong className="text-foreground">collection</strong> (many unique items), sets the price and the
@@ -35,7 +35,7 @@ export default function LearnCollectionDropPage() {
           Service ID:{" "}
           <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">drop-collection</code>.
           Each drop is its own ERC-721 contract, created by the NFT Drop factory. See{" "}
-          <Link href="/learn/services" className="text-primary hover:underline">Services</Link>{" "}
+          <Link href="/learn/services" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Services</Link>{" "}
           for the full capability set.
         </p>
       </div>
@@ -52,7 +52,7 @@ export default function LearnCollectionDropPage() {
               ["Per-wallet limit", "How many one wallet can mint, or unlimited."],
               ["Who can mint", "Everyone, or only the wallets on the creator&apos;s list. Listed wallets get a personal claim link."],
             ].map(([title, desc]) => (
-              <div key={title} className="bento-cell px-4 py-3 space-y-1">
+              <div key={title} className="surface px-4 py-3 space-y-1">
                 <p className="text-base font-semibold text-foreground">{title}</p>
                 <p className="text-base text-muted-foreground">{desc}</p>
               </div>
@@ -81,7 +81,7 @@ export default function LearnCollectionDropPage() {
             The drop contract enforces the price, sale window, per-wallet limit, supply and allowlist itself. Drop
             tokens are standard ERC-721 tokens: collectors can keep, sell or trade them like any other asset on
             Medialane. For one NFT that many collectors hold as copies of a single token id, use{" "}
-            <Link href="/learn/ip-collection-1155" className="text-primary hover:underline">Limited Edition NFT</Link>.
+            <Link href="/learn/ip-collection-1155" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Limited Edition NFT</Link>.
           </p>
         </Section>
       </div>

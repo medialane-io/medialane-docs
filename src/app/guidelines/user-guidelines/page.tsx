@@ -24,8 +24,8 @@ export default function UserGuidelinesPage() {
   return (
     <div className="space-y-10">
       <div className="space-y-2">
-        <h2 className="text-2xl font-bold">User Guidelines</h2>
-        <p className="text-muted-foreground text-lg leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">User Guidelines</h1>
+        <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl">
           Medialane is an open platform built on trust between creators, collectors, and the
           community. These guidelines exist alongside our Terms of Use and apply to all
           users: creators, collectors, and developers.
@@ -82,7 +82,7 @@ export default function UserGuidelinesPage() {
           <p>
             If you believe your intellectual property has been infringed by content on
             Medialane, contact{" "}
-            <a href="mailto:dmca@medialane.io" className="text-primary hover:underline">dmca@medialane.io</a>{" "}
+            <a href="mailto:dmca@medialane.io" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">dmca@medialane.io</a>{" "}
             with details of the alleged infringement.
           </p>
         </Section>
@@ -120,13 +120,13 @@ export default function UserGuidelinesPage() {
             Violations may result in content removal, temporary suspension, or permanent
             account termination depending on severity. We reserve the right to remove content
             that violates these guidelines at our discretion. Appeals can be submitted to{" "}
-            <a href="mailto:support@medialane.io" className="text-primary hover:underline">support@medialane.io</a>.
+            <a href="mailto:support@medialane.io" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">support@medialane.io</a>.
           </p>
           <p>
             See also our{" "}
-            <Link href="/guidelines/community" className="text-primary hover:underline">Community Guidelines</Link>
+            <Link href="/guidelines/community" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Community Guidelines</Link>
             {" "}and{" "}
-            <Link href="/guidelines/terms" className="text-primary hover:underline">Terms of Use</Link>.
+            <Link href="/guidelines/terms" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Terms of Use</Link>.
           </p>
         </Section>
       </div>

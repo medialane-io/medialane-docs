@@ -74,11 +74,7 @@ export default function FeesPage() {
   return (
     <div className="space-y-10">
       <div className="space-y-3">
-        <div className="flex items-center gap-2">
-          <Coins className="h-5 w-5 text-primary" />
-          <span className="text-xs font-semibold uppercase tracking-widest text-primary/70">Canonical Reference</span>
-        </div>
-        <h2 className="text-2xl font-bold">Fees & Revenue</h2>
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Fees & Revenue</h1>
         <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl">
           Medialane is designed so creators can start without gas or platform fees.
           Revenue comes from two places: a share of value moving through marketplace sales,
@@ -94,12 +90,12 @@ export default function FeesPage() {
           { icon: Terminal, label: "API access", value: "Pay-per-call", desc: "Developers and agents calling the API directly pay in credits (1 credit = $0.01) via x402, with no free tier." },
           { icon: Landmark, label: "Allocation", value: "DAO vote", desc: "MDLN holders decide how creators-fund revenue is used." },
         ].map(({ icon: Icon, label, value, desc }) => (
-          <div key={label} className="bento-cell p-5 space-y-2">
-            <div className="h-10 w-10 rounded-xl bg-primary/10 flex items-center justify-center">
-              <Icon className="h-5 w-5 text-primary" />
+          <div key={label} className="surface p-5 space-y-2">
+            <div className="h-10 w-10 rounded-xl bg-primary flex items-center justify-center">
+              <Icon className="h-5 w-5 text-white" />
             </div>
             <p className="text-base text-muted-foreground">{label}</p>
-            <p className="text-2xl font-black">{value}</p>
+            <p className="text-2xl font-semibold">{value}</p>
             <p className="text-base text-muted-foreground leading-relaxed">{desc}</p>
           </div>
         ))}
@@ -114,7 +110,7 @@ export default function FeesPage() {
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {FREE_ACTIONS.map((action) => (
-            <div key={action} className="bento-cell px-4 py-3 flex items-start gap-3">
+            <div key={action} className="surface px-4 py-3 flex items-start gap-3">
               <ShieldCheck className="h-4 w-4 text-primary shrink-0 mt-0.5" />
               <p className="text-base text-foreground">{action}</p>
             </div>
@@ -144,20 +140,20 @@ export default function FeesPage() {
           Prices are set per action and can change; this table is live, sourced from the same
           endpoint (<code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">GET /v1/pricing</code>)
           every call is actually priced against, never a hand-maintained copy. See{" "}
-          <Link href="/dev/agents" className="text-primary hover:underline">AI Agents</Link> for the full
-          discovery-and-pay flow, or the <Link href="/dev/api#credits" className="text-primary hover:underline">full API reference</Link>.
+          <Link href="/dev/agents" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">AI Agents</Link> for the full
+          discovery-and-pay flow, or the <Link href="/dev/api#credits" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">full API reference</Link>.
         </p>
       </Section>
 
       <Section title="Paid Actions And Revenue Flows">
         <div className="space-y-2">
           {PAID_ACTIONS.map(({ action, cost, note }) => (
-            <div key={action} className="bento-cell p-4 grid gap-2 sm:grid-cols-[1fr_220px]">
+            <div key={action} className="surface p-4 grid gap-2 sm:grid-cols-[1fr_220px]">
               <div className="space-y-1">
                 <p className="text-base font-semibold text-foreground">{action}</p>
                 <p className="text-base text-muted-foreground">{note}</p>
               </div>
-              <p className="text-base font-mono text-primary sm:text-right">{cost}</p>
+              <p className="text-base font-mono text-foreground sm:text-right">{cost}</p>
             </div>
           ))}
         </div>
@@ -181,7 +177,7 @@ export default function FeesPage() {
         </p>
         <p className="text-base">
           The same rate and platform-layer mechanism applies when an{" "}
-          <Link href="/learn/ip-sponsorship" className="text-primary hover:underline">IP Sponsorship</Link>{" "}
+          <Link href="/learn/ip-sponsorship" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">IP Sponsorship</Link>{" "}
           offer or proposal is accepted; the sponsorship contract, like the marketplace venues,
           never holds funds or applies a fee itself.
         </p>
@@ -204,17 +200,17 @@ export default function FeesPage() {
       <Section title="Creators Fund Allocation">
         <p>
           For year one, {CANONICAL.creatorAirdropWindow}, creators-fund revenue routes automatically to
-          the <Link href="/dao/airdrop" className="text-primary hover:underline">{CANONICAL.creatorAirdropName}</Link>,
+          the <Link href="/dao/airdrop" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">{CANONICAL.creatorAirdropName}</Link>,
           already the DAO&apos;s adopted arrangement. From year two, allocation is community-governed:
           MDLN holders vote annually through Snapshot at{" "}
-          <a href={CANONICAL.snapshotUrl} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+          <a href={CANONICAL.snapshotUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">
             {CANONICAL.snapshotEns} <ExternalLink className="inline h-3 w-3" />
           </a>{" "}
           on how revenue is used.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {REVENUE_OPTIONS.map((option) => (
-            <div key={option} className="bento-cell px-4 py-3 flex items-start gap-3">
+            <div key={option} className="surface px-4 py-3 flex items-start gap-3">
               <Repeat2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
               <p className="text-base text-foreground">{option}</p>
             </div>
@@ -222,15 +218,15 @@ export default function FeesPage() {
         </div>
       </Section>
 
-      <div className="bento-cell p-5 text-base text-muted-foreground leading-relaxed">
+      <div className="surface p-5 text-base text-muted-foreground leading-relaxed">
         For canonical DAO, MDLN, treasury, and governance records, use{" "}
-        <a href={CANONICAL.daoUrl} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+        <a href={CANONICAL.daoUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">
           medialane.org <ExternalLink className="inline h-3 w-3" />
         </a>.
         For product workflows, continue with{" "}
-        <Link href="/learn/marketplace" className="text-primary hover:underline">Marketplace</Link>,{" "}
-        <Link href="/learn/creator-launchpad" className="text-primary hover:underline">Creator Launchpad</Link>, or{" "}
-        <Link href="/dev/developers" className="text-primary hover:underline">Developer Docs</Link>.
+        <Link href="/learn/marketplace" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Marketplace</Link>,{" "}
+        <Link href="/learn/creator-launchpad" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Creator Launchpad</Link>, or{" "}
+        <Link href="/dev/developers" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Developer Docs</Link>.
       </div>
     </div>
   );

@@ -68,11 +68,11 @@ const LIST_FLOWS = [
 
 function FlowCard({ name, desc, href }: { name: string; desc: string; href: string }) {
   return (
-    <div className="bento-cell px-4 py-3 space-y-1">
+    <div className="surface px-4 py-3 space-y-1">
       <p className="text-base font-semibold text-foreground">{name}</p>
       <p className="text-base text-muted-foreground">{desc}</p>
-      <Link href={href} className="text-sm text-primary hover:underline">
-        {href.startsWith("#") ? "See the steps below →" : "Learn more →"}
+      <Link href={href} className="text-sm font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">
+        {href.startsWith("#") ? "See the steps below" : "Learn more"}
       </Link>
     </div>
   );
@@ -82,8 +82,8 @@ export default function LearnCreatorLaunchpadPage() {
   return (
     <div className="space-y-10">
       <div className="space-y-2">
-        <h2 className="text-2xl font-bold">Creator Launchpad</h2>
-        <p className="text-muted-foreground text-lg leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Creator Launchpad</h1>
+        <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl">
           The Launchpad is where something new is created and released. Each flow is built for a
           different kind of work, so each project starts from the one that fits: a collection, a drop,
           tickets, credentials, a coin, and more. No coding or prior blockchain experience is
@@ -91,7 +91,7 @@ export default function LearnCreatorLaunchpadPage() {
         </p>
         <p className="text-base text-muted-foreground">
           For gas sponsorship, marketplace fees, royalties, and creators-fund flow, see{" "}
-          <Link href="/dev/fees" className="text-primary hover:underline">Fees &amp; Revenue</Link>.
+          <Link href="/dev/fees" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Fees &amp; Revenue</Link>.
         </p>
       </div>
 
@@ -99,7 +99,7 @@ export default function LearnCreatorLaunchpadPage() {
         <Section title="Choose a flow">
           {FLOW_GROUPS.map((group) => (
             <div key={group.title} className="space-y-3">
-              <h3 className="text-lg font-semibold text-foreground">{group.title}</h3>
+              <h3 className="font-display text-lg font-semibold text-foreground">{group.title}</h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {group.flows.map((flow) => (
                   <FlowCard key={flow.name} {...flow} />
@@ -110,7 +110,7 @@ export default function LearnCreatorLaunchpadPage() {
           <p>
             Every flow is permissionless, with no approval required. The contract is deployed
             directly to Starknet mainnet, owned by the creator&apos;s wallet. See{" "}
-            <Link href="/learn/services" className="text-primary hover:underline">Services</Link>{" "}
+            <Link href="/learn/services" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Services</Link>{" "}
             for the full registry and capability set.
           </p>
         </Section>
@@ -129,14 +129,14 @@ export default function LearnCreatorLaunchpadPage() {
 
         <div id="ip-assets" className="scroll-mt-24 space-y-8">
           <Section title="Single NFT: from collection to market">
-            <h3 className="text-lg font-semibold text-foreground">Create an account</h3>
+            <h3 className="font-display text-lg font-semibold text-foreground">Create an account</h3>
             <p>
               Set up a passkey (Face ID, Touch ID, Windows Hello, or a hardware security key)
               on a device. Medialane generates a self-custody Starknet wallet sealed to
               that passkey automatically: gas-free setup, skipping seed phrases and browser
               extensions entirely. The key never leaves the device.
             </p>
-            <h3 className="text-lg font-semibold text-foreground">Create a collection</h3>
+            <h3 className="font-display text-lg font-semibold text-foreground">Create a collection</h3>
             <p>
               A collection is a smart contract on Starknet that groups related NFTs under
               a shared name, symbol, and identity. Think of it as a brand onchain:
@@ -145,7 +145,7 @@ export default function LearnCreatorLaunchpadPage() {
             <p>
               Medialane supports two collection formats, each created from the Launchpad:
             </p>
-            <div className="bento-cell px-4 py-3 space-y-1">
+            <div className="surface px-4 py-3 space-y-1">
               <p className="text-base font-semibold text-foreground">NFT Collection (ERC-721)</p>
               <p className="text-base leading-relaxed">
                 From <strong>Launchpad → NFT Collection</strong>, choose a name, symbol, and cover image.
@@ -153,13 +153,13 @@ export default function LearnCreatorLaunchpadPage() {
                 Each Single NFT created in it is a unique, 1-of-1 token with its own owner.
               </p>
             </div>
-            <div className="bento-cell px-4 py-3 space-y-1">
+            <div className="surface px-4 py-3 space-y-1">
               <p className="text-base font-semibold text-foreground">Limited Edition NFT Collection (ERC-1155)</p>
               <p className="text-base leading-relaxed">
                 From <strong>Launchpad → Limited Edition NFT Collection</strong>, create an ERC-1155 contract for releasing limited editions. Each Limited Edition NFT created in it has its own copies and metadata. It suits music tracks, art series and other content meant to be owned by many people.
               </p>
             </div>
-            <h3 className="text-lg font-semibold text-foreground">Create a Single NFT</h3>
+            <h3 className="font-display text-lg font-semibold text-foreground">Create a Single NFT</h3>
             <p>
               From <strong className="text-foreground">Launchpad → Single NFT</strong>, the file
               (image, audio, video, or document) is uploaded, the title and description are
@@ -178,7 +178,7 @@ export default function LearnCreatorLaunchpadPage() {
               address. The metadata JSON, including the license terms, is also stored
               on IPFS and linked to the NFT onchain.
             </p>
-            <h3 className="text-lg font-semibold text-foreground">List or hold</h3>
+            <h3 className="font-display text-lg font-semibold text-foreground">List or hold</h3>
             <p>
               Once created, the NFT appears in the owner&apos;s Portfolio. It can be held as
               proof of ownership, listed for sale at a fixed price, or open to offers from
@@ -197,7 +197,7 @@ export default function LearnCreatorLaunchpadPage() {
           <p>
             Sponsorship applies to normal creator workflows and may be limited by abuse
             controls, unsupported flows, or future DAO policy. See{" "}
-            <Link href="/dev/fees" className="text-primary hover:underline">Fees &amp; Revenue</Link>{" "}
+            <Link href="/dev/fees" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Fees &amp; Revenue</Link>{" "}
             for the canonical fee model.
           </p>
         </Section>

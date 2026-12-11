@@ -65,12 +65,8 @@ export default function GovernancePage() {
     <div className="space-y-12">
 
       <div className="space-y-3">
-        <div className="flex items-center gap-2">
-          <Vote className="h-5 w-5 text-primary" />
-          <span className="text-xs font-semibold uppercase tracking-widest text-primary/70">Operations</span>
-        </div>
-        <h2 className="text-2xl font-bold">Governance Charter</h2>
-        <p className="text-muted-foreground leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Governance Charter</h1>
+        <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl">
           The Governance Charter defines how Medialane DAO makes decisions: the proposal lifecycle,
           voting mechanics, quorum requirements, and execution process.
         </p>
@@ -83,11 +79,11 @@ export default function GovernancePage() {
       </div>
 
       <div className="space-y-4">
-        <h3 className="text-lg font-semibold">Proposal Lifecycle</h3>
+        <h3 className="font-display text-lg font-semibold">Proposal Lifecycle</h3>
         <div className="space-y-3">
           {PROCESS_STEPS.map(({ step, title, description }) => (
-            <div key={step} className="flex items-start gap-4 bento-cell p-5">
-              <span className="text-2xl font-bold text-primary/30 font-mono shrink-0 leading-none pt-0.5">{step}</span>
+            <div key={step} className="flex items-start gap-4 surface p-5">
+              <span className="text-2xl font-bold text-foreground font-mono shrink-0 leading-none pt-0.5">{step}</span>
               <div className="space-y-1.5">
                 <h4 className="font-semibold text-base">{title}</h4>
                 <p className="text-base text-muted-foreground leading-relaxed">{description}</p>
@@ -98,17 +94,17 @@ export default function GovernancePage() {
       </div>
 
       <div className="space-y-4">
-        <h3 className="text-lg font-semibold">Voting Thresholds</h3>
+        <h3 className="font-display text-lg font-semibold">Voting Thresholds</h3>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-border/60">
+              <tr className="border-b border-border">
                 <th className="text-left pb-2 text-xs font-semibold text-muted-foreground">Proposal Type</th>
                 <th className="text-left pb-2 text-xs font-semibold text-muted-foreground">Quorum</th>
                 <th className="text-left pb-2 text-xs font-semibold text-muted-foreground">Approval</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-border/40">
+            <tbody className="divide-y divide-border">
               {THRESHOLDS.map(({ type, quorum, threshold }) => (
                 <tr key={type}>
                   <td className="py-2.5 font-medium text-sm">{type}</td>
@@ -122,16 +118,16 @@ export default function GovernancePage() {
       </div>
 
       <div className="space-y-4">
-        <h3 className="text-lg font-semibold">Key Roles</h3>
+        <h3 className="font-display text-lg font-semibold">Key Roles</h3>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {[
             { icon: Users, title: "Token Holders", desc: "Participate in governance by voting or delegating MDLN tokens." },
             { icon: Landmark, title: "Multi-sig Council", desc: "Elected signatories execute treasury proposals as authorized by governance." },
             { icon: CheckCircle2, title: "Delegates", desc: "Token holders who have received delegated voting power from the community." },
           ].map(({ icon: Icon, title, desc }) => (
-            <div key={title} className="bento-cell p-4 space-y-2">
-              <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center">
-                <Icon className="h-4 w-4 text-primary" />
+            <div key={title} className="surface p-4 space-y-2">
+              <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center">
+                <Icon className="h-4 w-4 text-white" />
               </div>
               <p className="font-semibold text-base">{title}</p>
               <p className="text-base text-muted-foreground leading-relaxed">{desc}</p>
@@ -140,10 +136,10 @@ export default function GovernancePage() {
         </div>
       </div>
 
-      <div className="bento-cell p-5 space-y-3">
+      <div className="surface p-5 space-y-3">
         <div className="flex items-center gap-2">
           <Clock className="h-4 w-4 text-primary" />
-          <h3 className="font-semibold text-base">Standard Timeline</h3>
+          <h3 className="font-display font-semibold text-base">Standard Timeline</h3>
         </div>
         <p className="text-base text-muted-foreground">Temperature check (5d) → Draft & feedback (7d) → Deliberation (7d) → Voting (5d) → Execution queue (48h)</p>
         <p className="text-base text-muted-foreground">Total minimum: ~26 days from idea to execution for standard proposals.</p>
@@ -153,7 +149,7 @@ export default function GovernancePage() {
         href="https://snapshot.org/#/s:medialane.eth"
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:text-primary/80 transition-colors"
+        className="inline-flex items-center gap-2 text-sm font-medium text-foreground underline underline-offset-4 decoration-muted-foreground"
       >
         Vote on Snapshot <ExternalLink className="h-4 w-4" />
       </a>

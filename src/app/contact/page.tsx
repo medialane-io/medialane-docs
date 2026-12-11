@@ -36,10 +36,10 @@ export default function ContactPage() {
   return (
     <PageContainer width="wide" className="pb-16 space-y-12">
       <div className="space-y-3">
-        <h1 className="text-3xl font-bold">Reach Us</h1>
-        <p className="text-muted-foreground leading-relaxed max-w-xl">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Reach Us</h1>
+        <p className="text-lg text-muted-foreground leading-relaxed max-w-xl">
           Have a question, support request, partnership inquiry, or feedback? Fill out the form or mail us at{" "}
-          <a href="mailto:dao@medialane.org" className="text-primary hover:underline">dao@medialane.org</a>{" "}
+          <a href="mailto:dao@medialane.org" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">dao@medialane.org</a>{" "}
           and a reply will follow as soon as possible.
         </p>
       </div>
@@ -49,7 +49,7 @@ export default function ContactPage() {
           {step === "success" ? (
             <div className="flex flex-col items-center justify-center py-16 space-y-4 text-center">
               <CheckCircle className="h-12 w-12 text-green-500" />
-              <h2 className="text-lg font-semibold">Message sent!</h2>
+              <h2 className="font-display text-lg font-semibold">Message sent!</h2>
               <p className="text-base text-muted-foreground">
                 Thank you for reaching out. A reply will follow as soon as possible.
               </p>
@@ -128,39 +128,39 @@ export default function ContactPage() {
 
         <div className="space-y-6 pt-2">
           <div className="space-y-4">
-            <h2 className="text-lg font-semibold">Get in touch</h2>
+            <h2 className="font-display text-lg font-semibold">Get in touch</h2>
             <div className="space-y-3">
               <div className="flex items-start gap-3">
-                <div className="h-9 w-9 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                  <Mail className="h-4 w-4 text-primary" />
+                <div className="h-9 w-9 rounded-xl bg-primary flex items-center justify-center shrink-0">
+                  <Mail className="h-4 w-4 text-white" />
                 </div>
                 <div>
                   <p className="text-base font-medium">Email</p>
-                  <a href="mailto:dao@medialane.org" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                  <a href="mailto:dao@medialane.org" className="text-sm text-muted-foreground">
                     dao@medialane.org
                   </a>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="h-9 w-9 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                  <Twitter className="h-4 w-4 text-primary" />
+                <div className="h-9 w-9 rounded-xl bg-primary flex items-center justify-center shrink-0">
+                  <Twitter className="h-4 w-4 text-white" />
                 </div>
                 <div>
                   <p className="text-base font-medium">X (Twitter)</p>
-                  <a href="https://x.com/medialane_io" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                  <a href="https://x.com/medialane_io" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground">
                     @medialane_io
                   </a>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <div className="h-9 w-9 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
-                  <Send className="h-4 w-4 text-primary" />
+                <div className="h-9 w-9 rounded-xl bg-primary flex items-center justify-center shrink-0">
+                  <Send className="h-4 w-4 text-white" />
                 </div>
                 <div>
                   <p className="text-base font-medium">Telegram</p>
-                  <a href="https://t.me/integrityweb" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                  <a href="https://t.me/integrityweb" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground">
                     @IntegrityWeb
                   </a>
                 </div>
@@ -168,11 +168,11 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="bento-cell p-5 space-y-2">
+          <div className="surface p-5 space-y-2">
             <p className="text-base font-medium">Our contacts</p>
             <div className="space-y-1.5 text-sm text-muted-foreground">
-              <p><a href="mailto:dao@medialane.org" className="text-primary hover:underline">dao@medialane.org</a></p>
-              <p><a href="mailto:medialaneio@gmail.com" className="text-primary hover:underline">medialaneio@gmail.com</a></p>
+              <p><a href="mailto:dao@medialane.org" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">dao@medialane.org</a></p>
+              <p><a href="mailto:medialaneio@gmail.com" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">medialaneio@gmail.com</a></p>
             </div>
           </div>
         </div>

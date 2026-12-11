@@ -26,24 +26,24 @@ const KEY_STEPS = [
     label: "Register a passkey",
     icon: Fingerprint,
     color: "text-brand-purple",
-    bg: "bg-brand-purple/10",
-    border: "border-brand-purple/20",
+    bg: "bg-brand-purple",
+    border: "border-border",
     def: "Face ID, Touch ID, or Windows Hello registers a WebAuthn passkey bound to the app's origin, requesting the PRF (hmac-secret) extension.",
   },
   {
     label: "Generate and seal the key",
     icon: Lock,
     color: "text-brand-blue",
-    bg: "bg-brand-blue/10",
-    border: "border-brand-blue/20",
+    bg: "bg-brand-blue",
+    border: "border-border",
     def: "A Stark-curve private key is generated on-device. The passkey's PRF secret derives an AES key via HKDF-SHA-256, which seals the private key with AES-GCM before it ever touches storage.",
   },
   {
     label: "Unseal only to sign",
     icon: KeyRound,
     color: "text-brand-orange",
-    bg: "bg-brand-orange/10",
-    border: "border-brand-orange/20",
+    bg: "bg-brand-orange",
+    border: "border-border",
     def: "Signing a transaction runs a fresh passkey assertion, decrypts the private key into memory for that single operation, then discards it. The key is never persisted unsealed and never transmitted.",
   },
 ];
@@ -53,8 +53,8 @@ export default function LearnMediaWalletPage() {
     <div className="space-y-10">
 
       <div className="space-y-2">
-        <h2 className="text-2xl font-bold">Media Wallet</h2>
-        <p className="text-muted-foreground text-lg leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Media Wallet</h1>
+        <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl">
           Media Wallet is Medialane&apos;s self-custody account standard: an audited
           account contract deployed on Starknet mainnet, paired with a passkey-based
           key model. The owner key is created on the owner&apos;s own device and stays there.
@@ -73,7 +73,7 @@ export default function LearnMediaWalletPage() {
           </p>
           <p>
             The class and factory hashes are pinned in{" "}
-            <code className="font-mono text-sm bg-muted/40 px-1.5 py-0.5 rounded">@medialane/sdk</code>,
+            <code className="font-mono text-sm bg-muted px-1.5 py-0.5 rounded">@medialane/sdk</code>,
             not hardcoded per app, so every client that deploys a Media Wallet account
             derives the same address from the same owner key.
           </p>
@@ -82,12 +82,12 @@ export default function LearnMediaWalletPage() {
         <Section title="How the Key Works">
           <div className="space-y-3">
             {KEY_STEPS.map(({ label, icon: Icon, color, bg, border, def }) => (
-              <div key={label} className={`bento-cell border ${border} p-5 space-y-3`}>
+              <div key={label} className={`surface p-5 space-y-3`}>
                 <div className="flex items-center gap-3">
-                  <div className={`h-9 w-9 rounded-xl ${bg} flex items-center justify-center shrink-0`}>
-                    <Icon className={`h-5 w-5 ${color}`} />
+                  <div className={`h-9 w-9 rounded-xl flex items-center justify-center shrink-0 ${bg}`}>
+                    <Icon className={`h-5 w-5 text-white`} />
                   </div>
-                  <p className={`font-bold ${color}`}>{label}</p>
+                  <p className="font-semibold text-foreground">{label}</p>
                 </div>
                 <p className="text-base text-muted-foreground leading-relaxed">{def}</p>
               </div>
@@ -114,7 +114,7 @@ export default function LearnMediaWalletPage() {
             against a stolen or phished device. Wallets created earlier can turn it on from
             Settings → Recovery.
           </p>
-          <div className="bento-cell border border-brand-orange/20 bg-brand-orange/5 p-5 space-y-3">
+          <div className="surface bg-muted p-5 space-y-3">
             <div className="flex items-center gap-2">
               <UserCheck className="h-5 w-5 text-brand-orange" />
               <p className="font-bold text-foreground">If the device is lost</p>
@@ -132,7 +132,7 @@ export default function LearnMediaWalletPage() {
 
         <Section title="Where It Is Used Today">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="bento-cell border border-brand-rose/20 bg-brand-rose/5 p-5 space-y-3">
+            <div className="surface bg-muted p-5 space-y-3">
               <div className="flex items-center gap-2">
                 <Smartphone className="h-5 w-5 text-brand-rose" />
                 <p className="font-bold text-foreground">medialane.io</p>
@@ -148,9 +148,9 @@ export default function LearnMediaWalletPage() {
         <Section title="Learn More">
           <p>
             See{" "}
-            <Link href="/learn/identity" className="text-primary hover:underline">Identity</Link>
+            <Link href="/learn/identity" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Identity</Link>
             {" "}for how identity works, and{" "}
-            <Link href="/dev/security" className="text-primary hover:underline">Security</Link>
+            <Link href="/dev/security" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Security</Link>
             {" "}for the platform&apos;s broader security model.
           </p>
         </Section>

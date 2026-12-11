@@ -1,30 +1,24 @@
-"use client";
+import { SectionLayout, type SectionNavGroup } from "@/components/docs/section-layout";
+import { DOCS_NAV } from "@/lib/docs-nav";
 
-import { usePathname } from "next/navigation";
-import { PortfolioChipFilter } from "@medialane/ui/portfolio-chip-filter";
-import { DOCS_TABS } from "@/lib/docs-nav";
-import { PageContainer } from "@/components/page-container";
+const pick = (hrefs: string[]) =>
+  hrefs.map((href) => {
+    const item = DOCS_NAV.find((entry) => entry.href === href);
+    if (!item) throw new Error(`The developer menu has no page ${href}`);
+    return { label: item.label, href: item.href };
+  });
+
+const DEV_NAV: SectionNavGroup[] = [
+  { items: [{ label: "Overview", href: "/dev" }] },
+  { title: "Build", items: pick(["/dev/architecture", "/dev/protocol", "/dev/sdk", "/dev/api", "/dev/contracts"]) },
+  { title: "Guides", items: pick(["/dev/developers", "/dev/agents"]) },
+  { title: "Platform", items: pick(["/dev/security", "/dev/fees", "/dev/governance"]) },
+];
 
 export default function DocsLayout({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
-
   return (
-    <PageContainer width="wide" className="pt-20 pb-16 space-y-8">
-      <div>
-        <h1 className="text-2xl font-bold">Developers</h1>
-        <p className="text-muted-foreground mt-1 text-base">
-          Build on Medialane: the protocol, SDK, API, and contracts. For people and AI agents alike.
-        </p>
-      </div>
-
-      <PortfolioChipFilter
-        options={DOCS_TABS.map((item) => ({ key: item.href, href: item.href, label: item.label }))}
-        value={pathname}
-        onChange={() => {}}
-        showAll={false}
-      />
-
-      <div>{children}</div>
-    </PageContainer>
+    <SectionLayout title="Developers" groups={DEV_NAV}>
+      {children}
+    </SectionLayout>
   );
 }

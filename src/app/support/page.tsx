@@ -73,9 +73,9 @@ const FAQS = [
 function FAQItem({ q, a }: { q: string; a: string }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="bento-cell overflow-hidden">
+    <div className="surface overflow-hidden">
       <button
-        className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left text-sm font-medium hover:bg-muted/30 transition-colors"
+        className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left text-sm font-medium"
         onClick={() => setOpen(!open)}
       >
         <span>{q}</span>
@@ -86,7 +86,7 @@ function FAQItem({ q, a }: { q: string; a: string }) {
         )}
       </button>
       {open && (
-        <div className="px-5 pb-4 text-base text-muted-foreground leading-relaxed border-t border-border/60 pt-3">
+        <div className="px-5 pb-4 text-base text-muted-foreground leading-relaxed border-t border-border pt-3">
           {a}
         </div>
       )}
@@ -110,18 +110,15 @@ export default function SupportPage() {
   return (
     <PageContainer className="pb-16 space-y-12">
       <div className="space-y-3">
-        <div className="flex items-center gap-2">
-          <LifeBuoy className="h-6 w-6 text-primary" />
-          <h1 className="text-3xl font-bold">Support</h1>
-        </div>
-        <p className="text-muted-foreground leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Support</h1>
+        <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl">
           Check the FAQ below for quick answers. If an answer isn&apos;t listed,
           submit a support ticket for a reply.
         </p>
       </div>
 
       <div className="space-y-4">
-        <h2 className="text-xl font-bold">Frequently Asked Questions</h2>
+        <h2 className="font-display text-xl font-semibold">Frequently Asked Questions</h2>
         <div className="space-y-2">
           {FAQS.map((item) => (
             <FAQItem key={item.q} q={item.q} a={item.a} />
@@ -131,7 +128,7 @@ export default function SupportPage() {
 
       <div className="space-y-5">
         <div className="space-y-1">
-          <h2 className="text-xl font-bold">Still need help?</h2>
+          <h2 className="font-display text-xl font-semibold">Still need help?</h2>
           <p className="text-base text-muted-foreground">
             Submit a support ticket and a team member will respond within 1–2 business days.
           </p>
@@ -205,9 +202,9 @@ export default function SupportPage() {
 
       <p className="text-base text-muted-foreground">
         For copyright / DMCA notices email{" "}
-        <a href="mailto:dmca@medialane.io" className="text-primary hover:underline">dmca@medialane.io</a>.
+        <a href="mailto:dmca@medialane.io" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">dmca@medialane.io</a>.
         For general contact see the{" "}
-        <Link href="/contact" className="text-primary hover:underline">Contact page</Link>.
+        <Link href="/contact" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Contact page</Link>.
       </p>
     </PageContainer>
   );

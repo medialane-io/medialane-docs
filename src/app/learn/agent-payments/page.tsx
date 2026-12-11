@@ -28,24 +28,24 @@ const WHO = [
   {
     icon: Bot,
     color: "text-brand-purple",
-    bg: "bg-brand-purple/10",
-    border: "border-brand-purple/20",
+    bg: "bg-brand-purple",
+    border: "border-border",
     title: "Autonomous AI agents",
     desc: "An agent funds itself and uses the platform directly, discovering what things cost and paying for them on its own, with no person approving each step.",
   },
   {
     icon: Building2,
     color: "text-brand-blue",
-    bg: "bg-brand-blue/10",
-    border: "border-brand-blue/20",
+    bg: "bg-brand-blue",
+    border: "border-border",
     title: "Products & services",
     desc: "Usage-based access with no contracts, seats, or invoices. Payment covers only the calls made, and every payment is on-chain and easy to audit.",
   },
   {
     icon: Terminal,
     color: "text-brand-rose",
-    bg: "bg-brand-rose/10",
-    border: "border-brand-rose/20",
+    bg: "bg-brand-rose",
+    border: "border-border",
     title: "Any service that can sign",
     desc: "A wallet is the only identity needed. Any script, backend, or device that can sign a transaction can pay and use the platform.",
   },
@@ -63,9 +63,9 @@ export default function LearnAgentPaymentsPage() {
     <div className="space-y-10">
 
       <div className="space-y-2">
-        <p className="text-base font-semibold uppercase tracking-widest text-primary/70">Payments</p>
-        <h2 className="text-2xl font-bold">Payments for AI Agents</h2>
-        <p className="text-muted-foreground text-lg leading-relaxed">
+        <p className="text-base font-semibold text-foreground">Payments</p>
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Payments for AI Agents</h1>
+        <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl">
           Medialane lets software pay for what it uses: automatically, in seconds, with no
           account, no credit card, and no human clicking &ldquo;approve.&rdquo; This is how
           autonomous AI agents, and any program, buy access to the platform.
@@ -98,9 +98,9 @@ export default function LearnAgentPaymentsPage() {
       <Section title="Who it's for">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 not-prose">
           {WHO.map(({ icon: Icon, title, desc, color, bg, border }) => (
-            <div key={title} className={`rounded-xl border ${border} bg-foreground/[0.02] p-5 space-y-3`}>
-              <div className={`h-10 w-10 rounded-xl ${bg} flex items-center justify-center`}>
-                <Icon className={`h-4.5 w-4.5 ${color}`} />
+            <div key={title} className={`rounded-xl border bg-muted p-5 space-y-3 ${border}`}>
+              <div className={`h-10 w-10 rounded-xl flex items-center justify-center ${bg}`}>
+                <Icon className={`h-4.5 w-4.5 text-white`} />
               </div>
               <p className="font-bold text-base text-foreground">{title}</p>
               <p className="text-base text-muted-foreground leading-relaxed">{desc}</p>
@@ -112,9 +112,9 @@ export default function LearnAgentPaymentsPage() {
       <Section title="How it works">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 not-prose">
           {STEPS.map(({ n, title, desc }) => (
-            <div key={n} className="rounded-xl border border-foreground/10 bg-foreground/[0.02] p-5 space-y-2">
+            <div key={n} className="rounded-xl border border-border bg-muted p-5 space-y-2">
               <div className="flex items-center gap-2">
-                <span className="h-6 w-6 rounded-lg bg-primary/10 text-primary text-xs font-black flex items-center justify-center shrink-0">{n}</span>
+                <span className="h-6 w-6 rounded-lg bg-primary text-white text-xs font-semibold flex items-center justify-center shrink-0">{n}</span>
                 <p className="font-bold text-base text-foreground">{title}</p>
               </div>
               <p className="text-base text-muted-foreground leading-relaxed">{desc}</p>
@@ -138,10 +138,10 @@ export default function LearnAgentPaymentsPage() {
         </p>
       </Section>
 
-      <div className="rounded-xl border border-primary/20 bg-primary/[0.04] p-5">
+      <div className="rounded-xl border border-border bg-muted p-5">
         <p className="text-base font-bold text-foreground mb-1">Building an agent?</p>
         <p className="text-base text-muted-foreground">
-          The <Link href="/dev/agents" className="text-primary hover:underline">Agent Quickstart</Link> walks
+          The <Link href="/dev/agents" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Agent Quickstart</Link> walks
           through it in code: discovery, handling the payment request, and paying in USDC.
         </p>
       </div>

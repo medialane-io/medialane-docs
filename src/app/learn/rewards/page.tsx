@@ -39,8 +39,8 @@ export default function LearnRewardsPage() {
   return (
     <div className="space-y-10">
       <div className="space-y-2">
-        <h2 className="text-2xl font-bold">Rewards</h2>
-        <p className="text-muted-foreground text-lg leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Rewards</h1>
+        <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl">
           Every real interaction with Medialane earns XP. Total XP sets the level, unlocks
           badges, and decides each share of the Creator&apos;s Fund each time it distributes.
           Scores and badges are recalculated weekly.
@@ -56,7 +56,7 @@ export default function LearnRewardsPage() {
           </p>
           <div className="space-y-2">
             {EARN_GROUPS.map(({ title, items }) => (
-              <div key={title} className="bento-cell px-4 py-3 space-y-1">
+              <div key={title} className="surface px-4 py-3 space-y-1">
                 <p className="text-base font-semibold text-foreground">{title}</p>
                 <p className="text-base leading-relaxed text-muted-foreground">{items.join(", ")}</p>
               </div>
@@ -69,7 +69,7 @@ export default function LearnRewardsPage() {
             XP moves an account through a 50-level ladder, each level named, with its own badge color.
             Separately, badges mark specific milestones (a first mint, a first sale) and stay with
             the profile once earned. Current level, progress, and badges are shown on{" "}
-            <a href="https://medialane.io/rewards" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+            <a href="https://medialane.io/rewards" target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">
               medialane.io/rewards
             </a>.
           </p>
@@ -84,9 +84,9 @@ export default function LearnRewardsPage() {
           </p>
           <p>
             Read the full mechanic on{" "}
-            <Link href="/dao/airdrop" className="text-primary hover:underline">Creator&apos;s Airdrop</Link>{" "}
+            <Link href="/dao/airdrop" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Creator&apos;s Airdrop</Link>{" "}
             and watch the live wallet at{" "}
-            <a href="https://medialane.org/creators-fund" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+            <a href="https://medialane.org/creators-fund" target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">
               medialane.org/creators-fund
             </a>.
           </p>
@@ -97,7 +97,7 @@ export default function LearnRewardsPage() {
             The Rewards API exposes score, level, badges, and XP breakdown for any address, plus a
             paginated leaderboard and per-address event history. Weights and levels are DAO-adjustable
             and computed off-chain from on-chain activity. See{" "}
-            <Link href="/dev/api#rewards" className="text-primary hover:underline">API Reference: Rewards</Link>.
+            <Link href="/dev/api#rewards" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">API Reference: Rewards</Link>.
           </p>
         </Section>
       </div>

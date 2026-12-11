@@ -25,17 +25,16 @@ export default function ZeroKnowledgePage() {
     <div className="space-y-10">
 
       <div className="space-y-3">
-        <span className="pill-badge">Cryptography</span>
-        <h2 className="text-2xl font-bold">Zero-Knowledge Proofs</h2>
-        <p className="text-muted-foreground leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Zero-Knowledge Proofs</h1>
+        <p className="text-lg text-muted-foreground leading-relaxed max-w-3xl">
           A zero-knowledge proof (ZKP) lets a prover show that something is true without revealing anything
           about <em>why</em> it is true. Imagine proving knowledge of a secret without ever saying the secret aloud.
           This idea is the foundation of Starknet, with implications for privacy, scalability, and trust.
         </p>
       </div>
 
-      <div className="bento-cell p-6 space-y-3">
-        <h3 className="font-semibold">The Intuition</h3>
+      <div className="surface p-6 space-y-3">
+        <h3 className="font-display font-semibold">The Intuition</h3>
         <p className="text-base text-muted-foreground leading-relaxed">
           Imagine a maze with two entrances (A and B) that meet in the middle. A prover wants to show knowledge of the
           secret path through without revealing the path itself. The prover enters from one side while a verifier picks
@@ -49,7 +48,7 @@ export default function ZeroKnowledgePage() {
       </div>
 
       <div className="space-y-4">
-        <h3 className="text-lg font-semibold">Why It Matters</h3>
+        <h3 className="font-display text-lg font-semibold">Why It Matters</h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {[
             { icon: Shield, title: "Validity", desc: "ZK proofs verify that a computation was performed correctly, so transactions that violate the rules of the protocol are rejected." },
@@ -57,9 +56,9 @@ export default function ZeroKnowledgePage() {
             { icon: Zap, title: "Scalability", desc: "Starknet bundles thousands of transactions into one ZK-STARK proof verified on Ethereum. This lowers gas fees and raises throughput." },
             { icon: Lock, title: "Security", desc: "ZK-STARKs (the variant used by Starknet) rely on hash functions, and no known quantum attack breaks them." },
           ].map(({ icon: Icon, title, desc }) => (
-            <div key={title} className="bento-cell p-5 space-y-3">
-              <div className="h-9 w-9 rounded-lg bg-primary/10 flex items-center justify-center">
-                <Icon className="h-4 w-4 text-primary" />
+            <div key={title} className="surface p-5 space-y-3">
+              <div className="h-9 w-9 rounded-lg bg-primary flex items-center justify-center">
+                <Icon className="h-4 w-4 text-white" />
               </div>
               <h4 className="font-semibold text-base">{title}</h4>
               <p className="text-base text-muted-foreground leading-relaxed">{desc}</p>
@@ -68,8 +67,8 @@ export default function ZeroKnowledgePage() {
         </div>
       </div>
 
-      <div className="bento-cell p-6 space-y-3">
-        <h3 className="font-semibold">ZK Proofs on Medialane</h3>
+      <div className="surface p-6 space-y-3">
+        <h3 className="font-display font-semibold">ZK Proofs on Medialane</h3>
         <p className="text-base text-muted-foreground leading-relaxed">
           Every transaction on Medialane (minting an NFT, transferring ownership, executing a marketplace sale)
           is included in a batch that Starknet proves to Ethereum with a ZK-STARK. This means IP records
@@ -78,7 +77,7 @@ export default function ZeroKnowledgePage() {
         <p className="text-base text-muted-foreground leading-relaxed">
           The same selective-disclosure property extends beyond transaction validity, to what a
           creator chooses to keep confidential about their own economics. See{" "}
-          <Link href="/learn/privacy" className="text-primary hover:underline">Privacy on Medialane</Link>.
+          <Link href="/learn/privacy" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Privacy on Medialane</Link>.
         </p>
       </div>
 

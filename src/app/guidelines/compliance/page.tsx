@@ -24,8 +24,8 @@ export default function CompliancePage() {
   return (
     <div className="space-y-10">
       <div className="space-y-2">
-        <h2 className="text-2xl font-bold">Compliance</h2>
-        <p className="text-muted-foreground text-lg leading-relaxed">
+        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Compliance</h1>
+        <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl">
           Medialane operates at the intersection of blockchain technology, intellectual
           property law, and global financial regulation. These guidelines outline our
           approach to compliance and what it means for users of the platform.
@@ -64,7 +64,7 @@ export default function CompliancePage() {
                 desc: "Medialane implements DMCA takedown procedures for its platform interface. Report infringing content to dmca@medialane.io.",
               },
             ].map(({ title, desc }) => (
-              <div key={title} className="bento-cell px-4 py-3 space-y-1">
+              <div key={title} className="surface px-4 py-3 space-y-1">
                 <p className="text-base font-semibold text-foreground">{title}</p>
                 <p className="text-base text-muted-foreground">{desc}</p>
               </div>
@@ -137,7 +137,7 @@ export default function CompliancePage() {
             public and permanent on Starknet. Your wallet's private key never leaves your
             device; sealed behind your device passkey, it is never transmitted to us or
             any third party. See our{" "}
-            <Link href="/guidelines/privacy" className="text-primary hover:underline">Privacy Policy</Link>{" "}
+            <Link href="/guidelines/privacy" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Privacy Policy</Link>{" "}
             for full details.
           </p>
         </Section>
@@ -159,12 +159,12 @@ export default function CompliancePage() {
         <Section title="Contact">
           <p>
             Compliance inquiries and regulatory correspondence:{" "}
-            <a href="mailto:compliance@medialane.io" className="text-primary hover:underline">compliance@medialane.io</a>{" "}
+            <a href="mailto:compliance@medialane.io" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">compliance@medialane.io</a>{" "}
             or{" "}
-            <a href="mailto:dao@medialane.org" className="text-primary hover:underline">dao@medialane.org</a>.
+            <a href="mailto:dao@medialane.org" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">dao@medialane.org</a>.
             <br />
             DMCA / copyright notices:{" "}
-            <a href="mailto:dmca@medialane.io" className="text-primary hover:underline">dmca@medialane.io</a>.
+            <a href="mailto:dmca@medialane.io" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">dmca@medialane.io</a>.
           </p>
         </Section>
       </div>
