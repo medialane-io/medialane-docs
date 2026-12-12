@@ -168,66 +168,6 @@ const SECTIONS = [
   },
 ];
 
-const TOPIC_GROUPS = [
-  {
-    heading: "Learn",
-    color: "text-brand-orange",
-    links: [
-      { href: "/learn/programmable-ip", label: "Programmable IP" },
-      { href: "/learn/programmable-licensing", label: "Licensing" },
-      { href: "/learn/remix", label: "Remix" },
-      { href: "/learn/tokenization", label: "Tokenization" },
-      { href: "/learn/nft", label: "NFTs" },
-      { href: "/learn/marketplace", label: "Marketplace" },
-      { href: "/learn/agent-payments", label: "AI Agent Payments" },
-      { href: "/learn/services", label: "Services" },
-      { href: "/learn/identity", label: "Identity" },
-      { href: "/learn/protect-your-ip", label: "Protecting IP" },
-      { href: "/learn/web3", label: "Web3 & Blockchain" },
-      { href: "/learn/zero-knowledge", label: "Zero-Knowledge" },
-      { href: "/learn/privacy", label: "Privacy" },
-    ],
-  },
-  {
-    heading: "Launchpad & Services",
-    color: "text-brand-purple",
-    links: [
-      { href: "/learn/creator-launchpad", label: "Creator Launchpad" },
-      { href: "/learn/collection-drop", label: "NFT Drops" },
-      { href: "/learn/ip-collection-1155", label: "Limited Edition NFTs" },
-      { href: "/learn/pop-protocol", label: "POP Protocol" },
-      { href: "/learn/integrity-web", label: "Integrity Web" },
-    ],
-  },
-  {
-    heading: "Build",
-    color: "text-brand-rose",
-    links: [
-      { href: "/dev/protocol", label: "Protocol" },
-      { href: "/dev/sdk", label: "SDK" },
-      { href: "/dev/api", label: "API Reference" },
-      { href: "/dev/contracts", label: "Smart Contracts" },
-      { href: "/dev/architecture", label: "Architecture" },
-      { href: "/dev/agents", label: "AI Agents" },
-      { href: "/dev/developers", label: "Developers" },
-      { href: "/dev/fees", label: "Fees" },
-      { href: "/dev/security", label: "Security" },
-    ],
-  },
-  {
-    heading: "Govern & Policies",
-    color: "text-brand-blue",
-    links: [
-      { href: "/dao", label: "DAO" },
-      { href: "/dev/governance", label: "Governance" },
-      { href: "/guidelines/compliance", label: "Compliance" },
-      { href: "/guidelines/community", label: "Community" },
-      { href: "/guidelines/user-guidelines", label: "User Guidelines" },
-      { href: "/guidelines", label: "All Guidelines" },
-    ],
-  },
-];
-
 const H2 = "font-display text-[1.7rem] font-semibold leading-[1.12] sm:text-[2rem] lg:text-[2.5rem]";
 const LEAD = "text-[1.0625rem] leading-relaxed text-muted-foreground";
 const BTN = "inline-flex items-center gap-2 rounded-full px-6 py-3 text-base font-medium";
@@ -362,25 +302,6 @@ export function HomePage() {
           ))}
         </div>
 
-        <div className="space-y-6 pt-6">
-          <h3 className="font-display text-xl font-semibold">Browse by topic</h3>
-          <div className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
-            {TOPIC_GROUPS.map(({ heading, links }) => (
-              <div key={heading} className="space-y-3">
-                <p className="text-sm font-semibold text-foreground">{heading}</p>
-                <ul className="space-y-2">
-                  {links.map(({ href, label }) => (
-                    <li key={href}>
-                      <Link href={href} className="text-[0.9375rem] text-muted-foreground">
-                        {label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
       </section>
 
     </PageContainer>
