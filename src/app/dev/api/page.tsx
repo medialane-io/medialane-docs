@@ -612,7 +612,7 @@ export default function ApiReferencePage() {
         params={[
           { name: "contract", type: "string", required: true, desc: "NFT contract address" },
           { name: "tokenId", type: "string", required: true, desc: "Token ID" },
-          { name: "wait", type: "boolean", desc: "If true, blocks up to 3s to resolve missing metadata" },
+          { name: "wait", type: "boolean", desc: "If true, waits up to 6s to resolve missing metadata" },
         ]}
         curl={`curl "${BASE}/v1/tokens/0x05e7.../42?wait=true" \\
   -H "x-api-key: ${KEY}"`}
