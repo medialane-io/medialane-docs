@@ -12,7 +12,7 @@ import { CANONICAL } from "./canonical";
 export const NAV_COMMANDS: NavCommandGroup[] = [
   {
     items: [
-      { id: "start", label: "Start", icon: Zap,        href: "/",     keywords: ["home", "frontpage", "main"] },
+      { id: "start", label: "Start", icon: Zap,        iconSrc: "/icon.png", href: "/",     keywords: ["home", "frontpage", "main"] },
       { id: "about", label: "About", icon: Info,       href: "/about", keywords: ["medialane", "platform"] },
       { id: "apps",  label: "Apps",  icon: LayoutGrid, href: "/apps",  keywords: ["dapp", "io", "portal"] },
     ],
