@@ -973,24 +973,6 @@ export default function ApiReferencePage() {
       />
 
       <Endpoint
-        method="GET"
-        path="/v1/metadata/resolve"
-        description="Resolve and return the metadata JSON for an IPFS URI or on-chain token."
-        params={[
-          { name: "uri", type: "string", required: true, desc: "ipfs:// URI or https:// URL" },
-        ]}
-        curl={`curl "${BASE}/v1/metadata/resolve?uri=ipfs%3A%2F%2FQmXyz..." \\
-  -H "x-api-key: ${KEY}"`}
-        response={`{
-  "data": {
-    "name": "My work",
-    "description": "...",
-    "image": "ipfs://bafkrei..."
-  }
-}`}
-      />
-
-      <Endpoint
         method="POST"
         path="/v1/metadata/upload-directory"
         description="Pin several JSON files as one IPFS directory, e.g. a drop's token metadata."
