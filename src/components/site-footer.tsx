@@ -11,12 +11,41 @@ const navLinks = (ids: string[]): SiteFooterLink[] =>
     return link;
   });
 
-/** The docs menus, taken from its command menu. */
+/** Every page of the command menu, in its order; the logo links to Start. */
 const DOCS_FOOTER_LINK_GROUPS: SiteFooterLinkGroup[] = [
-  { title: "Learn", links: navLinks(["learn-index", "learn-nft", "learn-programmable-ip", "learn-tokenization", "learn-creator-launchpad", "learn-marketplace"]) },
-  { title: "Developers", links: navLinks(["docs-index", "docs-architecture", "docs-contracts", "docs-sdk", "docs-api", "docs-agents"]) },
+  {
+    title: "Learn",
+    links: navLinks([
+      "learn-index", "learn-nft", "learn-blockchain", "learn-web3", "learn-zero-knowledge", "learn-privacy",
+      "learn-programmable-ip", "learn-programmable-licensing", "learn-protect-your-ip", "learn-tokenization",
+      "learn-identity", "learn-media-wallet", "learn-funding-your-account", "learn-integrity-web",
+    ]),
+  },
+  {
+    title: "Launchpad & services",
+    links: navLinks([
+      "learn-creator-launchpad", "learn-collection-drop", "learn-ip-collection-1155", "learn-remix", "learn-creator-coin",
+      "learn-pop-protocol", "learn-ip-tickets", "learn-ip-club", "learn-marketplace", "learn-rewards",
+      "learn-services", "learn-data-tokenization", "learn-ip-ticketing", "learn-certificate-emission", "learn-ip-sponsorship",
+      "learn-agent-payments",
+    ]),
+  },
+  {
+    title: "Developers",
+    links: navLinks([
+      "docs-index", "docs-architecture", "docs-protocol", "docs-contracts", "docs-sdk", "docs-api",
+      "docs-agents", "docs-developers", "docs-fees", "docs-security", "docs-governance",
+    ]),
+  },
   { title: "DAO", links: navLinks(["dao-about", "dao-constitution", "dao-governance", "dao-token", "dao-airdrop"]) },
-  { title: "Guidelines", links: navLinks(["guidelines-community", "guidelines-user-guidelines", "guidelines-compliance", "support", "links", "knowledge-index"]) },
+  {
+    title: "Guidelines",
+    links: navLinks([
+      "guidelines-index", "guidelines-community", "guidelines-user-guidelines", "guidelines-terms",
+      "guidelines-privacy", "guidelines-compliance", "guidelines-campaign-terms",
+    ]),
+  },
+  { title: "Medialane", links: navLinks(["about", "apps", "support", "contact", "links", "knowledge-index"]) },
 ];
 
 const DOCS_FOOTER_BOTTOM_LINKS: SiteFooterLink[] = [

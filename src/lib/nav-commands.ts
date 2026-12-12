@@ -5,7 +5,7 @@ import {
   Image, Globe, Lock, Code2, Coins, Rocket, Store, Award, Package, Trophy,
   Layers, GitBranch, Shield, FileText, Ticket, Handshake,
   Users, User, Eye, Scale, Scroll, Vote, Network, Bot,
-  Terminal, Landmark, Megaphone, KeyRound,
+  Terminal, Landmark, Megaphone, KeyRound, Wallet, Mail,
 } from "lucide-react";
 import { CANONICAL } from "./canonical";
 
@@ -46,6 +46,7 @@ export const NAV_COMMANDS: NavCommandGroup[] = [
       { id: "learn-programmable-licensing",  label: "Programmable Licensing",  icon: FileText,   href: "/learn/programmable-licensing",   keywords: ["license", "cc", "license type"] },
       { id: "learn-services",                label: "Services",                icon: Layers,     href: "/learn/services",                 keywords: ["service id", "registry", "capabilities"] },
       { id: "learn-identity",                label: "Identity",                icon: User,       href: "/learn/identity",                 keywords: ["account", "wallet", "profile"] },
+      { id: "learn-funding-your-account",    label: "Funding an Account",      icon: Wallet,     href: "/learn/funding-your-account",     keywords: ["fund", "deposit", "buy", "on-ramp", "usdc"] },
       { id: "learn-media-wallet",             label: "Media Wallet",            icon: KeyRound,   href: "/learn/media-wallet",             keywords: ["wallet", "self-custody", "passkey", "account", "non-custodial", "seedless"] },
       { id: "learn-integrity-web",           label: "Integrity Web",           icon: Shield,     href: "/learn/integrity-web",            keywords: ["axioms", "integrity", "philosophy"] },
       { id: "learn-web3",                    label: "Web3",                    icon: Globe,      href: "/learn/web3",                     keywords: ["web3", "decentralized", "intro"] },
@@ -70,6 +71,7 @@ export const NAV_COMMANDS: NavCommandGroup[] = [
   {
     heading: "Guidelines",
     items: [
+      { id: "guidelines-index",           label: "Guidelines overview", icon: FileCheck, href: "/guidelines",              keywords: ["guidelines", "policies", "rules"] },
       { id: "guidelines-community",       label: "Community",       icon: Users,    href: "/guidelines/community",       keywords: ["conduct", "respect"] },
       { id: "guidelines-user-guidelines", label: "User Guidelines", icon: User,     href: "/guidelines/user-guidelines", keywords: ["usage", "rules"] },
       { id: "guidelines-terms",           label: "Terms of Use",    icon: FileText, href: "/guidelines/terms",           keywords: ["tos", "legal"] },
@@ -92,6 +94,7 @@ export const NAV_COMMANDS: NavCommandGroup[] = [
     heading: "Resources",
     items: [
       { id: "support",         label: "Support",         icon: LifeBuoy, href: "/support", keywords: ["help", "contact"] },
+      { id: "contact",         label: "Contact",         icon: Mail,     href: "/contact", keywords: ["email", "message", "team"] },
       { id: "links",           label: "Links",           icon: Link2,    href: "/links",   keywords: ["external", "urls"] },
       { id: "knowledge-index", label: "Knowledge Index", icon: Search,   href: "/search",  keywords: ["search", "index", "all pages"] },
     ],
