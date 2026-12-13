@@ -48,13 +48,8 @@ const DOCS_FOOTER_LINK_GROUPS: SiteFooterLinkGroup[] = [
   { title: "Medialane", links: navLinks(["about", "apps", "support", "contact", "links", "knowledge-index"]) },
 ];
 
-const DOCS_FOOTER_BOTTOM_LINKS: SiteFooterLink[] = [
-  { label: "Terms", href: "/guidelines/terms" },
-  { label: "Privacy", href: "/guidelines/privacy" },
-];
-
 export function SiteFooter() {
   return (
-    <MedialaneSiteFooter linkGroups={DOCS_FOOTER_LINK_GROUPS} bottomLinks={DOCS_FOOTER_BOTTOM_LINKS} />
+    <MedialaneSiteFooter linkGroups={DOCS_FOOTER_LINK_GROUPS} />
   );
 }
