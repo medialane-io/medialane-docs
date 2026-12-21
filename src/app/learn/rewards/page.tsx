@@ -31,7 +31,7 @@ const EARN_GROUPS = [
   },
   {
     title: "Engage",
-    items: ["Comment on-chain", "Join or start a club", "Open or secure a sponsorship"],
+    items: ["Comment on-chain"],
   },
 ];
 
