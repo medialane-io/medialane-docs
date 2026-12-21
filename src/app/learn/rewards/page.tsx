@@ -43,7 +43,7 @@ export default function LearnRewardsPage() {
         <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl">
           Every real interaction with Medialane earns XP. Total XP sets the level and decides
           each share of the Creator&apos;s Fund each time it distributes. Scores are
-          recalculated weekly.
+          recalculated monthly.
         </p>
       </div>
 

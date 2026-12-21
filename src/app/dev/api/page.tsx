@@ -2497,7 +2497,7 @@ const resumeSource = new EventSource(url, {
 
       <DocH2 id="rewards" border>Rewards</DocH2>
       <p className="text-base text-muted-foreground mb-6">
-        The 50-level XP system. XP is read from Medialane contracts on-chain (mints, collections, launches, sales, offers, claims, comments, coins) under public rules: each action&apos;s XP and daily cap are served by <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">/v1/rewards/config</code>, so anyone can recount it. Reads need only an API key. Scores are recalculated weekly, not live per request.
+        The 50-level XP system. XP is read from Medialane contracts on-chain (mints, collections, launches, sales, offers, claims, comments, coins) under public rules: each action&apos;s XP and daily cap are served by <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">/v1/rewards/config</code>, so anyone can recount it. Reads need only an API key. Scores are recalculated once a month, not live per request.
       </p>
 
       <Endpoint
