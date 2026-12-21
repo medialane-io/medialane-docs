@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 const EARN_GROUPS = [
   {
     title: "Create",
-    items: ["Complete a profile", "Create an NFT", "Create an NFT Collection", "Launch an NFT Drop or POP", "Remix an NFT", "Launch a coin"],
+    items: ["Create an NFT", "Create an NFT Collection", "Launch an NFT Drop or POP", "Launch a coin"],
   },
   {
     title: "Collect & trade",
@@ -41,16 +41,16 @@ export default function LearnRewardsPage() {
       <div className="space-y-2">
         <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Rewards</h1>
         <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl">
-          Every real interaction with Medialane earns XP. Total XP sets the level, unlocks
-          badges, and decides each share of the Creator&apos;s Fund each time it distributes.
-          Scores and badges are recalculated weekly.
+          Every real interaction with Medialane earns XP. Total XP sets the level and decides
+          each share of the Creator&apos;s Fund each time it distributes. Scores are
+          recalculated weekly.
         </p>
       </div>
 
       <div className="space-y-8">
         <Section title="What Earns XP">
           <p>
-            XP is computed from real on-chain activity, verified automatically. There is no
+            XP is read from Medialane contracts on-chain, so anyone can recount it. There is no
             separate tier to unlock: creating an account is enough to be included, and every
             action below adds to the same running total.
           </p>
@@ -64,11 +64,10 @@ export default function LearnRewardsPage() {
           </div>
         </Section>
 
-        <Section title="Levels & Badges">
+        <Section title="Levels">
           <p>
-            XP moves an account through a 50-level ladder, each level named, with its own badge color.
-            Separately, badges mark specific milestones (a first mint, a first sale) and stay with
-            the profile once earned. Current level, progress, and badges are shown on{" "}
+            XP moves an account through a 50-level ladder, each level named, with its own color.
+            Current level and progress are shown on{" "}
             <a href="https://medialane.io/rewards" target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">
               medialane.io/rewards
             </a>.
@@ -94,9 +93,9 @@ export default function LearnRewardsPage() {
 
         <Section title="For Developers">
           <p>
-            The Rewards API exposes score, level, badges, and XP breakdown for any address, plus a
-            paginated leaderboard and per-address event history. Weights and levels are DAO-adjustable
-            and computed off-chain from on-chain activity. See{" "}
+            The Rewards API exposes score, level, and XP breakdown for any address, plus a
+            paginated leaderboard and the public rules: each action&apos;s XP and daily cap, and the
+            levels. See{" "}
             <Link href="/dev/api#rewards" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">API Reference: Rewards</Link>.
           </p>
         </Section>
