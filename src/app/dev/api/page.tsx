@@ -2497,13 +2497,13 @@ const resumeSource = new EventSource(url, {
 
       <DocH2 id="rewards" border>Rewards</DocH2>
       <p className="text-base text-muted-foreground mb-6">
-        The 50-level DAO-managed XP and badge system. Scores are computed off-chain from on-chain activity (mints, sales, comments, remixes). All weights live in DAO-adjustable tables. Reads need only an API key; scores are computed by the platform on a schedule. Scores and badges are recalculated weekly, not live per request.
+        The 50-level XP system. XP is read from Medialane contracts on-chain (mints, collections, launches, sales, offers, claims, comments, coins) under public rules: each action&apos;s XP and daily cap are served by <code className="font-mono text-xs bg-muted px-1.5 py-0.5 rounded">/v1/rewards/config</code>, so anyone can recount it. Reads need only an API key. Scores are recalculated once a month, not live per request.
       </p>
 
       <Endpoint
         method="GET"
         path="/v1/rewards/:address"
-        description="Score, level, progress, badges, and XP breakdown for one address. Returns a zeroed Starter state for addresses not yet in the system."
+        description="Score, level, progress, and XP breakdown for one address. Returns a zeroed Starter state for addresses not yet in the system."
         params={[
           { name: "address", type: "string", required: true, desc: "Wallet address" },
         ]}
@@ -2521,9 +2521,6 @@ const resumeSource = new EventSource(url, {
     "nextLevel": { "level": 8, "name": "Architect", "xpRequired": 1500 },
     "progressPct": 62,
     "breakdown": { "mint": 400, "sale": 600, "comment": 240 },
-    "badges": [
-      { "key": "first_mint", "name": "First Mint", "description": "...", "icon": "Sparkles", "color": "#f59e0b", "category": "milestone" }
-    ],
     "computedAt": "2026-05-27T12:00:00Z"
   }
 }`}
@@ -2558,38 +2555,11 @@ const resumeSource = new EventSource(url, {
 
       <Endpoint
         method="GET"
-        path="/v1/rewards/:address/events"
-        description="Point-event history for one address: each scored action with its base XP, multiplier, and final XP."
-        params={[
-          { name: "address", type: "string", required: true, desc: "Wallet address" },
-          { name: "page", type: "number", required: false, desc: "Page number (default 1)" },
-          { name: "limit", type: "number", required: false, desc: "Page size, max 100 (default 20)" },
-        ]}
-        curl={`curl "${BASE}/v1/rewards/0x0591.../events" \\
-  -H "x-api-key: ${KEY}"`}
-        response={`{
-  "data": [
-    {
-      "id": "pe_...",
-      "actionType": "sale",
-      "xp": 100,
-      "multiplier": 1.5,
-      "finalXp": 150,
-      "txHash": "0x04f7a1...",
-      "createdAt": "2026-05-26T09:00:00Z"
-    }
-  ],
-  "meta": { "page": 1, "limit": 20, "total": 42 }
-}`}
-      />
-
-      <Endpoint
-        method="GET"
         path="/v1/rewards/config"
-        description="Reward levels, actions and badges."
+        description="Reward levels and actions."
         curl={`curl "${BASE}/v1/rewards/config" \\
   -H "x-api-key: ${KEY}"`}
-        response={`{ "data": { "levels": [], "actions": [], "badges": [] } }`}
+        response={`{ "data": { "levels": [], "actions": [] } }`}
       />
 
       <Endpoint
