@@ -107,7 +107,7 @@ export default function LearnWeb3Page() {
             Starknet natively supports account abstraction, a model where wallets are
             smart contracts themselves. Medialane&apos;s wallet is
             exactly this: a smart-contract account with a single passkey-sealed owner key.
-            The standalone MediaWallet app deploys and operates it permissionlessly, funded
+            The standalone Media Wallet app deploys and operates it permissionlessly, funded
             by the user, and operates independently of any Medialane-run service, which gives first-principles self-custody. On medialane.io every transaction is gas-sponsored, so the wallet needs no STRK or ETH, on top of the same account model.
           </p>
           <p>
