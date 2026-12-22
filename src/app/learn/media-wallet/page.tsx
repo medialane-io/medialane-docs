@@ -1,25 +1,48 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Fingerprint, KeyRound, Lock, Smartphone, UserCheck } from "lucide-react";
+import { Fingerprint, Gem, KeyRound, LayoutDashboard, LifeBuoy, Lock, Smartphone, UserCheck, Wallet, Zap } from "lucide-react";
+import type { ElementType, ReactNode } from "react";
 import { Section } from "@/components/docs";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/learn/media-wallet" },
   title: "Media Wallet | Learn",
-  description: "Media Wallet: Medialane's self-custody account contract on Starknet, passkey-based keys, no seed phrase, live on mainnet.",
+  description: "Media Wallet: Medialane's self-custody wallet on Starknet. Passkey-based keys, no seed phrase, sponsored minting and trading, devices and recovery.",
   openGraph: {
     images: ["/opengraph-image.png"],
     title: "Media Wallet | Learn | Medialane",
-    description: "Media Wallet: Medialane's self-custody account contract on Starknet, passkey-based keys, no seed phrase, live on mainnet.",
+    description: "Media Wallet: Medialane's self-custody wallet on Starknet. Passkey-based keys, no seed phrase, sponsored minting and trading, devices and recovery.",
     url: "https://docs.medialane.io/learn/media-wallet",
   },
   twitter: {
     card: "summary_large_image",
     images: ["/opengraph-image.png"],
     title: "Media Wallet | Learn | Medialane",
-    description: "Media Wallet: Medialane's self-custody account contract on Starknet, passkey-based keys, no seed phrase, live on mainnet.",
+    description: "Media Wallet: Medialane's self-custody wallet on Starknet. Passkey-based keys, no seed phrase, sponsored minting and trading, devices and recovery.",
   },
 };
+
+const FEATURES = [
+  { label: "Self-custody", icon: KeyRound, def: "The key that controls the wallet is kept on the owner's device, sealed by a passkey." },
+  { label: "Passkey approval", icon: Fingerprint, def: "A face, a fingerprint or the screen lock approves each action. There is no seed phrase." },
+  { label: "Sponsored transactions", icon: Zap, def: "Medialane covers the network fees for minting and trading." },
+  { label: "Digital assets", icon: Gem, def: "Art, music, tickets, memberships, certificates and coins are kept together." },
+  { label: "Devices", icon: Smartphone, def: "Each device signs with its own key. If one is lost, the others keep access." },
+  { label: "Recovery", icon: LifeBuoy, def: "A recovery key or a guardian restores the wallet on a new device." },
+];
+
+const WALLET_ACTIONS = [
+  { label: "Send", def: "Sends STRK, ETH, USDC or WBTC to another address. The estimated network fee is shown before the transfer is confirmed." },
+  { label: "Receive", def: "Shows the account address and the ways to add funds." },
+  { label: "Launch", def: "Opens the Creator Launchpad." },
+  { label: "Activity", def: "Lists the account's transactions." },
+];
+
+const APPS = [
+  { label: "medialane.io", icon: Smartphone, def: "The built-in wallet creates and manages accounts under this contract for anyone signing up there." },
+  { label: "Medialane Portal", icon: LayoutDashboard, def: "The account behind the portal's services and API keys is a Media Wallet, with the same devices and recovery settings." },
+  { label: "Media Wallet app", icon: Wallet, def: "The standalone app deploys and operates the same account contract. The account pays its own network fees." },
+];
 
 const KEY_STEPS = [
   {
@@ -48,20 +71,69 @@ const KEY_STEPS = [
   },
 ];
 
+function IconCard({ icon: Icon, label, children }: { icon: ElementType; label: string; children: ReactNode }) {
+  return (
+    <div className="surface flex items-start gap-3 p-5">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-blue">
+        <Icon className="h-5 w-5 text-white" />
+      </div>
+      <div className="space-y-1">
+        <p className="font-semibold text-foreground">{label}</p>
+        <p className="text-base leading-relaxed text-muted-foreground">{children}</p>
+      </div>
+    </div>
+  );
+}
+
 export default function LearnMediaWalletPage() {
   return (
     <div className="space-y-10">
 
-      <div className="space-y-2">
-        <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Media Wallet</h1>
-        <p className="text-muted-foreground text-lg leading-relaxed max-w-3xl">
+      <div className="flex flex-col gap-6 rounded-3xl bg-brand-navy p-6 text-white sm:flex-row sm:items-center sm:p-8">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/media-wallet-icon.svg" alt="" width={128} height={128} className="h-28 w-28 shrink-0 sm:h-32 sm:w-32" />
+        <div className="space-y-2">
+          <h1 className="font-display text-4xl font-semibold leading-[1.08] sm:text-5xl">Media Wallet</h1>
+          <p className="text-lg leading-relaxed text-white/80">
           Media Wallet is Medialane&apos;s self-custody account standard: an audited
           account contract deployed on Starknet mainnet, paired with a passkey-based
           key model. The owner key is created on the owner&apos;s own device and stays there.
         </p>
+        </div>
       </div>
 
       <div className="space-y-8">
+
+        <Section title="What It Does">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {FEATURES.map(({ label, icon, def }) => (
+              <IconCard key={label} icon={icon} label={label}>{def}</IconCard>
+            ))}
+          </div>
+        </Section>
+
+        <Section title="Using the Wallet">
+          <p>
+            On medialane.io and the portal, the Media Wallet icon at the top right of every
+            page opens the wallet once signed in. It shows the balance, the coins and the assets the account
+            holds, with four actions:
+          </p>
+          <dl className="surface divide-y divide-border px-5">
+            {WALLET_ACTIONS.map(({ label, def }) => (
+              <div key={label} className="grid gap-1 py-4 sm:grid-cols-[8rem_1fr]">
+                <dt className="font-semibold text-foreground">{label}</dt>
+                <dd className="text-base leading-relaxed text-muted-foreground">{def}</dd>
+              </div>
+            ))}
+          </dl>
+          <p>
+            A new account starts empty.{" "}
+            <Link href="/learn/funding-your-account" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Funding an Account</Link>
+            {" "}covers cards, exchanges and transfers from other networks. Settings → Wallet
+            shows the full address, Settings → Devices the devices that can sign, and
+            Settings → Recovery the ways back in.
+          </p>
+        </Section>
 
         <Section title="The Account Contract">
           <p>
@@ -131,18 +203,16 @@ export default function LearnMediaWalletPage() {
         </Section>
 
         <Section title="Where It Is Used Today">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="surface bg-muted p-5 space-y-3">
-              <div className="flex items-center gap-2">
-                <Smartphone className="h-5 w-5 text-brand-rose" />
-                <p className="font-bold text-foreground">medialane.io</p>
-              </div>
-              <p className="text-base text-muted-foreground leading-relaxed">
-                medialane.io&apos;s built-in wallet creates and manages accounts under this
-                contract for anyone signing up there.
-              </p>
-            </div>
+          <div className="grid gap-4">
+            {APPS.map(({ label, icon, def }) => (
+              <IconCard key={label} icon={icon} label={label}>{def}</IconCard>
+            ))}
           </div>
+          <p>
+            Passkeys and keys are kept per app and browser. When an account signs in where its
+            key is not present yet, that browser is approved from a device that already holds
+            one, or the key is restored with a recovery key.
+          </p>
         </Section>
 
         <Section title="Learn More">
