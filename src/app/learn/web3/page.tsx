@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Section } from "@/components/docs";
 
 export const metadata: Metadata = {
@@ -108,12 +109,15 @@ export default function LearnWeb3Page() {
             smart contracts themselves. Medialane&apos;s wallet is
             exactly this: a smart-contract account with a single passkey-sealed owner key.
             The standalone Media Wallet app deploys and operates it permissionlessly, funded
-            by the user, and operates independently of any Medialane-run service, which gives first-principles self-custody. On medialane.io every transaction is gas-sponsored, so the wallet needs no STRK or ETH, on top of the same account model.
+            by the user, and operates independently of any Medialane-run service, which gives first-principles self-custody. On medialane.io minting and trading are gas-sponsored, so they need no STRK or ETH, on top of the same account model.
           </p>
           <p>
             Every action (minting, listing, buying) is signed directly by the
-            device passkey, no separate password or PIN. Nothing is delegated to a third
-            party: the device is the only place the key ever exists.
+            device passkey, no separate password or PIN. The owner key is kept
+            on the device. New wallets also have a guardian: a backup key kept by the service,
+            which co-signs transactions and can restore access if the device is lost.{" "}
+            <Link href="/learn/media-wallet" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Media Wallet</Link>
+            {" "}explains both.
           </p>
         </Section>
       </div>
