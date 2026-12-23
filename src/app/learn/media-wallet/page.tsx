@@ -28,7 +28,7 @@ const FEATURES = [
   { label: "Sponsored transactions", icon: Zap, def: "Medialane covers the network fees for minting and trading." },
   { label: "Digital assets", icon: Gem, def: "Art, music, tickets, memberships, certificates and coins are kept together." },
   { label: "Devices", icon: Smartphone, def: "Each device signs with its own key. If one is lost, the others keep access." },
-  { label: "Recovery", icon: LifeBuoy, def: "A recovery key or a guardian restores the wallet on a new device." },
+  { label: "Recovery", icon: LifeBuoy, def: "A recovery key, or recovery by email when it is on, restores the wallet on a new device." },
 ];
 
 const WALLET_ACTIONS = [
