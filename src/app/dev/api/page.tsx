@@ -296,6 +296,7 @@ export default function ApiReferencePage() {
         path="/v1/intents/mint"
         description="Mint an NFT into an existing Medialane collection."
         params={[
+          { name: "service", type: "string", desc: 'The service the collection belongs to, e.g. "mip-erc721". Omitted = looked up from the collection' },
           { name: "owner", type: "string", required: true, desc: "Collection owner address" },
           { name: "collectionId", type: "string", required: true, desc: "Hex or decimal collection ID" },
           { name: "recipient", type: "string", required: true, desc: "Recipient address" },
@@ -426,10 +427,10 @@ export default function ApiReferencePage() {
         description="Deploy a fixed-supply coin (full supply minted to the Factory until launch)."
         params={[
           { name: "owner", type: "string", required: true, desc: "Owner of the new coin; the only address allowed to launch it" },
-          { name: "name", type: "string", required: true, desc: "Coin name" },
-          { name: "symbol", type: "string", required: true, desc: "Coin symbol" },
+          { name: "name", type: "string", required: true, desc: "Coin name, up to 31 characters, no accents or emoji" },
+          { name: "symbol", type: "string", required: true, desc: "Coin symbol, up to 31 characters, no accents or emoji" },
           { name: "initialSupply", type: "string", required: true, desc: "Full fixed supply, raw units (18 decimals)" },
-          { name: "salt", type: "string", desc: "Deterministic deploy salt. Omitted = timestamp-derived" },
+          { name: "salt", type: "string", desc: "Deterministic deploy salt. Omitted = chosen for you" },
         ]}
         curl={`curl -X POST "${BASE}/v1/intents/create-coin" \\
   -H "x-api-key: ${KEY}" \\
@@ -446,6 +447,7 @@ export default function ApiReferencePage() {
           { name: "owner", type: "string", required: true, desc: "Wallet that must own the coin" },
           { name: "creatorCoin", type: "string", required: true, desc: "The deployed CreatorCoin contract, from create-coin's receipt" },
           { name: "quoteToken", type: "string", required: true, desc: "Quote token (e.g. STRK). Must not itself be a coin launched on Medialane" },
+          { name: "price", type: "number", required: true, desc: "Starting price of one coin, in whole units of the quote token" },
           { name: "initialHolders", type: "string[]", desc: "Team-allocation recipients (≤10% of supply, summed)" },
           { name: "initialHoldersAmounts", type: "string[]", desc: "Raw amounts, paired with initialHolders" },
           { name: "transferRestrictionDelay", type: "number", desc: "Anti-snipe window, seconds. Omitted = none" },
@@ -455,7 +457,7 @@ export default function ApiReferencePage() {
         curl={`curl -X POST "${BASE}/v1/intents/launch-coin" \\
   -H "x-api-key: ${KEY}" \\
   -H "Content-Type: application/json" \\
-  -d '{ "owner": "0x0591...", "creatorCoin": "0x04c1...", "quoteToken": "0x04718..." }'`}
+  -d '{ "owner": "0x0591...", "creatorCoin": "0x04c1...", "quoteToken": "0x04718...", "price": 0.01 }'`}
         response={`{ "id": "clm_launch123", "requiresSignature": false, "calls": [...] }`}
       />
 
@@ -765,8 +767,9 @@ export default function ApiReferencePage() {
         params={[
           { name: "nftContract", type: "string", required: true, desc: "NFT contract address" },
           { name: "tokenId", type: "string", required: true, desc: "Token ID" },
-          { name: "price", type: "string", required: true, desc: "Price in smallest denomination" },
-          { name: "currency", type: "string", required: true, desc: "USDC | USDT | ETH | STRK | WBTC" },
+          { name: "price", type: "string", required: true, desc: "Price in whole units of the currency, decimals allowed: \"0.5\" is 0.50 USDC" },
+          { name: "currency", type: "string", required: true, desc: "Token contract address of USDC, USDT, ETH, STRK or WBTC" },
+          { name: "endTime", type: "number", required: true, desc: "Unix seconds when the order expires" },
           { name: "offerer", type: "string", required: true, desc: "Seller Starknet address" },
         ]}
         curl={`curl -X POST "${BASE}/v1/intents/listing" \\
@@ -775,8 +778,9 @@ export default function ApiReferencePage() {
   -d '{
     "nftContract": "0x05e7...",
     "tokenId": "42",
-    "price": "500000",
-    "currency": "USDC",
+    "price": "0.5",
+    "currency": "0x033068f6539f8e6e6b131e6b2b814e6c34a5224bc66947c47dab9dfee93b35fb",
+    "endTime": 1830000000,
     "offerer": "0x0591..."
   }'`}
         response={`{
@@ -798,14 +802,15 @@ export default function ApiReferencePage() {
         params={[
           { name: "nftContract", type: "string", required: true, desc: "Target NFT contract" },
           { name: "tokenId", type: "string", required: true, desc: "Token ID" },
-          { name: "price", type: "string", required: true, desc: "Offer amount in smallest denomination" },
-          { name: "currency", type: "string", required: true, desc: "USDC | USDT | ETH | STRK | WBTC" },
+          { name: "price", type: "string", required: true, desc: "Offer amount in whole units of the currency, decimals allowed: \"0.4\" is 0.40 USDC" },
+          { name: "currency", type: "string", required: true, desc: "Token contract address of USDC, USDT, ETH, STRK or WBTC" },
+          { name: "endTime", type: "number", required: true, desc: "Unix seconds when the order expires" },
           { name: "offerer", type: "string", required: true, desc: "Buyer Starknet address" },
         ]}
         curl={`curl -X POST "${BASE}/v1/intents/offer" \\
   -H "x-api-key: ${KEY}" \\
   -H "Content-Type: application/json" \\
-  -d '{ "nftContract": "0x05e7...", "tokenId": "42", "price": "400000", "currency": "USDC", "offerer": "0x0482..." }'`}
+  -d '{ "nftContract": "0x05e7...", "tokenId": "42", "price": "0.4", "currency": "0x033068f6539f8e6e6b131e6b2b814e6c34a5224bc66947c47dab9dfee93b35fb", "endTime": 1830000000, "offerer": "0x0482..." }'`}
         response={`{ "id": "clm_def456", "requiresSignature": true, "typedData": { ... } }`}
       />
 
@@ -1779,22 +1784,21 @@ const resumeSource = new EventSource(url, {
       <Endpoint
         method="POST"
         path="/v1/intents/counter-offer"
-        description="Create a counter-offer intent. The seller proposes a new price for the NFT in response to a buyer's active bid. Currency is derived server-side from the original bid token, so omit the currency field. Requires a SIWS session JWT for authentication; the seller address must match the consideration.recipient of the original bid."
+        description="Create a counter-offer intent. The seller proposes a new price for the NFT in response to a buyer's active bid. Currency is derived server-side from the original bid token, so omit the currency field. The seller address must match the consideration.recipient of the original bid."
         params={[
           { name: "sellerAddress", type: "string", required: true, desc: "Seller's wallet address" },
           { name: "originalOrderHash", type: "string", required: true, desc: "Order hash of the original buyer bid" },
-          { name: "counterPrice", type: "string", required: true, desc: "Counter price as raw wei integer string" },
+          { name: "priceRaw", type: "string", required: true, desc: "Counter price in the token's smallest unit, as an integer string: \"750000\" is 0.75 USDC" },
           { name: "durationSeconds", type: "number", required: true, desc: "Validity duration in seconds (3600–2592000)" },
           { name: "message", type: "string", desc: "Optional seller message to the buyer" },
         ]}
         curl={`curl -X POST "${BASE}/v1/intents/counter-offer" \\
   -H "x-api-key: ${KEY}" \\
-  -H "Authorization: Bearer SIWS_SESSION_JWT" \\
   -H "Content-Type: application/json" \\
   -d '{
     "sellerAddress": "0x0591...",
     "originalOrderHash": "0x04f7a1...",
-    "counterPrice": "750000",
+    "priceRaw": "750000",
     "durationSeconds": 86400,
     "message": "Best I can do!"
   }'`}
