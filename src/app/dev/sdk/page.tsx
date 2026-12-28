@@ -76,22 +76,23 @@ const signer = {
       <h3 className="font-display text-lg font-semibold text-foreground mt-6 mb-3">Mint an asset into a collection</h3>
       <DocCodeBlock>{`import { executeIntent } from "@medialane/sdk/starknet"
 
-const { data: intent } = await client.api.createMintIntent({
+const intent = await client.createIntent("mint", {
+  service: "mip-erc721",
   owner: "0x0591...",       // collection owner
   collectionId: "42",
   recipient: "0x0592...",
   tokenUri: "ipfs://...",
 })
-const { txHash } = await executeIntent(provider, signer, client, intent)`}</DocCodeBlock>
+const { txHash } = await executeIntent(signer, client, intent)`}</DocCodeBlock>
 
       <h3 className="font-display text-lg font-semibold text-foreground mt-6 mb-3">Register a new collection</h3>
-      <DocCodeBlock>{`const { data: intent } = await client.api.createCollectionIntent({
+      <DocCodeBlock>{`const intent = await client.createIntent("create-collection", {
   owner: "0x0591...",
   name: "My Collection",
   symbol: "MYC",
   baseUri: "ipfs://...",
 })
-await executeIntent(provider, signer, client, intent)`}</DocCodeBlock>
+await executeIntent(signer, client, intent)`}</DocCodeBlock>
 
       <DocH2 id="marketplace" border>Marketplace (on-chain reads)</DocH2>
       <p className="text-muted-foreground text-base mb-3">
@@ -145,17 +146,17 @@ result.data.forEach((col) => {
       <DocCodeBlock>{`import { executeIntent } from "@medialane/sdk/starknet"
 
 // 1. Create the intent
-const { data: intent } = await client.api.createListingIntent({
+const intent = await client.createIntent("listing", {
   nftContract: "0x05e7...",
   tokenId: "42",
-  price: "500000",
-  currency: "USDC",
+  price: "0.5",             // 0.50 USDC
+  currency: "0x033068f6539f8e6e6b131e6b2b814e6c34a5224bc66947c47dab9dfee93b35fb", // USDC
   offerer: walletAddress,
   endTime: Math.floor(Date.now() / 1000) + 86400 * 30,
 })
 
 // 2. Sign (when intent.requiresSignature) and execute from the user's account
-const { txHash } = await executeIntent(provider, signer, client, intent)
+const { txHash } = await executeIntent(signer, client, intent)
 
 // Every create-intent response carries requiresSignature. Listings, offers and
 // cancels are true: executeIntent signs the typed data and submits it. Fulfil,
@@ -235,16 +236,13 @@ result.data.forEach((c) => {
 
       <DocH2 id="counter-offers" border>Counter-offers</DocH2>
       <DocCodeBlock>{`// Seller creates a counter-offer in response to a buyer's bid
-const intent = await client.api.createCounterOfferIntent(
-  {
-    sellerAddress: "0x0591...",
-    originalOrderHash: "0x04f7a1...",
-    counterPrice: "750000",       // raw wei
-    durationSeconds: 86400,       // 1 day
-    message: "Best I can do!",
-  },
-  siwsToken
-)
+const intent = await client.createIntent("counter-offer", {
+  sellerAddress: "0x0591...",
+  originalOrderHash: "0x04f7a1...",
+  priceRaw: "750000",           // smallest unit: 0.75 USDC
+  durationSeconds: 86400,       // 1 day
+  message: "Best I can do!",
+})
 
 // Buyer fetches counter-offers for their bid
 const counters = await client.api.getCounterOffers({
@@ -253,7 +251,7 @@ const counters = await client.api.getCounterOffers({
 console.log(counters.data[0].price)
 
 // Buyer accepts by fulfilling the counter-offer (it is a standard listing)
-await client.api.createFulfillIntent({ fulfiller: buyerAddress, orderHash: counters.data[0].orderHash })`}</DocCodeBlock>
+const purchase = await client.createIntent("fulfill", { fulfiller: buyerAddress, orderHash: counters.data[0].orderHash })`}</DocCodeBlock>
 
       <DocH2 id="remix-licensing" border>Remix Licensing</DocH2>
       <DocCodeBlock>{`import { OPEN_LICENSES } from "@medialane/sdk"
@@ -430,20 +428,20 @@ const mints = await client.api.getDropMints(collection, { limit: 20 })`}</DocCod
       <DocCodeBlock>{`import { executeIntent, build1155OrderTypedData } from "@medialane/sdk/starknet"
 
 // List 10 editions at 50 USDC each
-const { data: listing } = await client.api.createListingIntent({
+const listing = await client.createIntent("listing", {
   offerer: account.address,
   nftContract: "0x067064...",
   tokenId: "7",
   amount: "10",
-  currency: "USDC",
-  price: "50000000",        // per edition, base units
+  currency: "0x033068f6539f8e6e6b131e6b2b814e6c34a5224bc66947c47dab9dfee93b35fb", // USDC
+  price: "50",              // 50 USDC per edition
   endTime: Math.floor(Date.now() / 1000) + 86400 * 30,
 })
-await executeIntent(provider, signer, client, listing)
+await executeIntent(signer, client, listing)
 
 // Buy 3 editions, or cancel the order
-const { data: buy } = await client.api.createFulfillIntent({ fulfiller: account.address, orderHash: "0x04f7a1...", tokenStandard: "ERC1155", quantity: "3" })
-const { data: cancel } = await client.api.createCancelIntent({ offerer: account.address, orderHash: "0x04f7a1...", tokenStandard: "ERC1155" })
+const buy = await client.createIntent("fulfill", { fulfiller: account.address, orderHash: "0x04f7a1...", tokenStandard: "ERC1155", quantity: "3" })
+const cancel = await client.createIntent("cancel", { offerer: account.address, orderHash: "0x04f7a1...", tokenStandard: "ERC1155" })
 
 // For custom signers: build1155OrderTypedData / build1155CancellationTypedData`}</DocCodeBlock>
 
@@ -569,7 +567,7 @@ await account.execute(calls)`}</DocCodeBlock>
 import { MedialaneError, executeIntent } from "@medialane/sdk/starknet"
 
 try {
-  await executeIntent(provider, signer, client, intent)
+  await executeIntent(signer, client, intent)
 } catch (err) {
   if (err instanceof MedialaneError) {
     console.error(err.code, err.message) // e.g. "TRANSACTION_FAILED"
@@ -683,17 +681,17 @@ const isRemixable = OPEN_LICENSES.includes(token.metadata?.licenseType ?? "");
       <DocCodeBlock lang="ts">{`import { executeIntent } from "@medialane/sdk/starknet";
 
 // 1. Create the intent — the API returns SNIP-12 typed data to sign
-const { data: intent } = await client.api.createListingIntent({
+const intent = await client.createIntent("listing", {
   offerer: "0x05f9...",
   nftContract: "0x04a...",
   tokenId: "42",
-  currency: "USDC",
-  price: "50000000",        // base units (USDC has 6 decimals → 50 USDC)
+  currency: "0x033068f6539f8e6e6b131e6b2b814e6c34a5224bc66947c47dab9dfee93b35fb", // USDC
+  price: "50",              // 50 USDC
   endTime: Math.floor(Date.now() / 1000) + 86400,
 });
 
 // 2. Sign in the user's wallet and execute — the key never leaves it
-const { txHash } = await executeIntent(provider, signer, client, intent);`}</DocCodeBlock>
+const { txHash } = await executeIntent(signer, client, intent);`}</DocCodeBlock>
 
       <DocH3>Stream on-chain activity</DocH3>
       <DocCodeBlock lang="ts">{`const activity = await client.api.getActivities({
