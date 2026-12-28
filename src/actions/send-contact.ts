@@ -28,17 +28,14 @@ export async function sendContact(data: SendContactData) {
             to: process.env.CONTACT_TO_EMAIL || "mediolano.dao@example.com", // Fallback
             replyTo: email,
             subject: `[CONTACT] ${subject} - from ${name}`,
-            html: `
-        <h1>New Contact Message</h1>
-        <p><strong>Subject:</strong> ${subject}</p>
-        <p><strong>Name:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <hr />
-        <p><strong>Message:</strong></p>
-        <p style="white-space: pre-wrap;">${message}</p>
-        <hr />
-        <p><strong>Time:</strong> ${new Date().toLocaleString()}</p>
-      `,
+            text: [
+                `Subject: ${subject}`,
+                `Name: ${name}`,
+                `Email: ${email}`,
+                `Time: ${new Date().toLocaleString()}`,
+                "",
+                message,
+            ].join("\n"),
         }
 
         await transporter.sendMail(mailOptions)
