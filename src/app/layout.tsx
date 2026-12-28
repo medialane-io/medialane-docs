@@ -90,19 +90,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             }),
           }}
         />
-        <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateInit" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              function googleTranslateInit() {
-                new google.translate.TranslateElement({
-                  pageLanguage: 'en',
-                  autoDisplay: false,
-                }, 'google_translate_element');
-              }
-            `,
-          }}
-        />
         <style>{`
           /* Hide all Google Translate chrome — we drive it via TranslateButton */
           #google_translate_element { display: none !important; }

@@ -24,28 +24,48 @@ const LANGUAGES = [
   { code: "vi", label: "Tiếng Việt" },
 ];
 
-function triggerTranslation(langCode: string) {
-  const select = document.querySelector<HTMLSelectElement>(".goog-te-combo");
-  if (!select) return false;
-  select.value = langCode;
-  select.dispatchEvent(new Event("change"));
-  return true;
+const COOKIE = "googtrans";
+
+/** The language Google Translate applies when it loads, or "" for the original English. */
+function readLanguage() {
+  return document.cookie.match(/(?:^|; )googtrans=\/en\/([^;]+)/)?.[1] ?? "";
+}
+
+/** Google also writes the cookie on the domain and its parent, so clearing it covers all of them. */
+function saveLanguage(code: string) {
+  const { hostname } = window.location;
+  const parent = hostname.split(".").slice(-2).join(".");
+  for (const domain of ["", `; domain=${hostname}`, `; domain=.${parent}`]) {
+    document.cookie = `${COOKIE}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/${domain}`;
+  }
+  if (code) document.cookie = `${COOKIE}=/en/${code}; path=/`;
+}
+
+/** Google Translate edits the page, so it loads only for a chosen language and after React has started. */
+function loadGoogleTranslate() {
+  if (document.getElementById("google-translate")) return;
+  Object.assign(window, {
+    googleTranslateInit() {
+      const { google } = window as any;
+      new google.translate.TranslateElement({ pageLanguage: "en", autoDisplay: false }, "google_translate_element");
+    },
+  });
+  const script = document.createElement("script");
+  script.id = "google-translate";
+  script.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateInit";
+  document.body.appendChild(script);
 }
 
 export function TranslateButton() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
-  const [ready, setReady] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const id = setInterval(() => {
-      if (document.querySelector(".goog-te-combo")) {
-        setReady(true);
-        clearInterval(id);
-      }
-    }, 300);
-    return () => clearInterval(id);
+    const language = readLanguage();
+    if (!language) return;
+    setActive(language);
+    loadGoogleTranslate();
   }, []);
 
   useEffect(() => {
@@ -57,17 +77,8 @@ export function TranslateButton() {
   }, []);
 
   function select(code: string) {
-    if (code === "") {
-      const expiry = "expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
-      document.cookie = `googtrans=; ${expiry}`;
-      document.cookie = `googtrans=; ${expiry} domain=${window.location.hostname}`;
-      document.cookie = `googtrans=; ${expiry} domain=.${window.location.hostname}`;
-      window.location.reload();
-      return;
-    }
-    triggerTranslation(code);
-    setActive(code);
-    setOpen(false);
+    saveLanguage(code);
+    window.location.reload();
   }
 
   const activeLabel = LANGUAGES.find((l) => l.code === active)?.label ?? "Translate";
@@ -109,7 +120,7 @@ export function TranslateButton() {
           isTranslated
             ? "border-transparent bg-primary text-primary-foreground"
             : "border-border bg-background text-foreground"
-        } ${!ready ? "opacity-0 pointer-events-none" : "opacity-100"}`}
+        }`}
       >
         <Globe className="h-3.5 w-3.5" />
         {isTranslated ? (
