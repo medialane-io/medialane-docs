@@ -49,8 +49,8 @@ export const CONTRACTS: ContractInfo[] = [
     category: "Collections & Launchpad",
     name: "Collection Drop Factory",
     chain: "Starknet",
-    address: "0x03587f42e29daee1b193f6cf83bf8627908ed6632d0d83fcb26225c50547d800",
-    desc: "Factory for timed NFT drop campaigns. Enforces supply caps, mint windows, per-wallet limits, allowlists, and mint prices entirely on-chain. These parameters are fixed after deploy.",
+    address: "0x049cae891b9195277e018ae99765a3b0e5f6b0f6a1807c5db789342bccc0e130",
+    desc: "Ownerless, non-upgradeable factory for timed NFT drop campaigns. Anyone can create a drop and becomes its organizer. Supply caps, mint windows, per-wallet limits, allowlists, and mint prices are enforced entirely on-chain. Sale terms are fixed at creation; the organizer can update only the allowlist. Supersedes the previous drop factory.",
   },
   {
     category: "Collections & Launchpad",
@@ -95,6 +95,17 @@ export const CONTRACTS: ContractInfo[] = [
     desc: "Permanently locks each coin's liquidity position at launch.",
   },
 ];
+
+/**
+ * Kept out of CONTRACTS: Media Wallet has no single address. Every account is its own
+ * contract, deployed from this class, and its owner can upgrade it.
+ */
+export const MEDIA_WALLET = {
+  name: "Media Wallet: Account Contract",
+  chain: "Starknet",
+  classHash: "0x014b210c7d47392691144bafecdca3c6c7791cc295ea305988da0a724c05ac31",
+  sourceUrl: "https://github.com/medialane-io/medialane-contracts/tree/main/contracts/MediaWallet",
+};
 
 export interface ContractGroup {
   category: ContractCategory;

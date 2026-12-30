@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ExternalLink, Shield, Lock } from "lucide-react";
-import { CONTRACTS_BY_CATEGORY } from "@/lib/contracts";
+import { CONTRACTS_BY_CATEGORY, MEDIA_WALLET } from "@/lib/contracts";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/dev/contracts" },
@@ -77,6 +78,35 @@ export default function ContractsPage() {
           </div>
         </div>
       ))}
+
+      <div className="space-y-3">
+        <h3 className="font-display text-sm font-semibold text-muted-foreground">Account</h3>
+        <div className="surface p-5 space-y-2">
+          <div className="flex items-center gap-2 flex-wrap">
+            <p className="text-base font-semibold text-foreground">{MEDIA_WALLET.name}</p>
+            <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-foreground">{MEDIA_WALLET.chain}</span>
+            <span className="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-foreground">Class hash</span>
+          </div>
+          <a
+            href={`https://starkscan.co/class/${MEDIA_WALLET.classHash}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono text-xs break-all inline-flex items-center gap-1 font-medium text-foreground underline underline-offset-4 decoration-muted-foreground"
+          >
+            {MEDIA_WALLET.classHash}
+            <ExternalLink className="h-3 w-3 shrink-0" />
+          </a>
+          <p className="text-base text-muted-foreground mt-1 leading-relaxed">
+            Self-custody account contract, forked from Argent&apos;s audited v0.5.0 account. There is no
+            single contract address: each wallet is its own contract, deployed from this class, with an
+            address derived from the class hash and the owner&apos;s public key. Unlike the contracts
+            above, an account can be upgraded, only by a transaction from the account itself. See{" "}
+            <Link href="/learn/media-wallet" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Media Wallet</Link>
+            {" "}or the{" "}
+            <a href={MEDIA_WALLET.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">source code</a>.
+          </p>
+        </div>
+      </div>
 
       <div className="surface p-5 space-y-3">
         <div className="flex items-center gap-2">

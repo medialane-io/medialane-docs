@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Fingerprint, Gem, KeyRound, LayoutDashboard, LifeBuoy, Lock, Smartphone, UserCheck, Wallet, Zap } from "lucide-react";
+import { ExternalLink, Fingerprint, Gem, KeyRound, LayoutDashboard, LifeBuoy, Lock, Smartphone, UserCheck, Wallet, Zap } from "lucide-react";
 import type { ElementType, ReactNode } from "react";
 import { Section } from "@/components/docs";
+import { MEDIA_WALLET } from "@/lib/contracts";
 
 export const metadata: Metadata = {
   alternates: { canonical: "https://docs.medialane.io/learn/media-wallet" },
@@ -143,8 +144,39 @@ export default function LearnMediaWalletPage() {
             SNIP-9 outside execution, the mechanism that lets a transaction be signed
             without the signer paying gas directly.
           </p>
+          <dl className="surface divide-y divide-border px-5">
+            <div className="grid gap-1 py-4 sm:grid-cols-[8rem_1fr]">
+              <dt className="font-semibold text-foreground">Class hash</dt>
+              <dd>
+                <a
+                  href={`https://starkscan.co/class/${MEDIA_WALLET.classHash}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-mono text-xs break-all inline-flex items-center gap-1 font-medium text-foreground underline underline-offset-4 decoration-muted-foreground"
+                >
+                  {MEDIA_WALLET.classHash}
+                  <ExternalLink className="h-3 w-3 shrink-0" />
+                </a>
+              </dd>
+            </div>
+            <div className="grid gap-1 py-4 sm:grid-cols-[8rem_1fr]">
+              <dt className="font-semibold text-foreground">Address</dt>
+              <dd className="text-base leading-relaxed text-muted-foreground">
+                Unique to each account. Every wallet is its own contract, deployed from this class,
+                and its address is derived from the class hash and the owner&apos;s public key.
+              </dd>
+            </div>
+            <div className="grid gap-1 py-4 sm:grid-cols-[8rem_1fr]">
+              <dt className="font-semibold text-foreground">Source</dt>
+              <dd className="text-base leading-relaxed text-muted-foreground">
+                <a href={MEDIA_WALLET.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">medialane-contracts</a>
+                {" "}on GitHub, GPL-3.0. The other deployed contracts are listed under{" "}
+                <Link href="/dev/contracts" className="font-medium text-foreground underline underline-offset-4 decoration-muted-foreground">Contracts</Link>.
+              </dd>
+            </div>
+          </dl>
           <p>
-            The class and factory hashes are pinned in{" "}
+            The class hash is pinned in{" "}
             <code className="font-mono text-sm bg-muted px-1.5 py-0.5 rounded">@medialane/sdk</code>,
             not hardcoded per app, so every client that deploys a Media Wallet account
             derives the same address from the same owner key.
